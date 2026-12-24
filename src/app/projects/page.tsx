@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { getAllEnrichedProjects } from "@/data/projects";
+import { getAllEnrichedProjects, DELIVERED_LEGACY_PROJECTS } from "@/data/projects";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowUpRight, Building2, MapPin } from "lucide-react";
@@ -155,6 +155,46 @@ export default function ProjectsDirectoryPage() {
             </div>
           </section>
         ))}
+
+        {/* Delivered & Legacy Pune Archive (Scraped from iamkohinoor.com) */}
+        <section className="space-y-6 pt-4">
+          <div className="border-b border-black/10 pb-3">
+            <h2 className="font-serif text-3xl text-[#18181B]">
+              Delivered &amp; Legacy Pune Portfolio ({DELIVERED_LEGACY_PROJECTS.length}+ Landmarks)
+            </h2>
+            <p className="text-sm text-[#18181B]/65 mt-1">
+              Completed residential, commercial, and redevelopment landmarks
+              across Pune &amp; PCMC sourced from iamkohinoor.com.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {DELIVERED_LEGACY_PROJECTS.map((item) => (
+              <div
+                key={item.name}
+                className="p-4 rounded-2xl bg-white border border-black/8 flex flex-col justify-between space-y-2"
+              >
+                <div>
+                  <span className="text-[10px] uppercase tracking-wider text-[#C8232C] font-semibold">
+                    {item.category} • Delivered
+                  </span>
+                  <h3 className="font-serif text-lg text-[#18181B] mt-0.5">
+                    {item.name}
+                  </h3>
+                  <p className="text-xs text-[#18181B]/60">{item.location}</p>
+                </div>
+                <a
+                  href={item.ogUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] font-semibold text-[#C8232C] hover:underline inline-flex items-center gap-1 pt-1"
+                >
+                  <span>iamkohinoor.com Archive</span>
+                  <ArrowUpRight className="w-3 h-3" />
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
 
       <Footer />

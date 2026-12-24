@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAllEnrichedProjects } from "@/data/projects";
+import { getAllEnrichedProjects, DELIVERED_LEGACY_PROJECTS } from "@/data/projects";
 import { INSIGHT_ARTICLES } from "@/data/insights";
 
 const BASE_URL = "https://iamkohinoor.com";
@@ -50,7 +50,11 @@ export async function GET() {
 `
   ).join("\n");
 
-  const body = `${header}# ALL ${projects.length} KOHINOOR GROUP PUNE PROJECTS\n\n${projectSections}\n# PUNE MARKET & NRI GUIDES\n\n${insightSections}`;
+  const legacySection = DELIVERED_LEGACY_PROJECTS.map(
+    (l) => `- ${l.name} (${l.location} • ${l.category} • Delivered): ${l.ogUrl}`
+  ).join("\n");
+
+  const body = `${header}# ALL ${projects.length} ACTIVE KOHINOOR GROUP PUNE PROJECTS\n\n${projectSections}\n# DELIVERED & LEGACY PUNE PORTFOLIO\n\n${legacySection}\n\n# PUNE MARKET & NRI GUIDES\n\n${insightSections}`;
 
   return new NextResponse(body, {
     status: 200,

@@ -1399,3 +1399,33 @@ export function getOgMedia(slugOrKey: string): OgProjectMedia | undefined {
 export function getProjectUrl(slug: string): string {
   return `/projects/${slug}.html`;
 }
+
+export interface LegacyProject {
+  name: string;
+  location: string;
+  category: "Residential" | "Commercial" | "Redevelopment";
+  ogUrl: string;
+}
+
+export const DELIVERED_LEGACY_PROJECTS: LegacyProject[] = [
+  { name: "Kohinoor Presidentia", location: "Sopaan Baug, Pune", category: "Residential", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-presidentia" },
+  { name: "Kohinoor Westview Reserve", location: "New Wakad, Pune", category: "Residential", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-westview-reserve" },
+  { name: "Kohinoor Coral", location: "Hinjewadi, Pune", category: "Residential", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-coral" },
+  { name: "Kohinoor Emerald", location: "Sus Road, Pune", category: "Residential", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-emerald" },
+  { name: "Kohinoor Jeeva", location: "Bibwewadi, Pune", category: "Residential", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-jeeva" },
+  { name: "Kohinoor Reina", location: "Kondhwa, Pune", category: "Residential", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-reina" },
+  { name: "Kohinoor Sapphire 1 & 2", location: "Tathawade, Pune", category: "Residential", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-sapphire-2" },
+  { name: "Kohinoor Shangrilla", location: "Pimpri, PCMC", category: "Residential", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-shangrilla" },
+  { name: "Kohinoor Grandeur", location: "Ravet, PCMC", category: "Residential", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-grandeur" },
+  { name: "Kohinoor Tinsel County I & II", location: "Hinjewadi Phase 2, Pune", category: "Residential", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-tinsel-county-phase-i--ii" },
+  { name: "Kohinoor Tinsel Town", location: "Hinjewadi Phase 2, Pune", category: "Residential", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-tinsel-town" },
+  { name: "Kohinoor Nano Homes", location: "Ravet, PCMC", category: "Residential", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-nano-homes" },
+  { name: "Kohinoor Shubha Shree Phase III", location: "Akurdi, PCMC", category: "Residential", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-shubha-shree-phase-iii" },
+  { name: "Kohinoor Bzone — Shivajinagar", location: "Shivajinagar, Pune", category: "Commercial", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-bzone-shivajinagar" },
+  { name: "Kohinoor Arcade", location: "Nigdi, PCMC", category: "Commercial", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-arcade" },
+  { name: "Kohinoor Vision Galleria", location: "Pimple Saudagar, Pune", category: "Commercial", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-vision-galleria" },
+  { name: "Kohinoor Shubham Galleria", location: "Chinchwad, PCMC", category: "Commercial", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-shubham-galleria" },
+  { name: "Kohinoor Saras Nagar Siddhi Vinayak CHS", location: "Saras Baug, Pune", category: "Redevelopment", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-saras-nagar-siddhi-vinayak-chs" },
+  { name: "Kohinoor Kalyan Society", location: "Erandwane, Pune", category: "Redevelopment", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-kalyan-society" },
+  { name: "Kohinoor Yogi Park", location: "Koregaon Park, Pune", category: "Residential", ogUrl: "https://iamkohinoor.com/residential-projects/kohinoor-yogi-park" },
+];
