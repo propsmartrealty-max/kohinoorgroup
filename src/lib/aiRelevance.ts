@@ -280,20 +280,38 @@ export function segregatePortfolioByRelevance(
   const allProjects = getAllEnrichedProjects(); // Already sorted latest-first
 
   // When browsing "All" with no search query:
-  // 1) Lead with "Latest Launches & Newest Additions" first
-  // 2) Then segregate the rest by Relevance Tier (already sorted latest-first)
+  // 1) Lead with Pinned Top Flagships (Uptown Avenue, Avantara, Central Park)
+  // 2) Then "Latest Launches & Newest Additions"
+  // 3) Then segregate the rest by Relevance Tier
   if (persona === "all" && !hasQuery) {
-    const latestLaunches = allProjects.filter((p) => p.status === "New Launch");
+    const pinnedKeys = ["uptown-avenue", "avantara", "central-park"];
+    const pinnedProjects = allProjects.filter((p) => pinnedKeys.includes(p.ogKey));
+    const latestLaunches = allProjects.filter(
+      (p) => p.status === "New Launch" && !pinnedKeys.includes(p.ogKey)
+    );
     const groups: SegregatedGroup[] = [];
+
+    if (pinnedProjects.length > 0) {
+      groups.push({
+        title: "Featured Priority Landmarks",
+        subtitle: "Kohinoor Uptown Avenue, Kohinoor Avantara & Kohinoor Central Park",
+        badge: `${pinnedProjects.length} Top Priority`,
+        items: pinnedProjects.map((project) => ({
+          project,
+          score: 99,
+          reasons: ["Top Priority", project.zone],
+        })),
+      });
+    }
 
     if (latestLaunches.length > 0) {
       groups.push({
         title: "Latest Launches & Newest Additions",
-        subtitle: "Newest residential & commercial releases prioritized first",
+        subtitle: "Newest residential & commercial releases across Pune",
         badge: `${latestLaunches.length} New Launches`,
         items: latestLaunches.map((project) => ({
           project,
-          score: 99,
+          score: 98,
           reasons: ["Latest Launch", project.zone],
         })),
       });
@@ -301,7 +319,12 @@ export function segregatePortfolioByRelevance(
 
     for (const tierMeta of TIER_ORDER) {
       const items = allProjects
-        .filter((p) => p.relevanceTier === tierMeta.tier && p.status !== "New Launch")
+        .filter(
+          (p) =>
+            p.relevanceTier === tierMeta.tier &&
+            p.status !== "New Launch" &&
+            !pinnedKeys.includes(p.ogKey)
+        )
         .map((project) => ({
           project,
           score: 95,

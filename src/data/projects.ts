@@ -1378,8 +1378,16 @@ export function getStatusPriority(status: Project["status"]): number {
   }
 }
 
+const PINNED_TOP_OG_KEYS = ["uptown-avenue", "avantara", "central-park"];
+
 export function sortProjectsByLatest(list: Project[]): Project[] {
   return [...list].sort((a, b) => {
+    const pinA = PINNED_TOP_OG_KEYS.indexOf(a.ogKey);
+    const pinB = PINNED_TOP_OG_KEYS.indexOf(b.ogKey);
+    if (pinA !== -1 && pinB !== -1) return pinA - pinB;
+    if (pinA !== -1) return -1;
+    if (pinB !== -1) return 1;
+
     const statusDiff = getStatusPriority(b.status) - getStatusPriority(a.status);
     if (statusDiff !== 0) return statusDiff;
     // Higher RERA suffix or later possession year generally indicates newer launch
