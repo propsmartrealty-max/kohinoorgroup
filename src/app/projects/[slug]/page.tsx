@@ -150,17 +150,36 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           project.category === "Commercial"
             ? "OfficeBuilding"
             : "ApartmentComplex",
-        "@id": `${canonicalUrl}#property`,
-        name: project.name,
+        "@id": `${canonicalUrl}#entity`,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": canonicalUrl,
+        },
+        name: `${project.name} in ${project.zone}, Pune`,
+        alternateName: project.name,
         description: project.overview,
         url: canonicalUrl,
+        brand: {
+          "@type": "Organization",
+          "@id": `${BASE_URL}/#organization`,
+          name: "Kohinoor Group Pune",
+        },
+        containedInPlace: {
+          "@type": "City",
+          name: "Pune",
+          containedInPlace: {
+            "@type": "State",
+            name: "Maharashtra",
+          },
+        },
+        areaServed: `${project.zone}, Pune, Maharashtra, India`,
         image: project.galleryImages.map((img) =>
           img.startsWith("http") ? img : `${BASE_URL}${img}`
         ),
         address: {
           "@type": "PostalAddress",
           streetAddress: project.address,
-          addressLocality: "Pune",
+          addressLocality: project.zone,
           addressRegion: "Maharashtra",
           addressCountry: "IN",
         },
@@ -169,6 +188,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           name: "MahaRERA",
           value: project.reraNumber,
         },
+        makesOffer: project.floorPlans.map((fp) => ({
+          "@type": "Offer",
+          name: `${project.name} — ${fp.label} (${fp.type})`,
+          description: `${fp.carpetArea} • ${fp.highlights.join(", ")}`,
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            priceCurrency: "INR",
+            description: fp.price,
+          },
+          availability: "https://schema.org/InStock",
+          url: canonicalUrl,
+        })),
         amenityFeature: project.amenities.flatMap((g) =>
           g.items.map((item) => ({
             "@type": "LocationFeatureSpecification",

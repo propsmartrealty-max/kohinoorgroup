@@ -1,8 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "kohinoor-group-pune",
-  "compatibility_date": "2026-12-01",
+  "name": "kohinoor-group-pune-seo-edge",
+  "main": "workers/kohinoor-seo-edge.ts",
+  "compatibility_date": "2026-12-25",
   "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

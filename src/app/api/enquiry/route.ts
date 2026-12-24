@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { randomUUID } from "crypto";
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 8;
@@ -65,7 +66,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const referenceId = `KGP-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+    const referenceId = `KGP-${randomUUID().slice(0, 6).toUpperCase()}`;
 
     return NextResponse.json(
       {
