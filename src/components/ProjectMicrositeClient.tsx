@@ -597,6 +597,35 @@ export default function ProjectMicrositeClient({
               </p>
             </div>
 
+            {/* Embedded Google Map for Local SEO & Directions */}
+            <div className="rounded-2xl overflow-hidden border border-black/10 bg-[#F4F1EA] shadow-xs">
+              <iframe
+                title={`Google Map of ${project.name} in ${project.zone}, Pune`}
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(
+                  `${project.name}, ${project.location}`
+                )}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-56 border-0"
+              />
+              <div className="px-4 py-2.5 bg-white border-t border-black/8 flex items-center justify-between text-xs">
+                <span className="font-medium text-[#18181B]/75">
+                  {project.zone}, Pune
+                </span>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                    `${project.name}, ${project.address}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-[#C8232C] hover:underline"
+                >
+                  <span>Open in Google Maps</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+
             <div className="space-y-2.5">
               {project.connectivity.map((c) => (
                 <div

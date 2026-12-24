@@ -95,12 +95,15 @@ export default function Navbar({
             <a href="#portfolio" className="hover:text-[#C8232C] transition-colors">
               AI Portfolio
             </a>
-            <a href="#corridors" className="hover:text-[#C8232C] transition-colors">
+            <Link href="/#corridors" className="hover:text-[#C8232C] transition-colors">
               Corridors
-            </a>
-            <a href="#philosophy" className="hover:text-[#C8232C] transition-colors">
+            </Link>
+            <Link href="/insights" className="hover:text-[#C8232C] transition-colors">
+              Insights
+            </Link>
+            <Link href="/#philosophy" className="hover:text-[#C8232C] transition-colors">
               Legacy
-            </a>
+            </Link>
             <a href="#contact" className="hover:text-[#C8232C] transition-colors">
               Contact
             </a>
@@ -246,12 +249,15 @@ export default function Navbar({
               <a href="#portfolio" onClick={() => setMobileOpen(false)}>
                 AI Portfolio ({allProjects.length} Projects)
               </a>
-              <a href="#corridors" onClick={() => setMobileOpen(false)}>
+              <Link href="/#corridors" onClick={() => setMobileOpen(false)}>
                 Pune Corridors
-              </a>
-              <a href="#philosophy" onClick={() => setMobileOpen(false)}>
+              </Link>
+              <Link href="/insights" onClick={() => setMobileOpen(false)}>
+                Pune Market Insights
+              </Link>
+              <Link href="/#philosophy" onClick={() => setMobileOpen(false)}>
                 Legacy &amp; Philosophy
-              </a>
+              </Link>
               <a href="#contact" onClick={() => setMobileOpen(false)}>
                 Contact
               </a>

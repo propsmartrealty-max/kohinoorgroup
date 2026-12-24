@@ -687,6 +687,63 @@ export default function MasterHomeClient() {
         </div>
       </section>
 
+      {/* GLOBAL NRI & PUNE MARKET GUIDES */}
+      <section aria-label="Global NRI Desk and Pune Market Guides" className="py-16 bg-[#18181B] text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <span className="text-[11px] uppercase tracking-[0.22em] text-[#E03E46] font-semibold">
+              Global NRI Desk • Dubai • Gulf • USA • Europe • Singapore
+            </span>
+            <h2 className="font-serif text-3xl sm:text-5xl leading-tight">
+              Invest in Pune Real Estate from Anywhere in the World
+            </h2>
+            <p className="text-sm sm:text-base text-white/75 leading-relaxed max-w-2xl">
+              Dedicated FEMA &amp; MahaRERA advisory, live video site tours, and
+              high-yield residential &amp; commercial portfolios for NRIs in the
+              UAE, GCC, United States, UK/Europe, and Singapore, as well as
+              Mumbai &amp; Pune homebuyers.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                href="/insights/nri-property-investment-pune-dubai-usa-uk-singapore.html"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#C8232C] hover:bg-[#A31921] text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+              >
+                <span>Read NRI Investment Guide</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/insights"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+              >
+                <span>All Pune Market Guides</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3 text-xs">
+            {[
+              { region: "Dubai & GCC", detail: "Dedicated UAE/Gulf NRI Desk & Virtual Tours" },
+              { region: "USA & Canada", detail: "FEMA-Compliant NRE/NRO Documentation" },
+              { region: "UK & Europe", detail: "High-Yield Kharadi & Baner Portfolios" },
+              { region: "Singapore & APAC", detail: "Managed Leasing & Sada Sukhi Care" },
+            ].map((item) => (
+              <div
+                key={item.region}
+                className="p-4 rounded-2xl bg-white/8 border border-white/12 space-y-1"
+              >
+                <div className="font-serif text-lg text-[#E03E46]">
+                  {item.region}
+                </div>
+                <p className="text-[11px] text-white/70 leading-snug">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* PHILOSOPHY & LEGACY */}
       <section id="philosophy" className="scroll-mt-24 py-20 bg-white border-t border-black/8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

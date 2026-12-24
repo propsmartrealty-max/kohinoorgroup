@@ -2,7 +2,8 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { PROJECTS } from "@/data/projects";
-import { MapPin, Phone, Mail, ArrowUpRight } from "lucide-react";
+import { INSIGHT_ARTICLES } from "@/data/insights";
+import { MapPin, Phone, Mail, ArrowUpRight, BookOpen } from "lucide-react";
 
 export default function Footer() {
   const residential = PROJECTS.filter((p) => p.category === "Residential");
@@ -67,29 +68,51 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Commercial Directory */}
-          <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-xs uppercase tracking-[0.2em] text-[#E03E46] font-semibold">
-              Commercial Landmarks ({commercial.length})
-            </h4>
-            <ul className="space-y-3 text-xs">
-              {commercial.map((p) => (
-                <li key={p.slug}>
-                  <Link
-                    href={`/projects/${p.slug}.html`}
-                    className="group flex flex-col text-white/80 hover:text-[#E03E46] transition-colors"
-                  >
-                    <span className="font-medium flex items-center gap-1">
-                      {p.name}
-                      <ArrowUpRight className="w-3 h-3 opacity-40 group-hover:opacity-100" />
-                    </span>
-                    <span className="text-[11px] font-mono text-white/40">
-                      /projects/{p.slug}.html
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          {/* Commercial Directory & Market Guides */}
+          <div className="lg:col-span-3 space-y-6">
+            <div className="space-y-4">
+              <h4 className="text-xs uppercase tracking-[0.2em] text-[#E03E46] font-semibold">
+                Commercial Landmarks ({commercial.length})
+              </h4>
+              <ul className="space-y-3 text-xs">
+                {commercial.map((p) => (
+                  <li key={p.slug}>
+                    <Link
+                      href={`/projects/${p.slug}.html`}
+                      className="group flex flex-col text-white/80 hover:text-[#E03E46] transition-colors"
+                    >
+                      <span className="font-medium flex items-center gap-1">
+                        {p.name}
+                        <ArrowUpRight className="w-3 h-3 opacity-40 group-hover:opacity-100" />
+                      </span>
+                      <span className="text-[11px] font-mono text-white/40">
+                        /projects/{p.slug}.html
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-3 pt-4 border-t border-white/10">
+              <h4 className="text-xs uppercase tracking-[0.2em] text-[#E03E46] font-semibold flex items-center gap-1.5">
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>Pune Market Guides ({INSIGHT_ARTICLES.length})</span>
+              </h4>
+              <ul className="space-y-2 text-xs">
+                {INSIGHT_ARTICLES.map((a) => (
+                  <li key={a.slug}>
+                    <Link
+                      href={`/insights/${a.slug}.html`}
+                      className="text-white/75 hover:text-[#E03E46] transition-colors flex items-center justify-between gap-2"
+                    >
+                      <span className="truncate">{a.category}: {a.corridorFocus}</span>
+                      <ArrowUpRight className="w-3 h-3 shrink-0 opacity-50" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 

@@ -22,17 +22,50 @@ export default function EnquiryModal({
   const [email, setEmail] = useState("");
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
   const [visitDate, setVisitDate] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [referenceId, setReferenceId] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const project = selectedProject ?? defaultProject ?? PROJECTS[0].name;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setErrorMsg(null);
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          phone,
+          email,
+          project,
+          visitDate,
+          companyWebsite: honeypot,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || "Unable to submit request. Please check your details.");
+        return;
+      }
+      setReferenceId(data.referenceId || null);
+      setSubmitted(true);
+    } catch {
+      setErrorMsg("Network error. Please try again or call +91 20 6764 1800.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const resetAndClose = () => {
     setSubmitted(false);
+    setErrorMsg(null);
+    setReferenceId(null);
+    setHoneypot("");
     setName("");
     setPhone("");
     setEmail("");
@@ -84,6 +117,11 @@ export default function EnquiryModal({
               will contact you within 30 minutes with the official cost sheet &amp;
               brochure.
             </p>
+            {referenceId && (
+              <p className="text-xs font-mono text-[#18181B]/60">
+                Reference ID: <span className="font-semibold text-[#18181B]">{referenceId}</span>
+              </p>
+            )}
             <button
               onClick={resetAndClose}
               className="mt-4 px-8 py-3 rounded-xl bg-[#C8232C] hover:bg-[#A31921] text-white text-xs font-semibold uppercase tracking-widest cursor-pointer transition-colors"
@@ -106,6 +144,17 @@ export default function EnquiryModal({
             </div>
 
             <div className="space-y-3.5">
+              {/* Honeypot field for anti-bot protection */}
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                className="hidden"
+                name="companyWebsite"
+              />
               <div>
                 <label htmlFor="enquiry-project" className="block text-[11px] uppercase tracking-wider text-[#18181B]/60 mb-1">
                   Select Project
@@ -184,11 +233,18 @@ export default function EnquiryModal({
               </div>
             </div>
 
+            {errorMsg && (
+              <p role="alert" className="text-xs text-[#C8232C] font-medium bg-[#C8232C]/10 px-3 py-2 rounded-xl">
+                {errorMsg}
+              </p>
+            )}
+
             <button
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-[#C8232C] hover:bg-[#A31921] text-white text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer"
+              disabled={submitting}
+              className="w-full py-3.5 rounded-xl bg-[#C8232C] hover:bg-[#A31921] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer"
             >
-              Confirm Priority Callback
+              {submitting ? "Submitting..." : "Confirm Priority Callback"}
             </button>
 
             <div className="flex items-center justify-center gap-2 text-[11px] text-[#18181B]/50">

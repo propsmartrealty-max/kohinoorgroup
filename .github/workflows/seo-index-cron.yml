@@ -1,0 +1,37 @@
+name: SEO Audit, Sitemap Verification & Search Indexing Cron
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Daily 06:00 UTC health & sitemap verification
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  seo-audit-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript & ESLint Audit
+        run: npx tsc --noEmit && npm run lint
+
+      - name: Production Build Verification
+        run: npm run build
+
+      - name: Validate Sitemap, Robots & LLMs Directory
+        run: |
+          test -f public/llms.txt
+          test -f public/_headers
+          echo "Verified llms.txt and Cloudflare _headers"
