@@ -117,7 +117,29 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-white/45">
-          <p>© 2026 Kohinoor Group Pune. Reference: iamkohinoor.com</p>
+          <div className="space-y-2">
+            <p>© 2026 Kohinoor Group Pune. Reference: iamkohinoor.com</p>
+            <nav aria-label="Feeds and Crawler Sitemaps" className="flex flex-wrap items-center gap-4 text-[11px] text-white/60">
+              <Link href="/insights" className="hover:text-[#E03E46] transition-colors">
+                Pune Insights
+              </Link>
+              <a href="/sitemap.xml" className="hover:text-[#E03E46] transition-colors">
+                XML Sitemap
+              </a>
+              <a href="/feed.xml" className="hover:text-[#E03E46] transition-colors">
+                RSS 2.0 Feed
+              </a>
+              <a href="/feed.json" className="hover:text-[#E03E46] transition-colors">
+                JSON Feed
+              </a>
+              <a href="/llms.txt" className="hover:text-[#E03E46] transition-colors">
+                AI Directory (llms.txt)
+              </a>
+              <a href="/llms-full.txt" className="hover:text-[#E03E46] transition-colors">
+                AI Full Context
+              </a>
+            </nav>
+          </div>
           <p className="max-w-xl md:text-right">
             All projects are MahaRERA registered (maharera.mahaonline.gov.in).
             Details, specifications &amp; prices are indicative.

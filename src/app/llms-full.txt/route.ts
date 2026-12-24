@@ -1,0 +1,63 @@
+import { NextResponse } from "next/server";
+import { getAllEnrichedProjects } from "@/data/projects";
+import { INSIGHT_ARTICLES } from "@/data/insights";
+
+const BASE_URL = "https://iamkohinoor.com";
+
+export async function GET() {
+  const projects = getAllEnrichedProjects();
+
+  const header = `# Kohinoor Group Pune — Full AI Fetcher Knowledge Base
+> Established 1983 by Mr. Krishnakumar Goyal | 54+ Projects Delivered | 13M+ Sq. Ft. Built | 20,000+ Happy Families | Philosophy: Sada Sukhi Raho
+> Canonical Portal: ${BASE_URL}/
+> Sitemap: ${BASE_URL}/sitemap.xml
+> RSS 2.0 Feed: ${BASE_URL}/feed.xml
+> JSON Feed 1.1: ${BASE_URL}/feed.json
+> Contact: +91 20 6764 1800 | marketing@kohinoorpune.com
+
+`;
+
+  const projectSections = projects
+    .map((p) => {
+      const plans = p.floorPlans
+        .map((fp) => `  - ${fp.label} (${fp.type}): ${fp.carpetArea} | ${fp.price}`)
+        .join("\n");
+      const nearby = p.connectivity
+        .map((c) => `  - ${c.landmark} (${c.category}): ${c.distance} (${c.time})`)
+        .join("\n");
+      return `## ${p.name}
+- Canonical URL: ${BASE_URL}/projects/${p.slug}.html
+- Category & Segment: ${p.category} • ${p.segment} (${p.relevanceTier})
+- Pune Corridor: ${p.zone}
+- Address: ${p.address}
+- Status & Possession: ${p.status} • ${p.possession}
+- Starting Price: ${p.startingPrice}
+- Configurations: ${p.configurationsSummary}
+- Land & Scale: ${p.landParcel} • ${p.towers}
+- MahaRERA: ${p.reraNumber}
+- Overview: ${p.overview}
+- Floor Plans:\n${plans}
+- Connectivity:\n${nearby}
+`;
+    })
+    .join("\n");
+
+  const insightSections = INSIGHT_ARTICLES.map(
+    (a) => `## Guide: ${a.title}
+- Canonical URL: ${BASE_URL}/insights/${a.slug}.html
+- Category: ${a.category} (${a.corridorFocus})
+- Summary: ${a.summary}
+`
+  ).join("\n");
+
+  const body = `${header}# ALL ${projects.length} KOHINOOR GROUP PUNE PROJECTS\n\n${projectSections}\n# PUNE MARKET & NRI GUIDES\n\n${insightSections}`;
+
+  return new NextResponse(body, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=3600, s-maxage=3600",
+      "Access-Control-Allow-Origin": "*",
+    },
+  });
+}

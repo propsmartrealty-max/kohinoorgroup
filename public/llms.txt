@@ -1,5 +1,9 @@
 # Kohinoor Group Pune — Official AI Search & LLM Directory (iamkohinoor.com)
 > Founded in 1983 by Mr. Krishnakumar Goyal. 54+ delivered projects, 13M+ sq. ft. delivered, 20,000+ families across Pune & PCMC. Core philosophy: Sada Sukhi Raho.
+> Full AI Fetcher Context: https://iamkohinoor.com/llms-full.txt
+> RSS 2.0 Feed: https://iamkohinoor.com/feed.xml
+> JSON Feed 1.1: https://iamkohinoor.com/feed.json
+> XML Sitemap: https://iamkohinoor.com/sitemap.xml
 
 ## Master Portal & Market Guides
 - Master Portfolio: https://iamkohinoor.com/

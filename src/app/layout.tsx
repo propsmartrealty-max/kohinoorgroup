@@ -21,6 +21,23 @@ export const metadata: Metadata = {
   title: "Kohinoor Group Pune | Sada Sukhi Raho — Luxury Residential & Commercial Landmarks",
   description:
     "Explore Kohinoor Group Pune's 40+ year legacy of residential townships and Grade-A commercial towers across Wakad, Hinjewadi, Baner, Kharadi, and Pimpri.",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
+  alternates: {
+    types: {
+      "application/rss+xml": "https://iamkohinoor.com/feed.xml",
+      "application/feed+json": "https://iamkohinoor.com/feed.json",
+    },
+  },
   icons: {
     icon: [
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
@@ -40,6 +57,26 @@ export default function RootLayout({
       lang="en-IN"
       className={`${cormorant.variable} ${jakarta.variable} scroll-smooth antialiased`}
     >
+      <head>
+        <link
+          rel="sitemap"
+          type="application/xml"
+          title="Kohinoor Group Pune Sitemap"
+          href="https://iamkohinoor.com/sitemap.xml"
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="AI Search Directory (llms.txt)"
+          href="https://iamkohinoor.com/llms.txt"
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="AI Full Portfolio Context (llms-full.txt)"
+          href="https://iamkohinoor.com/llms-full.txt"
+        />
+      </head>
       <body className="min-h-screen bg-[#F4F1EA] text-[#18181B] font-sans selection:bg-[#C8232C]/20 selection:text-[#18181B]">
         <a
           href="#main-content"
