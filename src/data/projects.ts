@@ -1378,7 +1378,12 @@ export function getStatusPriority(status: Project["status"]): number {
   }
 }
 
-const PINNED_TOP_OG_KEYS = ["uptown-avenue", "avantara", "central-park"];
+const PINNED_TOP_OG_KEYS = [
+  "uptown-avenue",
+  "avantara",
+  "central-park",
+  "abhimaan-homes",
+];
 
 export function sortProjectsByLatest(list: Project[]): Project[] {
   return [...list].sort((a, b) => {

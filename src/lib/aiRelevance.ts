@@ -284,7 +284,12 @@ export function segregatePortfolioByRelevance(
   // 2) Then "Latest Launches & Newest Additions"
   // 3) Then segregate the rest by Relevance Tier
   if (persona === "all" && !hasQuery) {
-    const pinnedKeys = ["uptown-avenue", "avantara", "central-park"];
+    const pinnedKeys = [
+      "uptown-avenue",
+      "avantara",
+      "central-park",
+      "abhimaan-homes",
+    ];
     const pinnedProjects = allProjects.filter((p) => pinnedKeys.includes(p.ogKey));
     const latestLaunches = allProjects.filter(
       (p) => p.status === "New Launch" && !pinnedKeys.includes(p.ogKey)
@@ -294,7 +299,8 @@ export function segregatePortfolioByRelevance(
     if (pinnedProjects.length > 0) {
       groups.push({
         title: "Featured Priority Landmarks",
-        subtitle: "Kohinoor Uptown Avenue, Kohinoor Avantara & Kohinoor Central Park",
+        subtitle:
+          "Kohinoor Uptown Avenue, Kohinoor Avantara, Kohinoor Central Park & Kohinoor Abhimaan Homes",
         badge: `${pinnedProjects.length} Top Priority`,
         items: pinnedProjects.map((project) => ({
           project,

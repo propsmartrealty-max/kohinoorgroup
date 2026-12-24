@@ -88,7 +88,7 @@ export default function MasterHomeClient() {
   const enrichedAll = useMemo(() => getAllEnrichedProjects(), []);
   const spotlights = useMemo(
     () =>
-      ["uptown-avenue", "avantara", "central-park", "satori"]
+      ["uptown-avenue", "avantara", "central-park", "abhimaan-homes"]
         .map((key) => enrichedAll.find((p) => p.ogKey === key || p.slug === key))
         .filter(Boolean) as typeof enrichedAll,
     [enrichedAll]
