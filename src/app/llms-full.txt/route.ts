@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAllEnrichedProjects, DELIVERED_LEGACY_PROJECTS } from "@/data/projects";
 import { INSIGHT_ARTICLES } from "@/data/insights";
+import { MASTER_SEO_KEYWORDS } from "@/data/puneKeywords";
 
 const BASE_URL = "https://kohinoor.group";
 
@@ -54,7 +55,7 @@ export async function GET() {
     (l) => `- ${l.name} (${l.location} • ${l.category} • Delivered): ${l.ogUrl}`
   ).join("\n");
 
-  const body = `${header}# ALL ${projects.length} ACTIVE KOHINOOR GROUP PUNE PROJECTS\n\n${projectSections}\n# DELIVERED & LEGACY PUNE PORTFOLIO\n\n${legacySection}\n\n# PUNE MARKET & NRI GUIDES\n\n${insightSections}`;
+  const body = `${header}# ALL ${projects.length} ACTIVE KOHINOOR GROUP PUNE PROJECTS\n\n${projectSections}\n# DELIVERED & LEGACY PUNE PORTFOLIO\n\n${legacySection}\n\n# PUNE MARKET & NRI GUIDES\n\n${insightSections}\n# PUNE REAL ESTATE & KOHINOOR TOPIC COVERAGE\n\n${MASTER_SEO_KEYWORDS.map((k) => `- ${k}`).join("\n")}\n`;
 
   return new NextResponse(body, {
     status: 200,

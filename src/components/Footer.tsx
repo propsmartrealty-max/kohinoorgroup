@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { PROJECTS } from "@/data/projects";
 import { INSIGHT_ARTICLES } from "@/data/insights";
+import { PUNE_KEYWORD_DIRECTORY } from "@/data/puneKeywords";
 import { MapPin, Phone, Mail, ArrowUpRight, BookOpen } from "lucide-react";
 
 export default function Footer() {
@@ -113,6 +114,39 @@ export default function Footer() {
                 ))}
               </ul>
             </div>
+          </div>
+        </div>
+
+        {/* Pune Real Estate & Kohinoor Keyword Search Directory */}
+        <div className="py-10 border-b border-white/10 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h4 className="text-xs uppercase tracking-[0.2em] text-[#E03E46] font-semibold">
+              Pune Real Estate &amp; Kohinoor Search Directory
+            </h4>
+            <span className="text-[11px] text-white/50">
+              1 BHK, 2 BHK, 3 BHK, 4 BHK, Sky Duplex &amp; Commercial Across Pune
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
+            {PUNE_KEYWORD_DIRECTORY.map((cluster) => (
+              <div key={cluster.category} className="space-y-2.5">
+                <div className="font-semibold text-white/90">
+                  {cluster.category}
+                </div>
+                <ul className="space-y-1.5 text-white/65">
+                  {cluster.links.map((item) => (
+                    <li key={item.href + item.label}>
+                      <Link
+                        href={item.href}
+                        className="hover:text-[#E03E46] transition-colors block"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
 

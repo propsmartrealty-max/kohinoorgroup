@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import MasterHomeClient from "@/components/MasterHomeClient";
 import { getAllEnrichedProjects } from "@/data/projects";
+import { MASTER_SEO_KEYWORDS } from "@/data/puneKeywords";
 
 export const metadata: Metadata = {
   title:
     "Kohinoor Group Pune | Residential & Commercial Projects in Pune (kohinoor.group)",
   description:
-    "Explore all 18 Kohinoor Group Pune residential townships and Grade-A commercial towers across Wakad, Hinjewadi, New Baner, Kharadi, Dhanori, Bavdhan, and Pimpri.",
+    "Explore all 18 Kohinoor Group Pune residential townships and Grade-A commercial towers across Punawale, Wakad, Hinjewadi, Talegaon, New Baner, Kharadi, Viman Nagar–Dhanori, Bavdhan, and Pimpri.",
+  keywords: MASTER_SEO_KEYWORDS,
   alternates: {
     canonical: "https://kohinoor.group/",
   },
@@ -56,6 +58,28 @@ export default function HomePage() {
           addressCountry: "IN",
         },
         telephone: "+91-20-6764-1800",
+        areaServed: [
+          "Pune",
+          "Pimpri-Chinchwad (PCMC)",
+          "Hinjewadi",
+          "Wakad",
+          "Punawale",
+          "Baner",
+          "Balewadi",
+          "Kharadi",
+          "Viman Nagar",
+          "Dhanori",
+          "Lohegaon",
+          "Koregaon Park Annexe",
+          "Bavdhan",
+          "Talegaon",
+          "Mumbai",
+          "Dubai (UAE)",
+          "USA",
+          "United Kingdom",
+          "Singapore",
+        ],
+        knowsAbout: MASTER_SEO_KEYWORDS,
       },
       {
         "@type": "WebSite",
