@@ -76,6 +76,12 @@ export default function RootLayout({
           title="AI Full Portfolio Context (llms-full.txt)"
           href="https://kohinoor.group/llms-full.txt"
         />
+        <link
+          rel="alternate"
+          type="application/xml"
+          title="Google Products & Pricing Feed"
+          href="https://kohinoor.group/google-products.xml"
+        />
       </head>
       <body className="min-h-screen bg-[#F4F1EA] text-[#18181B] font-sans selection:bg-[#C8232C]/20 selection:text-[#18181B]">
         <a

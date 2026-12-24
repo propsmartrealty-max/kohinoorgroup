@@ -271,6 +271,138 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       "kohinoor-riverdale-kharadi-riverside-pune",
     ],
   },
+  {
+    slug: "kohinoor-uptown-avenue-punawale-vs-wakad-investment-artifact",
+    title: "Punawale vs. Wakad Real Estate Artifact: Why Kohinoor Uptown Avenue Leads",
+    metaTitle:
+      "Kohinoor Uptown Avenue Punawale vs Wakad Price & ROI Artifact | Kohinoor Group",
+    metaDescription:
+      "Compare Punawale and Downtown Wakad property prices, expressway access, and 2 & 3 BHK ROI at Kohinoor Uptown Avenue & Kohinoor Avantara.",
+    category: "Market Research Artifact",
+    corridorFocus: "Punawale • Wakad • NH-48",
+    readTime: "5 min read",
+    publishedDate: "2026-12-24",
+    heroImage: "/images/og/uptown-avenue/6acc7e7955f05_overviewboulevard.jpg",
+    summary:
+      "A data-backed comparison of Punawale's expressway-frontage growth against Downtown Wakad's established social infrastructure.",
+    keywords: [
+      "Kohinoor Uptown Avenue Punawale",
+      "2 BHK in Punawale Pune",
+      "3 BHK in Punawale Pune",
+      "Punawale vs Wakad property rates",
+      "Kohinoor Avantara Wakad",
+    ],
+    sections: [
+      {
+        heading: "Punawale Expressway Advantage & Price Entry",
+        body: "Located 3 minutes from the Mumbai–Pune Expressway and 10 minutes from Hinjewadi IT Park, Punawale offers 15%–20% lower entry ticket sizes than central Wakad while benefiting from identical West Pune IT employment drivers.",
+      },
+      {
+        heading: "Boulevard Living at Kohinoor Uptown Avenue",
+        body: "With MahaRERA registration P52100055120, tree-lined pedestrian boulevards, rooftop stargazing decks, and 2 & 3 BHK layouts from ₹78 L*, Uptown Avenue is engineered for both end-user families and long-term appreciation.",
+      },
+    ],
+    relatedProjectSlugs: [
+      "kohinoor-uptown-avenue-punawale-pune",
+      "kohinoor-avantara-downtown-wakad-pune",
+    ],
+  },
+  {
+    slug: "kohinoor-abhimaan-homes-talegaon-affordable-housing-guide",
+    title: "Talegaon & PCMC First-Home Artifact: Ready 1 & 2 BHKs at Abhimaan Homes",
+    metaTitle:
+      "Kohinoor Abhimaan Homes Talegaon | Ready 1 & 2 BHK Flats Near MIDC & Expressway",
+    metaDescription:
+      "Explore ready-to-move 1 & 2 BHK homes starting ₹36 L* with Zero GST at Kohinoor Abhimaan Homes, Talegaon Dabhade, Pune.",
+    category: "First-Home Artifact",
+    corridorFocus: "Talegaon • PCMC • MIDC",
+    readTime: "4 min read",
+    publishedDate: "2026-12-24",
+    heroImage: "/images/og/abhimaan-homes/68501124ce26b_abhiman-homes.webp",
+    summary:
+      "Why Talegaon's 11-acre inhabited township at Kohinoor Abhimaan Homes is Pune North-West's most accessible ready-possession community.",
+    keywords: [
+      "Kohinoor Abhimaan Homes Talegaon",
+      "1 BHK ready to move Talegaon",
+      "2 BHK in Talegaon Dabhade Pune",
+      "Affordable flats in Pune Zero GST",
+    ],
+    sections: [
+      {
+        heading: "Immediate Possession & Zero GST Advantage",
+        body: "Starting at ₹36 L* for 1 BHK and ₹48 L* for 2 BHK homes, Kohinoor Abhimaan Homes eliminates under-construction GST and waiting periods, offering an established 11-acre community 6 minutes from Talegaon Railway Station.",
+      },
+    ],
+    relatedProjectSlugs: [
+      "kohinoor-abhimaan-homes-talegaon-pune",
+      "kohinoor-courtyard-one-wakad-pune",
+    ],
+  },
+  {
+    slug: "pune-metro-line-3-hinjewadi-baner-wakad-property-impact",
+    title: "Pune Metro Line 3 Impact Artifact: Hinjewadi, Wakad & Baner Property Growth",
+    metaTitle:
+      "Pune Metro Line 3 Impact on Hinjewadi, Wakad & Baner Flats | Kohinoor Group",
+    metaDescription:
+      "How the 23.3 km Hinjewadi–Shivajinagar Metro Line 3 boosts rental yields and property values for Kohinoor Central Park, Avantara, Satori & Royale Towers.",
+    category: "Infrastructure Artifact",
+    corridorFocus: "Metro Line 3 • Hinjewadi • Baner",
+    readTime: "5 min read",
+    publishedDate: "2026-12-24",
+    heroImage: "/images/og/central-park/685054a5e7861_overview-img-28-5.webp",
+    summary:
+      "Mapping Pune Metro Line 3 stations against Kohinoor Group's West Pune residential townships.",
+    keywords: [
+      "Pune Metro Line 3 properties",
+      "Flats near Hinjewadi Metro station",
+      "Kohinoor Central Park Metro",
+      "Balewadi Metro station flats",
+    ],
+    sections: [
+      {
+        heading: "Transit-Oriented Appreciation Along Hinjewadi–Baner",
+        body: "Properties within 5–8 minutes of Metro Line 3 stations in Hinjewadi Phase 1 & 2, Wakad, and Balewadi consistently outperform wider city averages in both rental occupancy and resale liquidity.",
+      },
+    ],
+    relatedProjectSlugs: [
+      "kohinoor-central-park-hinjewadi-phase-2-pune",
+      "kohinoor-avantara-downtown-wakad-pune",
+      "kohinoor-satori-new-baner-mahalunge-pune",
+    ],
+  },
+  {
+    slug: "kohinoor-pune-price-carpet-area-master-comparison-2026",
+    title: "2026 Master Pricing & Carpet Area Artifact: All 18 Kohinoor Pune Projects",
+    metaTitle:
+      "Kohinoor Group Pune Price List & Carpet Area Comparison 2026 | All 18 Projects",
+    metaDescription:
+      "Complete 2026 price, configuration, possession & MahaRERA comparison artifact across all 18 Kohinoor Group residential and commercial projects in Pune.",
+    category: "Pricing & RERA Artifact",
+    corridorFocus: "All Pune • Residential & Commercial",
+    readTime: "6 min read",
+    publishedDate: "2026-12-24",
+    heroImage: "/images/og/world-towers-pimpri/6852272db3112_1.webp",
+    summary:
+      "A single structured reference comparing entry prices (₹36 L* to ₹4.35 Cr*), configurations, and possession dates across Pune.",
+    keywords: [
+      "Kohinoor Group Pune price list 2026",
+      "Kohinoor Pune MahaRERA numbers",
+      "Kohinoor 2 BHK 3 BHK 4 BHK price Pune",
+      "Kohinoor World Towers price Pimpri",
+    ],
+    sections: [
+      {
+        heading: "Residential Spectrum: ₹36 L* Smart Homes to ₹4.35 Cr* Legacy Residences",
+        body: "Whether you are a first-time buyer targeting ₹36 L*–₹84 L* in Talegaon, Dhanori, Punawale, or Hinjewadi, or an upgrader seeking ₹2.15 Cr*–₹4.35 Cr* residences in New Baner, every Kohinoor project publishes MahaRERA-verified carpet areas and transparent pricing.",
+      },
+    ],
+    relatedProjectSlugs: [
+      "kohinoor-uptown-avenue-punawale-pune",
+      "kohinoor-avantara-downtown-wakad-pune",
+      "kohinoor-central-park-hinjewadi-phase-2-pune",
+      "kohinoor-abhimaan-homes-talegaon-pune",
+    ],
+  },
 ];
 
 export function getInsightBySlug(slug: string): InsightArticle | undefined {

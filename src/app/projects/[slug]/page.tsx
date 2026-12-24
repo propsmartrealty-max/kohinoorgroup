@@ -209,6 +209,29 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         ),
       },
       {
+        "@type": "Product",
+        "@id": `${canonicalUrl}#product`,
+        name: `${project.name} — ${project.configurationsSummary} in ${project.zone}, Pune`,
+        description: `${project.tagline}. ${project.overview}`,
+        image: project.heroImage.startsWith("http")
+          ? project.heroImage
+          : `${BASE_URL}${project.heroImage}`,
+        sku: project.slug,
+        mpn: project.reraNumber.split(" / ")[0],
+        brand: {
+          "@type": "Brand",
+          name: "Kohinoor Group Pune",
+        },
+        offers: {
+          "@type": "AggregateOffer",
+          priceCurrency: "INR",
+          lowPrice: project.priceLakhs * 100_000,
+          offerCount: project.floorPlans.length,
+          availability: "https://schema.org/InStock",
+          url: canonicalUrl,
+        },
+      },
+      {
         "@type": "FAQPage",
         mainEntity: faqs.map((f) => ({
           "@type": "Question",

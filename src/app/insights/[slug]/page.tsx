@@ -57,6 +57,23 @@ export default async function InsightArticlePage({ params }: InsightPageProps) {
     .map((s) => getProjectBySlug(s))
     .filter(Boolean);
 
+  const faqs = [
+    {
+      q: `What is covered in "${article.title}"?`,
+      a: `${article.summary} Corridor focus: ${article.corridorFocus}.`,
+    },
+    {
+      q: `Which Kohinoor Group Pune projects are recommended for ${article.corridorFocus}?`,
+      a:
+        relatedProjects.length > 0
+          ? `Key MahaRERA-verified developments include ${relatedProjects
+              .map((p) => p && `${p.name} (${p.configurationsSummary}, starting ${p.startingPrice})`)
+              .filter(Boolean)
+              .join("; ")}.`
+          : `Explore all 18 Kohinoor Group Pune projects at ${BASE_URL}/projects.`,
+    },
+  ];
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -97,6 +114,17 @@ export default async function InsightArticlePage({ params }: InsightPageProps) {
           },
         },
         mainEntityOfPage: canonical,
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: f.a,
+          },
+        })),
       },
     ],
   };
@@ -202,6 +230,27 @@ export default async function InsightArticlePage({ params }: InsightPageProps) {
                   </span>
                 ))}
               </div>
+            </div>
+
+            {/* HTML5 Native FAQ Section */}
+            <div className="pt-6 border-t border-black/8 space-y-3">
+              <h2 className="font-serif text-2xl text-[#18181B]">
+                Key Takeaways &amp; FAQs
+              </h2>
+              {faqs.map((f) => (
+                <details
+                  key={f.q}
+                  open
+                  className="rounded-2xl bg-[#F4F1EA]/70 border border-black/8 p-4"
+                >
+                  <summary className="text-sm font-semibold text-[#18181B] cursor-pointer">
+                    {f.q}
+                  </summary>
+                  <p className="text-sm text-[#18181B]/75 mt-2 leading-relaxed">
+                    {f.a}
+                  </p>
+                </details>
+              ))}
             </div>
           </div>
 

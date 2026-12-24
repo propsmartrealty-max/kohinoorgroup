@@ -166,6 +166,9 @@ export default function Footer() {
               <a href="/feed.json" className="hover:text-[#E03E46] transition-colors">
                 JSON Feed
               </a>
+              <a href="/google-products.xml" className="hover:text-[#E03E46] transition-colors">
+                Google Products Feed
+              </a>
               <a href="/llms.txt" className="hover:text-[#E03E46] transition-colors">
                 AI Directory (llms.txt)
               </a>
