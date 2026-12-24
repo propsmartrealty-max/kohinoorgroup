@@ -19,7 +19,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "Applebot-Extended", allow: "/" },
       { userAgent: "DuckDuckBot", allow: "/" },
     ],
-    sitemap: "https://iamkohinoor.com/sitemap.xml",
-    host: "https://iamkohinoor.com",
+    sitemap: "https://kohinoor.group/sitemap.xml",
+    host: "https://kohinoor.group",
   };
 }

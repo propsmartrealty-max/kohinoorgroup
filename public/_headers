@@ -7,11 +7,11 @@
   X-Robots-Tag: index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1
 
 /
-  Link: <https://iamkohinoor.com/feed.xml>; rel="alternate"; type="application/rss+xml"
-  Link: <https://iamkohinoor.com/feed.json>; rel="alternate"; type="application/feed+json"
-  Link: <https://iamkohinoor.com/llms.txt>; rel="alternate"; type="text/plain"
-  Link: <https://iamkohinoor.com/llms-full.txt>; rel="alternate"; type="text/plain"
-  Link: <https://iamkohinoor.com/sitemap.xml>; rel="sitemap"; type="application/xml"
+  Link: <https://kohinoor.group/feed.xml>; rel="alternate"; type="application/rss+xml"
+  Link: <https://kohinoor.group/feed.json>; rel="alternate"; type="application/feed+json"
+  Link: <https://kohinoor.group/llms.txt>; rel="alternate"; type="text/plain"
+  Link: <https://kohinoor.group/llms-full.txt>; rel="alternate"; type="text/plain"
+  Link: <https://kohinoor.group/sitemap.xml>; rel="sitemap"; type="application/xml"
 
 /projects/*
   X-Robots-Tag: index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1

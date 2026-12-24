@@ -120,7 +120,7 @@ export default function ProjectMicrositeClient({
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>All 18 Projects</span>
               </Link>
-              <span className="px-3 py-1 rounded-full bg-white border border-black/8 text-[11px] font-mono text-[#C8232C]">
+              <span className="px-3 py-1 rounded-full bg-white border border-black/8 text-[11px] font-mono text-[#C8232C] max-w-full truncate">
                 /projects/{project.slug}.html
               </span>
             </div>
@@ -511,7 +511,13 @@ export default function ProjectMicrositeClient({
           </div>
 
           {(ogMedia?.masterLayoutImage || ogMedia?.reraLayoutImage) && (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div
+              className={`grid gap-5 ${
+                ogMedia?.masterLayoutImage && ogMedia?.reraLayoutImage
+                  ? "grid-cols-1 lg:grid-cols-2"
+                  : "grid-cols-1"
+              }`}
+            >
               {ogMedia?.masterLayoutImage && (
                 <button
                   type="button"
@@ -594,7 +600,15 @@ export default function ProjectMicrositeClient({
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div
+          className={`grid gap-5 ${
+            project.amenities.length === 1
+              ? "grid-cols-1"
+              : project.amenities.length === 2
+              ? "grid-cols-1 md:grid-cols-2"
+              : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+          }`}
+        >
           {project.amenities.map((group) => (
             <div
               key={group.zone}

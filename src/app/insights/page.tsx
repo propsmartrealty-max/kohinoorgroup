@@ -6,7 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowUpRight, BookOpen, MapPin, Clock } from "lucide-react";
 
-const BASE_URL = "https://iamkohinoor.com";
+const BASE_URL = "https://kohinoor.group";
 
 export const metadata: Metadata = {
   title:

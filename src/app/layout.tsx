@@ -17,7 +17,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://iamkohinoor.com"),
+  metadataBase: new URL("https://kohinoor.group"),
   title: "Kohinoor Group Pune | Sada Sukhi Raho — Luxury Residential & Commercial Landmarks",
   description:
     "Explore Kohinoor Group Pune's 40+ year legacy of residential townships and Grade-A commercial towers across Wakad, Hinjewadi, Baner, Kharadi, and Pimpri.",
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
   },
   alternates: {
     types: {
-      "application/rss+xml": "https://iamkohinoor.com/feed.xml",
-      "application/feed+json": "https://iamkohinoor.com/feed.json",
+      "application/rss+xml": "https://kohinoor.group/feed.xml",
+      "application/feed+json": "https://kohinoor.group/feed.json",
     },
   },
   icons: {
@@ -62,19 +62,19 @@ export default function RootLayout({
           rel="sitemap"
           type="application/xml"
           title="Kohinoor Group Pune Sitemap"
-          href="https://iamkohinoor.com/sitemap.xml"
+          href="https://kohinoor.group/sitemap.xml"
         />
         <link
           rel="alternate"
           type="text/plain"
           title="AI Search Directory (llms.txt)"
-          href="https://iamkohinoor.com/llms.txt"
+          href="https://kohinoor.group/llms.txt"
         />
         <link
           rel="alternate"
           type="text/plain"
           title="AI Full Portfolio Context (llms-full.txt)"
-          href="https://iamkohinoor.com/llms-full.txt"
+          href="https://kohinoor.group/llms-full.txt"
         />
       </head>
       <body className="min-h-screen bg-[#F4F1EA] text-[#18181B] font-sans selection:bg-[#C8232C]/20 selection:text-[#18181B]">

@@ -13,7 +13,7 @@ export interface Env {
   ASSETS?: FetcherAssetBinding;
 }
 
-const CANONICAL_ORIGIN = "https://iamkohinoor.com";
+const CANONICAL_ORIGIN = "https://kohinoor.group";
 
 const LEGACY_SLUG_REDIRECTS: Record<string, string> = {
   satori: "kohinoor-satori-new-baner-mahalunge-pune",
@@ -75,8 +75,11 @@ const kohinoorSeoEdgeWorker = {
       });
     }
 
-    // 2. Canonicalize www -> apex domain (301)
-    if (url.hostname === "www.iamkohinoor.com") {
+    // 2. Canonicalize www.kohinoor.group & *.pages.dev -> custom domain https://kohinoor.group (301)
+    if (
+      url.hostname === "www.kohinoor.group" ||
+      url.hostname === "kohinoorgroup.pages.dev"
+    ) {
       const target = new URL(url.pathname + url.search, CANONICAL_ORIGIN);
       return Response.redirect(target.toString(), 301);
     }

@@ -5,6 +5,10 @@
   "main": "workers/kohinoor-seo-edge.ts",
   "compatibility_date": "2026-12-25",
   "compatibility_flags": ["nodejs_compat"],
+  "routes": [
+    { "pattern": "kohinoor.group/*", "zone_name": "kohinoor.group" },
+    { "pattern": "www.kohinoor.group/*", "zone_name": "kohinoor.group" }
+  ],
   "observability": {
     "enabled": true,
     "traces": {

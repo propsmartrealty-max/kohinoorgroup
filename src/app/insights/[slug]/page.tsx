@@ -8,7 +8,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Clock, MapPin } from "lucide-react";
 
-const BASE_URL = "https://iamkohinoor.com";
+const BASE_URL = "https://kohinoor.group";
 
 interface InsightPageProps {
   params: Promise<{ slug: string }>;

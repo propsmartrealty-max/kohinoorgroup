@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Explore all 18 Kohinoor Group Pune residential townships and Grade-A commercial towers across Wakad, Hinjewadi, New Baner, Kharadi, Dhanori, Bavdhan, and Pimpri.",
   alternates: {
-    canonical: "https://iamkohinoor.com/",
+    canonical: "https://kohinoor.group/",
   },
   robots: {
     index: true,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: "https://iamkohinoor.com/",
+    url: "https://kohinoor.group/",
     title: "Kohinoor Group Pune | Sada Sukhi Raho — 18 Pune Landmarks",
     description:
       "Discover Kohinoor Group's 40+ year legacy in Pune: Satori, Avantara, Central Park, Kaleido, Riverdale, World Towers & more.",
@@ -38,10 +38,10 @@ export default function HomePage() {
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://iamkohinoor.com/#organization",
+        "@id": "https://kohinoor.group/#organization",
         name: "Kohinoor Group Pune",
-        url: "https://iamkohinoor.com/",
-        logo: "https://iamkohinoor.com/brand/kohinoor-logo.webp",
+        url: "https://kohinoor.group/",
+        logo: "https://kohinoor.group/brand/kohinoor-logo.webp",
         foundingDate: "1983",
         founder: {
           "@type": "Person",
@@ -59,10 +59,10 @@ export default function HomePage() {
       },
       {
         "@type": "WebSite",
-        "@id": "https://iamkohinoor.com/#website",
-        url: "https://iamkohinoor.com/",
+        "@id": "https://kohinoor.group/#website",
+        url: "https://kohinoor.group/",
         name: "Kohinoor Group Pune",
-        publisher: { "@id": "https://iamkohinoor.com/#organization" },
+        publisher: { "@id": "https://kohinoor.group/#organization" },
       },
       {
         "@type": "ItemList",
@@ -72,7 +72,7 @@ export default function HomePage() {
           "@type": "ListItem",
           position: index + 1,
           name: p.name,
-          url: `https://iamkohinoor.com/projects/${p.slug}.html`,
+          url: `https://kohinoor.group/projects/${p.slug}.html`,
         })),
       },
     ],

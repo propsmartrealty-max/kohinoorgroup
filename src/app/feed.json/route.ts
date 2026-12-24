@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getAllEnrichedProjects } from "@/data/projects";
 import { INSIGHT_ARTICLES } from "@/data/insights";
 
-const BASE_URL = "https://iamkohinoor.com";
+const BASE_URL = "https://kohinoor.group";
 
 export async function GET() {
   const projects = getAllEnrichedProjects();

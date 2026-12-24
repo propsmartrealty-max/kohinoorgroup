@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllEnrichedProjects } from "@/data/projects";
 import { INSIGHT_ARTICLES } from "@/data/insights";
 
-const BASE_URL = "https://iamkohinoor.com";
+const BASE_URL = "https://kohinoor.group";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projects = getAllEnrichedProjects();

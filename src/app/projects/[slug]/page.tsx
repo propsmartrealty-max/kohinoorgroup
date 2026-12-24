@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { PROJECTS, getProjectBySlug } from "@/data/projects";
 import ProjectMicrositeClient from "@/components/ProjectMicrositeClient";
 
-const BASE_URL = "https://iamkohinoor.com";
+const BASE_URL = "https://kohinoor.group";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
