@@ -1346,13 +1346,16 @@ export function getProjectBySlug(slug: string): Project | undefined {
 export function enrichProjectWithOg(project: Project): Project {
   const og = OG_MEDIA[project.ogKey];
   if (!og) return project;
+  const rawGallery =
+    og.galleryImages && og.galleryImages.length > 0
+      ? og.galleryImages
+      : project.galleryImages;
+  // Exclude masterLayoutImage from the thumbnail grid if it's already shown as the hero/master layout card, and deduplicate
+  const dedupedGallery = Array.from(new Set(rawGallery));
   return {
     ...project,
     heroImage: og.heroImage || project.heroImage,
-    galleryImages:
-      og.galleryImages && og.galleryImages.length > 0
-        ? og.galleryImages
-        : project.galleryImages,
+    galleryImages: dedupedGallery,
     reraNumber:
       og.reras && og.reras.length > 0
         ? og.reras.join(" / ")

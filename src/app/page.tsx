@@ -4,7 +4,7 @@ import { getAllEnrichedProjects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title:
-    "Kohinoor Group Pune | Residential & Commercial Projects in Pune (iamkohinoor.com)",
+    "Kohinoor Group Pune | Residential & Commercial Projects in Pune (kohinoor.group)",
   description:
     "Explore all 18 Kohinoor Group Pune residential townships and Grade-A commercial towers across Wakad, Hinjewadi, New Baner, Kharadi, Dhanori, Bavdhan, and Pimpri.",
   alternates: {

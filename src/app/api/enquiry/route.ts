@@ -67,12 +67,45 @@ export async function POST(request: NextRequest) {
     }
 
     const referenceId = `KGP-${randomUUID().slice(0, 6).toUpperCase()}`;
+    const receivedAt = new Date().toISOString();
+
+    // Structured log captured by Cloudflare Workers Logs (observability.enabled = true)
+    console.log(
+      JSON.stringify({
+        event: "kohinoor_enquiry_received",
+        referenceId,
+        project,
+        visitDate: visitDate || null,
+        receivedAt,
+      })
+    );
+
+    // Optional CRM / Email webhook forwarding when ENQUIRY_WEBHOOK_URL is configured
+    const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL;
+    if (webhookUrl) {
+      await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          referenceId,
+          name,
+          phone,
+          email: email || null,
+          project,
+          visitDate: visitDate || null,
+          source: "kohinoor.group",
+          receivedAt,
+        }),
+      }).catch(() => {
+        // Non-blocking: still confirm to the visitor if webhook temporarily times out
+      });
+    }
 
     return NextResponse.json(
       {
         ok: true,
         referenceId,
-        receivedAt: new Date().toISOString(),
+        receivedAt,
         project,
         visitDate: visitDate || null,
       },
