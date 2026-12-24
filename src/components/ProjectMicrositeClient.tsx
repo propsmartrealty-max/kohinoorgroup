@@ -91,8 +91,8 @@ export default function ProjectMicrositeClient({
             Home
           </Link>
           <span>/</span>
-          <Link href="/#portfolio" className="hover:text-[#C8232C] transition-colors">
-            {project.category} Projects
+          <Link href="/projects" className="hover:text-[#C8232C] transition-colors">
+            All Projects
           </Link>
           <span>/</span>
           <Link href="/#corridors" className="hover:text-[#C8232C] transition-colors">
@@ -438,6 +438,50 @@ export default function ProjectMicrositeClient({
           </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Crawl-Friendly Complete Unit Configurations & Carpet Area Table (100% SSR HTML) */}
+        <div className="mt-10 rounded-3xl bg-white border border-black/8 overflow-hidden shadow-xs">
+          <div className="px-6 py-4 bg-[#F4F1EA]/70 border-b border-black/8 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 className="font-serif text-2xl text-[#18181B]">
+              All {project.name} Configurations &amp; MahaRERA Carpet Areas
+            </h3>
+            <span className="text-xs font-mono text-[#C8232C]">
+              MahaRERA: {project.reraNumber}
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead className="bg-[#18181B] text-white text-[11px] uppercase tracking-wider">
+                <tr>
+                  <th className="py-3 px-5">Configuration</th>
+                  <th className="py-3 px-5">Unit Type</th>
+                  <th className="py-3 px-5">MahaRERA Carpet Area</th>
+                  <th className="py-3 px-5">Indicative Price</th>
+                  <th className="py-3 px-5">Key Highlights</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-black/8">
+                {project.floorPlans.map((fp) => (
+                  <tr key={fp.id} className="hover:bg-[#F4F1EA]/40">
+                    <td className="py-3.5 px-5 font-semibold text-[#18181B]">
+                      {fp.label}
+                    </td>
+                    <td className="py-3.5 px-5 text-[#18181B]/75">{fp.type}</td>
+                    <td className="py-3.5 px-5 font-medium text-[#18181B]">
+                      {fp.carpetArea}
+                    </td>
+                    <td className="py-3.5 px-5 font-semibold text-[#C8232C]">
+                      {fp.price}
+                    </td>
+                    <td className="py-3.5 px-5 text-[#18181B]/70 text-xs">
+                      {fp.highlights.join(" • ")}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       {/* MASTER LAYOUT & GALLERY */}
@@ -737,21 +781,14 @@ export default function ProjectMicrositeClient({
                       }`}
                     />
                   </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: ARCHITECTURAL_EASE }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-6 pb-5 text-sm text-[#18181B]/75 leading-relaxed border-t border-black/5 pt-3">
-                          {item.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/* Always rendered in SSR HTML so Googlebot & AI fetchers index every answer */}
+                  <div
+                    className={`px-6 text-sm text-[#18181B]/75 leading-relaxed border-t border-black/5 transition-all duration-300 ${
+                      isOpen ? "pb-5 pt-3 max-h-96 opacity-100" : "max-h-0 opacity-0 overflow-hidden py-0 border-t-0"
+                    }`}
+                  >
+                    {item.a}
+                  </div>
                 </div>
               );
             })}
