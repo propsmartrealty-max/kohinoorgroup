@@ -6,7 +6,7 @@ const BASE_URL = "https://kohinoor.group";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projects = getAllEnrichedProjects();
-  const now = new Date("2026-12-25");
+  const now = new Date("2026-12-24T19:30:00Z");
 
   const projectEntries: MetadataRoute.Sitemap = projects.map((project) => ({
     url: `${BASE_URL}/projects/${project.slug}.html`,
