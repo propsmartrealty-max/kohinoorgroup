@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kohinoor-group-pune-seo-edge",
+  "account_id": "8ebaa492901dbda659764993f5ebd698",
   "main": "workers/kohinoor-seo-edge.ts",
   "compatibility_date": "2026-12-25",
   "compatibility_flags": ["nodejs_compat"],
