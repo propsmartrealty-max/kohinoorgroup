@@ -129,6 +129,7 @@ export default function MasterHomeClient() {
       <ScrollProgressBar />
       <Navbar variant="master" onOpenEnquiry={openEnquiry} />
 
+      <main id="main-content">
       {/* SUNLIT SPLIT-SCREEN EDITORIAL HERO */}
       <section className="relative overflow-hidden pt-28 pb-14 lg:pt-32 lg:pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <motion.img
@@ -741,6 +742,7 @@ export default function MasterHomeClient() {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
 
@@ -789,6 +791,9 @@ export default function MasterHomeClient() {
             className="fixed inset-0 z-[105] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="compare-modal-title"
               initial={{ opacity: 0, scale: 0.94, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
@@ -801,7 +806,7 @@ export default function MasterHomeClient() {
                 <span className="text-[10px] uppercase tracking-widest text-[#C8232C] font-semibold">
                   Side-by-Side Matrix
                 </span>
-                <h3 className="font-serif text-3xl text-[#18181B]">
+                <h3 id="compare-modal-title" className="font-serif text-3xl text-[#18181B]">
                   Compare Selected Projects
                 </h3>
               </div>

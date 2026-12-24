@@ -52,6 +52,9 @@ export default function EnquiryModal({
           className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="enquiry-modal-title"
             initial={{ opacity: 0, scale: 0.94, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
@@ -94,7 +97,7 @@ export default function EnquiryModal({
               <span className="text-[11px] uppercase tracking-[0.2em] text-[#C8232C] font-semibold">
                 Kohinoor Direct Concierge
               </span>
-              <h3 className="font-serif text-3xl text-[#18181B] mt-1">
+              <h3 id="enquiry-modal-title" className="font-serif text-3xl text-[#18181B] mt-1">
                 Schedule a Private Tour
               </h3>
               <p className="text-xs text-[#18181B]/60 mt-1">
@@ -104,10 +107,11 @@ export default function EnquiryModal({
 
             <div className="space-y-3.5">
               <div>
-                <label className="block text-[11px] uppercase tracking-wider text-[#18181B]/60 mb-1">
+                <label htmlFor="enquiry-project" className="block text-[11px] uppercase tracking-wider text-[#18181B]/60 mb-1">
                   Select Project
                 </label>
                 <select
+                  id="enquiry-project"
                   value={project}
                   onChange={(e) => setSelectedProject(e.target.value)}
                   className="w-full rounded-xl bg-[#F4F1EA] border border-black/10 px-3.5 py-2.5 text-sm text-[#18181B] focus:outline-none focus:border-[#C8232C]"
@@ -122,10 +126,11 @@ export default function EnquiryModal({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#18181B]/60 mb-1">
+                  <label htmlFor="enquiry-name" className="block text-[11px] uppercase tracking-wider text-[#18181B]/60 mb-1">
                     Full Name *
                   </label>
                   <input
+                    id="enquiry-name"
                     type="text"
                     required
                     value={name}
@@ -135,10 +140,11 @@ export default function EnquiryModal({
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#18181B]/60 mb-1">
+                  <label htmlFor="enquiry-phone" className="block text-[11px] uppercase tracking-wider text-[#18181B]/60 mb-1">
                     Mobile Number *
                   </label>
                   <input
+                    id="enquiry-phone"
                     type="tel"
                     required
                     value={phone}
@@ -151,10 +157,11 @@ export default function EnquiryModal({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#18181B]/60 mb-1">
+                  <label htmlFor="enquiry-email" className="block text-[11px] uppercase tracking-wider text-[#18181B]/60 mb-1">
                     Email
                   </label>
                   <input
+                    id="enquiry-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -163,10 +170,11 @@ export default function EnquiryModal({
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#18181B]/60 mb-1 flex items-center gap-1">
+                  <label htmlFor="enquiry-date" className="block text-[11px] uppercase tracking-wider text-[#18181B]/60 mb-1 flex items-center gap-1">
                     <Calendar className="w-3 h-3 text-[#C8232C]" /> Preferred Date
                   </label>
                   <input
+                    id="enquiry-date"
                     type="date"
                     value={visitDate}
                     onChange={(e) => setVisitDate(e.target.value)}

@@ -80,7 +80,7 @@ export default function ProjectMicrositeClient({
       />
 
       {/* SPLIT ARCHITECTURAL HERO */}
-      <main>
+      <main id="main-content">
       <section className="pt-28 pb-12 lg:pt-32 lg:pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {/* Google-Standard Semantic Breadcrumbs */}
         <nav
@@ -223,9 +223,11 @@ export default function ProjectMicrositeClient({
             transition={{ duration: 0.7, delay: 0.1, ease: ARCHITECTURAL_EASE }}
             className="lg:col-span-6"
           >
-            <div
+            <button
+              type="button"
               onClick={() => openLightboxUrl(project.heroImage)}
-              className="relative h-[360px] sm:h-[480px] rounded-3xl overflow-hidden bg-[#18181B] shadow-2xl border border-black/10 cursor-pointer group"
+              aria-label={`Open ${project.name} photo gallery (${allLightboxImages.length} photos)`}
+              className="relative w-full text-left h-[360px] sm:h-[480px] rounded-3xl overflow-hidden bg-[#18181B] shadow-2xl border border-black/10 cursor-pointer group block"
             >
               <Image
                 src={project.heroImage}
@@ -243,7 +245,7 @@ export default function ProjectMicrositeClient({
                   View {allLightboxImages.length} Photos
                 </span>
               </div>
-            </div>
+            </button>
           </motion.div>
         </div>
       </section>
@@ -467,9 +469,10 @@ export default function ProjectMicrositeClient({
           {(ogMedia?.masterLayoutImage || ogMedia?.reraLayoutImage) && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               {ogMedia?.masterLayoutImage && (
-                <div
+                <button
+                  type="button"
                   onClick={() => openLightboxUrl(ogMedia.masterLayoutImage)}
-                  className="group rounded-2xl overflow-hidden border border-black/10 bg-[#F4F1EA] cursor-pointer"
+                  className="group w-full text-left rounded-2xl overflow-hidden border border-black/10 bg-[#F4F1EA] cursor-pointer block"
                 >
                   <div className="relative h-64 sm:h-72">
                     <Image
@@ -483,12 +486,13 @@ export default function ProjectMicrositeClient({
                     <span className="font-semibold">Master Layout &amp; Podium View</span>
                     <span className="text-[#C8232C] font-medium">Expand →</span>
                   </div>
-                </div>
+                </button>
               )}
               {ogMedia?.reraLayoutImage && (
-                <div
+                <button
+                  type="button"
                   onClick={() => openLightboxUrl(ogMedia.reraLayoutImage)}
-                  className="group rounded-2xl overflow-hidden border border-black/10 bg-[#F4F1EA] cursor-pointer"
+                  className="group w-full text-left rounded-2xl overflow-hidden border border-black/10 bg-[#F4F1EA] cursor-pointer block"
                 >
                   <div className="relative h-64 sm:h-72">
                     <Image
@@ -502,7 +506,7 @@ export default function ProjectMicrositeClient({
                     <span className="font-semibold">Official MahaRERA &amp; Plan Dossier</span>
                     <span className="text-[#C8232C] font-medium">Expand →</span>
                   </div>
-                </div>
+                </button>
               )}
             </div>
           )}
@@ -603,9 +607,9 @@ export default function ProjectMicrositeClient({
                     <span className="text-[10px] uppercase tracking-wider text-[#C8232C] font-semibold">
                       {c.category}
                     </span>
-                    <h4 className="text-sm font-semibold text-[#18181B]">
+                    <h3 className="text-sm font-semibold text-[#18181B]">
                       {c.landmark}
-                    </h4>
+                    </h3>
                   </div>
                   <div className="text-right">
                     <span className="text-sm font-bold text-[#18181B] block">
@@ -633,9 +637,9 @@ export default function ProjectMicrositeClient({
             <div className="rounded-2xl border border-black/8 divide-y divide-black/8 bg-[#F4F1EA]/50 overflow-hidden">
               {project.specifications.map((spec) => (
                 <div key={spec.category} className="p-4 space-y-1">
-                  <h4 className="text-[11px] uppercase tracking-wider text-[#C8232C] font-semibold">
+                  <h3 className="text-[11px] uppercase tracking-wider text-[#C8232C] font-semibold">
                     {spec.category}
-                  </h4>
+                  </h3>
                   <p className="text-sm text-[#18181B]/85">{spec.details}</p>
                 </div>
               ))}

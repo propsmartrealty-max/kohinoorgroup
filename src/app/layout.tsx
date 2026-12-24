@@ -37,10 +37,16 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${cormorant.variable} ${jakarta.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#FAF8F5] text-[#141413] font-sans selection:bg-[#C8A464]/30 selection:text-[#141413]">
+      <body className="min-h-screen bg-[#F4F1EA] text-[#18181B] font-sans selection:bg-[#C8232C]/20 selection:text-[#18181B]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#C8232C] focus:text-white focus:text-xs focus:font-semibold"
+        >
+          Skip to main content
+        </a>
         {children}
       </body>
     </html>
