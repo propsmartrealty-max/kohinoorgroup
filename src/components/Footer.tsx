@@ -1,0 +1,106 @@
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { PROJECTS } from "@/data/projects";
+import { MapPin, Phone, Mail, ArrowUpRight } from "lucide-react";
+
+export default function Footer() {
+  const residential = PROJECTS.filter((p) => p.category === "Residential");
+  const commercial = PROJECTS.filter((p) => p.category === "Commercial");
+
+  return (
+    <footer id="contact" className="bg-[#18181B] text-[#F4F1EA]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
+          {/* Brand Summary */}
+          <div className="lg:col-span-4 space-y-5">
+            <div className="inline-flex items-center">
+              <Image
+                src="/brand/kohinoor-logo.webp"
+                alt="Kohinoor Group Pune"
+                width={150}
+                height={40}
+                className="h-10 w-auto object-contain"
+              />
+            </div>
+            <p className="text-sm text-white/65 leading-relaxed">
+              Four decades of architectural integrity across Pune &amp; PCMC—54+
+              delivered landmarks, 13M+ sq. ft. built, and 20,000+ happy
+              families.
+            </p>
+            <div className="space-y-2.5 text-xs text-white/75 pt-2">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#E03E46] shrink-0 mt-0.5" />
+                <span>
+                  Kohinoor Corporate House, Senapati Bapat Road, Shivajinagar,
+                  Pune 411016
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-[#E03E46] shrink-0" />
+                <span>+91 20 6764 1800 / +91 70309 80980</span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Mail className="w-4 h-4 text-[#E03E46] shrink-0" />
+                <span>marketing@kohinoorpune.com</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Residential Directory */}
+          <div className="lg:col-span-5 space-y-4">
+            <h4 className="text-xs uppercase tracking-[0.2em] text-[#E03E46] font-semibold">
+              Residential Portfolio ({residential.length} Pages)
+            </h4>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-xs">
+              {residential.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/projects/${p.slug}.html`}
+                    className="group flex items-center justify-between text-white/80 hover:text-[#E03E46] transition-colors py-0.5"
+                  >
+                    <span className="truncate pr-2">{p.name}</span>
+                    <ArrowUpRight className="w-3 h-3 opacity-40 group-hover:opacity-100 shrink-0" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Commercial Directory */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="text-xs uppercase tracking-[0.2em] text-[#E03E46] font-semibold">
+              Commercial Landmarks ({commercial.length})
+            </h4>
+            <ul className="space-y-3 text-xs">
+              {commercial.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/projects/${p.slug}.html`}
+                    className="group flex flex-col text-white/80 hover:text-[#E03E46] transition-colors"
+                  >
+                    <span className="font-medium flex items-center gap-1">
+                      {p.name}
+                      <ArrowUpRight className="w-3 h-3 opacity-40 group-hover:opacity-100" />
+                    </span>
+                    <span className="text-[11px] font-mono text-white/40">
+                      /projects/{p.slug}.html
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-white/45">
+          <p>© 2026 Kohinoor Group Pune. Reference: iamkohinoor.com</p>
+          <p className="max-w-xl md:text-right">
+            All projects are MahaRERA registered (maharera.mahaonline.gov.in).
+            Details, specifications &amp; prices are indicative.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
