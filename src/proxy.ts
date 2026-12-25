@@ -144,6 +144,7 @@ export function proxy(request: NextRequest) {
   if (
     (request.method === "GET" || request.method === "HEAD") &&
     !lowerPath.startsWith("/api/") &&
+    !lowerPath.startsWith("/.well-known/") &&
     !STATIC_ASSET_EXT_RE.test(lowerPath) &&
     prefersMarkdown(request.headers.get("accept"))
   ) {
