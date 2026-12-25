@@ -1,3 +1,5 @@
+import { PROJECT_DEEP_GUIDES } from "./projectDeepGuides";
+
 export interface InsightArticle {
   slug: string;
   title: string;
@@ -18,7 +20,7 @@ export interface InsightArticle {
   relatedProjectSlugs: string[];
 }
 
-export const INSIGHT_ARTICLES: InsightArticle[] = [
+export const BASE_INSIGHT_ARTICLES: InsightArticle[] = [
   {
     slug: "pune-real-estate-market-guide-kohinoor-group",
     title: "Complete Guide to Kohinoor Group Projects Across Pune (2026–2028)",
@@ -507,6 +509,11 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       "kohinoor-courtyard-one-wakad-pune"
     ]
   },
+];
+
+export const INSIGHT_ARTICLES: InsightArticle[] = [
+  ...BASE_INSIGHT_ARTICLES,
+  ...PROJECT_DEEP_GUIDES,
 ];
 
 export function getInsightBySlug(slug: string): InsightArticle | undefined {

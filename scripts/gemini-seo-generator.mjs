@@ -205,7 +205,7 @@ if (dryRun) {
   process.exit(0);
 }
 
-const marker = "\n];\n\nexport function getInsightBySlug";
+const marker = "\n];\n\nexport const INSIGHT_ARTICLES";
 const idx = insightsSource.indexOf(marker);
 if (idx === -1) {
   throw new Error("Could not locate INSIGHT_ARTICLES closing marker in src/data/insights.ts");
