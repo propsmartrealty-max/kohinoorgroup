@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 const ACP_DISCOVERY = {
   protocol: {
     name: "acp",
-    version: "1.0",
+    version: "2026-01-30",
   },
   api_base_url: "https://kohinoor.group/api",
   transports: ["rest", "jsonrpc"],
