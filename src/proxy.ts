@@ -179,6 +179,15 @@ export function proxy(request: NextRequest) {
   } else {
     response.headers.append("Vary", "Accept");
     response.headers.set(
+      "Link",
+      [
+        '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
+        '</api/openapi.json>; rel="service-desc"; type="application/openapi+json"',
+        '</llms-full.txt>; rel="service-doc"; type="text/plain"',
+        '</llms.txt>; rel="describedby"; type="text/plain"',
+      ].join(", ")
+    );
+    response.headers.set(
       "X-Robots-Tag",
       "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
     );
