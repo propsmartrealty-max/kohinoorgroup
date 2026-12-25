@@ -62,6 +62,33 @@ const STATIC_301_REDIRECTS: Record<string, string> = {
   "/growth-timeline": "/#philosophy",
 };
 
+const STATIC_ASSET_EXT_RE =
+  /\.(?:xml|json|txt|png|jpe?g|gif|webp|avif|svg|ico|css|js|mjs|woff2?|ttf|eot|map|pdf)$/i;
+
+function prefersMarkdown(acceptHeader: string | null): boolean {
+  if (!acceptHeader) return false;
+  let markdownQ = -1;
+  let htmlQ = -1;
+
+  for (const part of acceptHeader.split(",")) {
+    const [rawType, ...params] = part.trim().toLowerCase().split(";");
+    let q = 1.0;
+    for (const param of params) {
+      const match = param.trim().match(/^q=([0-9.]+)$/);
+      if (match) {
+        q = Number.parseFloat(match[1]);
+      }
+    }
+    if (rawType === "text/markdown") {
+      markdownQ = Math.max(markdownQ, q);
+    } else if (rawType === "text/html" || rawType === "application/xhtml+xml") {
+      htmlQ = Math.max(htmlQ, q);
+    }
+  }
+
+  return markdownQ > 0 && markdownQ >= htmlQ;
+}
+
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const host = (request.headers.get("host") || "").split(":")[0].toLowerCase();
@@ -113,7 +140,30 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  // 6. Harden X-Robots-Tag & Security Headers on every SSR/SSG response
+  // 6. Content Negotiation: Markdown for Agents (Accept: text/markdown)
+  if (
+    (request.method === "GET" || request.method === "HEAD") &&
+    !lowerPath.startsWith("/api/") &&
+    !STATIC_ASSET_EXT_RE.test(lowerPath) &&
+    prefersMarkdown(request.headers.get("accept"))
+  ) {
+    const rewriteUrl = new URL(
+      `/api/markdown?path=${encodeURIComponent(pathname)}`,
+      request.url
+    );
+    const mdResponse = NextResponse.rewrite(rewriteUrl);
+    mdResponse.headers.set("Vary", "Accept");
+    mdResponse.headers.set("X-Content-Type-Options", "nosniff");
+    mdResponse.headers.set("X-Frame-Options", "SAMEORIGIN");
+    mdResponse.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    mdResponse.headers.set(
+      "X-Robots-Tag",
+      "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    );
+    return mdResponse;
+  }
+
+  // 7. Harden X-Robots-Tag, Vary & Security Headers on every SSR/SSG response
   const response = NextResponse.next();
   response.headers.set("X-Content-Type-Options", "nosniff");
   response.headers.set("X-Frame-Options", "SAMEORIGIN");
@@ -122,6 +172,7 @@ export function proxy(request: NextRequest) {
   if (lowerPath.startsWith("/api/")) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   } else {
+    response.headers.append("Vary", "Accept");
     response.headers.set(
       "X-Robots-Tag",
       "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
