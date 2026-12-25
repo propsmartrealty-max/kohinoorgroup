@@ -4,7 +4,7 @@ import Image from "next/image";
 import { PROJECTS } from "@/data/projects";
 import { INSIGHT_ARTICLES } from "@/data/insights";
 import { PUNE_KEYWORD_DIRECTORY } from "@/data/puneKeywords";
-import { MapPin, Phone, Mail, ArrowUpRight, BookOpen, MessageCircle } from "lucide-react";
+import { MapPin, Phone, ArrowUpRight, BookOpen, MessageCircle } from "lucide-react";
 
 export default function Footer() {
   const residential = PROJECTS.filter((p) => p.category === "Residential");
@@ -53,12 +53,6 @@ export default function Footer() {
                   className="hover:text-[#25D366] transition-colors"
                 >
                   WhatsApp Enquiry: +91 77440 09295
-                </a>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#E03E46] shrink-0" />
-                <a href="mailto:propsmartrealty@gmail.com" className="hover:text-[#E03E46] transition-colors">
-                  propsmartrealty@gmail.com
                 </a>
               </div>
             </div>

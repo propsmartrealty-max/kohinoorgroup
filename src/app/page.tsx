@@ -58,7 +58,6 @@ export default function HomePage() {
           addressCountry: "IN",
         },
         telephone: "+91-77440-09295",
-        email: "propsmartrealty@gmail.com",
         areaServed: [
           "Pune",
           "Pimpri-Chinchwad (PCMC)",

@@ -263,7 +263,7 @@ export default function EnquiryModal({
             <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-1 text-[11px] text-[#18181B]/60">
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#C8232C]" />
-                <span>Sent to propsmartrealty@gmail.com • Zero-Spam</span>
+                <span>100% Zero-Spam Guarantee • Direct Desk</span>
               </span>
               <a
                 href={`https://wa.me/917744009295?text=${encodeURIComponent(
