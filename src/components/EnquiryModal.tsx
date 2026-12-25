@@ -1,10 +1,36 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import Script from "next/script";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, CheckCircle2, Calendar, ShieldCheck, MessageCircle } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { ARCHITECTURAL_EASE } from "./MotionPrimitives";
+
+type TurnstileWidgetId = string;
+type TurnstileApi = {
+  render: (
+    container: HTMLElement,
+    options: {
+      sitekey: string;
+      action: string;
+      theme?: "light" | "dark" | "auto";
+      callback: (token: string) => void;
+      "expired-callback"?: () => void;
+    }
+  ) => TurnstileWidgetId;
+  reset: (widgetId: TurnstileWidgetId) => void;
+  remove?: (widgetId: TurnstileWidgetId) => void;
+};
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
+
+const TURNSTILE_SITE_KEY =
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAHBLLct4Avwtkyzd";
 
 interface EnquiryModalProps {
   isOpen: boolean;
@@ -23,12 +49,35 @@ export default function EnquiryModal({
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
   const [visitDate, setVisitDate] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const turnstileContainer = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<TurnstileWidgetId | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [referenceId, setReferenceId] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const project = selectedProject ?? defaultProject ?? PROJECTS[0].name;
+
+  const renderTurnstile = useCallback(() => {
+    if (!isOpen || !turnstileContainer.current || !window.turnstile) return;
+    if (widgetIdRef.current !== null) return;
+    widgetIdRef.current = window.turnstile.render(turnstileContainer.current, {
+      sitekey: TURNSTILE_SITE_KEY,
+      action: "enquiry",
+      theme: "light",
+      callback: (token: string) => setTurnstileToken(token),
+      "expired-callback": () => setTurnstileToken(""),
+    });
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (isOpen && !submitted) {
+      const id = setTimeout(renderTurnstile, 50);
+      return () => clearTimeout(id);
+    }
+    return undefined;
+  }, [isOpen, submitted, renderTurnstile]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,11 +94,16 @@ export default function EnquiryModal({
           project,
           visitDate,
           companyWebsite: honeypot,
+          turnstileToken,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
         setErrorMsg(data.error || "Unable to submit request. Please check your details.");
+        if (widgetIdRef.current !== null && window.turnstile) {
+          window.turnstile.reset(widgetIdRef.current);
+          setTurnstileToken("");
+        }
         return;
       }
       setReferenceId(data.referenceId || null);
@@ -62,6 +116,11 @@ export default function EnquiryModal({
   };
 
   const resetAndClose = () => {
+    if (widgetIdRef.current !== null && window.turnstile?.remove) {
+      window.turnstile.remove(widgetIdRef.current);
+    }
+    widgetIdRef.current = null;
+    setTurnstileToken("");
     setSubmitted(false);
     setErrorMsg(null);
     setReferenceId(null);
@@ -75,7 +134,13 @@ export default function EnquiryModal({
   };
 
   return (
-    <AnimatePresence>
+    <>
+      <Script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+        strategy="afterInteractive"
+        onReady={renderTurnstile}
+      />
+      <AnimatePresence>
       {isOpen && (
         <motion.div
           initial={{ opacity: 0 }}
@@ -252,9 +317,11 @@ export default function EnquiryModal({
               </p>
             )}
 
+            <div ref={turnstileContainer} className="min-h-[65px]" />
+
             <button
               type="submit"
-              disabled={submitting}
+              disabled={submitting || !turnstileToken}
               className="w-full py-3.5 rounded-xl bg-[#C8232C] hover:bg-[#A31921] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer"
             >
               {submitting ? "Submitting..." : "Confirm Priority Callback"}
@@ -283,5 +350,6 @@ export default function EnquiryModal({
         </motion.div>
       )}
     </AnimatePresence>
+    </>
   );
 }

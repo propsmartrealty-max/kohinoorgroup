@@ -260,6 +260,7 @@ export default function MasterHomeClient() {
                         src={activeSpotlight.heroImage}
                         alt={`${activeSpotlight.name} in ${activeSpotlight.location}, Pune — ${activeSpotlight.configurationsSummary}`}
                         fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
                         priority
                         className="object-cover group-hover:scale-105 transition-transform duration-700"
                       />
@@ -468,6 +469,7 @@ export default function MasterHomeClient() {
                               src={project.heroImage}
                               alt={`${project.name} in ${project.location}, ${project.zone}, Pune — ${project.configurationsSummary}`}
                               fill
+                              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                               className="object-cover group-hover:scale-105 transition-transform duration-500"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />

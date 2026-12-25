@@ -15,6 +15,10 @@
       "enabled": true
     }
   },
+  "vars": {
+    "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAHBLLct4Avwtkyzd",
+    "TURNSTILE_HOSTNAMES": "kohinoor.group,www.kohinoor.group"
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

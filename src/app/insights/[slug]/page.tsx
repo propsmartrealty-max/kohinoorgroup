@@ -184,6 +184,7 @@ export default async function InsightArticlePage({ params }: InsightPageProps) {
                 src={article.heroImage}
                 alt={`${article.title} — ${article.corridorFocus}`}
                 fill
+                sizes="(max-width: 1024px) 100vw, 900px"
                 priority
                 className="object-cover"
               />

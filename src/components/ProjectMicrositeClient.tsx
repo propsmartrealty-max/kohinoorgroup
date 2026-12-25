@@ -234,6 +234,7 @@ export default function ProjectMicrositeClient({
                 src={project.heroImage}
                 alt={`${project.name} architectural exterior in ${project.location}, ${project.zone}, Pune`}
                 fill
+                sizes="(max-width: 1024px) 100vw, 55vw"
                 priority
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
@@ -530,6 +531,7 @@ export default function ProjectMicrositeClient({
                       src={ogMedia.masterLayoutImage}
                       alt={`${project.name} ${project.location} Master Layout and Podium Plan`}
                       fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
@@ -550,6 +552,7 @@ export default function ProjectMicrositeClient({
                       src={ogMedia.reraLayoutImage}
                       alt={`${project.name} ${project.location} MahaRERA ${project.reraNumber} Official Plan`}
                       fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
@@ -582,6 +585,7 @@ export default function ProjectMicrositeClient({
                   src={img}
                   alt={`${project.name} ${project.location} architecture and lifestyle view ${idx + 1}`}
                   fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </motion.button>

@@ -38,6 +38,59 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: true, referenceId: "KGP-VERIFIED" });
     }
 
+    // Canonical Cloudflare Turnstile server-side verification (fail-closed when configured)
+    const turnstileSecret = process.env.TURNSTILE_SECRET;
+    if (turnstileSecret) {
+      const token = body.turnstileToken ?? body["cf-turnstile-response"];
+      const expectedAction = "enquiry";
+      const expectedHostnames = new Set(
+        (process.env.TURNSTILE_HOSTNAMES ?? "kohinoor.group,www.kohinoor.group")
+          .split(",")
+          .map((h) => h.trim())
+          .filter(Boolean)
+      );
+
+      if (typeof token !== "string" || token.length === 0 || token.length > 2048 || expectedHostnames.size === 0) {
+        return NextResponse.json(
+          { error: "Please complete the human verification check." },
+          { status: 403 }
+        );
+      }
+
+      let verifyResult: { success?: boolean; action?: string; hostname?: string };
+      try {
+        const svRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          signal: AbortSignal.timeout(10_000),
+          body: new URLSearchParams({
+            secret: turnstileSecret,
+            response: token,
+            remoteip: ip,
+          }),
+        });
+        if (!svRes.ok) throw new Error(`siteverify ${svRes.status}`);
+        verifyResult = await svRes.json();
+      } catch {
+        return NextResponse.json(
+          { error: "Security verification failed. Please retry." },
+          { status: 403 }
+        );
+      }
+
+      if (
+        !verifyResult.success ||
+        verifyResult.action !== expectedAction ||
+        !verifyResult.hostname ||
+        !expectedHostnames.has(verifyResult.hostname)
+      ) {
+        return NextResponse.json(
+          { error: "Verification check expired or invalid. Please retry." },
+          { status: 403 }
+        );
+      }
+    }
+
     const name = sanitize(body.name, 100);
     const phone = sanitize(body.phone, 24);
     const email = sanitize(body.email, 120);
