@@ -24,9 +24,11 @@ function getSortedProjects(): Project[] {
   });
 }
 
-function markdownResponse(markdown: string, status = 200): NextResponse {
-  const approxTokens = Math.max(1, Math.ceil(markdown.length / 4));
-  return new NextResponse(markdown, {
+function markdownResponse(markdown: string, status = 200, pathLabel = "/"): NextResponse {
+  const frontMatter = `---\nsource: ${BASE_URL}${pathLabel}\nsearch: ${BASE_URL}/api/a2a\nmcp: ${BASE_URL}/mcp\n---\n\n`;
+  const fullMarkdown = `${frontMatter}${markdown}`;
+  const approxTokens = Math.max(1, Math.ceil(fullMarkdown.length / 4));
+  return new NextResponse(fullMarkdown, {
     status,
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",

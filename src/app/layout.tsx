@@ -86,6 +86,13 @@ export default function RootLayout({
           title="Google Products & Pricing Feed"
           href="https://kohinoor.group/google-products.xml"
         />
+        <link
+          rel="search"
+          type="application/opensearchdescription+xml"
+          title="Kohinoor Group Pune Search"
+          href="https://kohinoor.group/opensearch.xml"
+        />
+        <meta name="agent-search" content="https://kohinoor.group/api/a2a" />
       </head>
       <body className="min-h-screen bg-[#F4F1EA] text-[#18181B] font-sans selection:bg-[#C8232C]/20 selection:text-[#18181B]">
         <a
