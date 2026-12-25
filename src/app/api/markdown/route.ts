@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { BRAND_STATS, PROJECTS, type Project } from "@/data/projects";
 import { INSIGHT_ARTICLES, type InsightArticle } from "@/data/insights";
 
+export const dynamic = "force-dynamic";
+
 const BASE_URL = "https://kohinoor.group";
 const PHONE = "+91 77440 09295";
 const WHATSAPP_URL = "https://wa.me/917744009295";
@@ -216,7 +218,10 @@ ${related ? `## Related Kohinoor Group Projects\n\n${related}` : ""}
 }
 
 export function GET(request: NextRequest) {
-  const rawPath = request.nextUrl.searchParams.get("path") || "/";
+  const rawPath =
+    request.headers.get("x-kohinoor-markdown-path") ||
+    request.nextUrl.searchParams.get("path") ||
+    "/";
   const normalized = rawPath.toLowerCase().replace(/\/+$/, "") || "/";
 
   if (normalized === "/") {

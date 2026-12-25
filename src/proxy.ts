@@ -151,7 +151,11 @@ export function proxy(request: NextRequest) {
       `/api/markdown?path=${encodeURIComponent(pathname)}`,
       request.url
     );
-    const mdResponse = NextResponse.rewrite(rewriteUrl);
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-kohinoor-markdown-path", pathname);
+    const mdResponse = NextResponse.rewrite(rewriteUrl, {
+      request: { headers: requestHeaders },
+    });
     mdResponse.headers.set("Vary", "Accept");
     mdResponse.headers.set("X-Content-Type-Options", "nosniff");
     mdResponse.headers.set("X-Frame-Options", "SAMEORIGIN");
