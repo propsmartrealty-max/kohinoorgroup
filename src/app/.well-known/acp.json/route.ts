@@ -6,6 +6,7 @@ const ACP_DISCOVERY = {
   protocol: {
     name: "acp",
     version: "2026-01-30",
+    supported_versions: ["2026-01-30"],
   },
   api_base_url: "https://kohinoor.group/api",
   transports: ["rest", "jsonrpc"],
