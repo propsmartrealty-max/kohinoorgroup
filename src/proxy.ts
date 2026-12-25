@@ -93,8 +93,12 @@ export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const host = (request.headers.get("host") || "").split(":")[0].toLowerCase();
 
-  // 1. Canonicalize www.kohinoor.group & *.pages.dev -> https://kohinoor.group (301)
-  if (host === "www.kohinoor.group" || host === "kohinoorgroup.pages.dev") {
+  // 1. Canonicalize www.kohinoor.group, *.pages.dev & *.workers.dev -> https://kohinoor.group (301)
+  if (
+    host === "www.kohinoor.group" ||
+    host.endsWith(".pages.dev") ||
+    host.endsWith(".workers.dev")
+  ) {
     return NextResponse.redirect(`${CANONICAL_ORIGIN}${pathname}${search}`, 301);
   }
 
