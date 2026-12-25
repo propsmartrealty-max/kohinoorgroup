@@ -4,7 +4,7 @@ import Image from "next/image";
 import { PROJECTS } from "@/data/projects";
 import { INSIGHT_ARTICLES } from "@/data/insights";
 import { PUNE_KEYWORD_DIRECTORY } from "@/data/puneKeywords";
-import { MapPin, Phone, Mail, ArrowUpRight, BookOpen } from "lucide-react";
+import { MapPin, Phone, Mail, ArrowUpRight, BookOpen, MessageCircle } from "lucide-react";
 
 export default function Footer() {
   const residential = PROJECTS.filter((p) => p.category === "Residential");
@@ -40,11 +40,26 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#E03E46] shrink-0" />
-                <span>+91 20 6764 1800 / +91 70309 80980</span>
+                <a href="tel:+917744009295" className="hover:text-[#E03E46] transition-colors">
+                  +91 77440 09295
+                </a>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" />
+                <a
+                  href="https://wa.me/917744009295?text=Hi%2C%20I%20am%20interested%20in%20Kohinoor%20Group%20Pune%20projects."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#25D366] transition-colors"
+                >
+                  WhatsApp Enquiry: +91 77440 09295
+                </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#E03E46] shrink-0" />
-                <span>marketing@kohinoorpune.com</span>
+                <a href="mailto:propsmartrealty@gmail.com" className="hover:text-[#E03E46] transition-colors">
+                  propsmartrealty@gmail.com
+                </a>
               </div>
             </div>
           </div>

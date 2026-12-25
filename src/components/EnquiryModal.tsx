@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, CheckCircle2, Calendar, ShieldCheck } from "lucide-react";
+import { X, CheckCircle2, Calendar, ShieldCheck, MessageCircle } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { ARCHITECTURAL_EASE } from "./MotionPrimitives";
 
@@ -55,7 +55,7 @@ export default function EnquiryModal({
       setReferenceId(data.referenceId || null);
       setSubmitted(true);
     } catch {
-      setErrorMsg("Network error. Please try again or call +91 20 6764 1800.");
+      setErrorMsg("Network error. Please try again or call +91 77440 09295.");
     } finally {
       setSubmitting(false);
     }
@@ -122,12 +122,25 @@ export default function EnquiryModal({
                 Reference ID: <span className="font-semibold text-[#18181B]">{referenceId}</span>
               </p>
             )}
-            <button
-              onClick={resetAndClose}
-              className="mt-4 px-8 py-3 rounded-xl bg-[#C8232C] hover:bg-[#A31921] text-white text-xs font-semibold uppercase tracking-widest cursor-pointer transition-colors"
-            >
-              Done
-            </button>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={`https://wa.me/917744009295?text=${encodeURIComponent(
+                  `Hi, I just submitted an enquiry (Ref: ${referenceId || "KGP"}) for ${project}. Name: ${name}, Phone: ${phone}.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Chat on WhatsApp</span>
+              </a>
+              <button
+                onClick={resetAndClose}
+                className="px-8 py-3 rounded-xl bg-[#C8232C] hover:bg-[#A31921] text-white text-xs font-semibold uppercase tracking-widest cursor-pointer transition-colors"
+              >
+                Done
+              </button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="p-7 sm:p-9 space-y-5">
@@ -247,9 +260,22 @@ export default function EnquiryModal({
               {submitting ? "Submitting..." : "Confirm Priority Callback"}
             </button>
 
-            <div className="flex items-center justify-center gap-2 text-[11px] text-[#18181B]/50">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#C8232C]" />
-              <span>100% Zero-Spam Guarantee • Direct Developer Desk</span>
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-1 text-[11px] text-[#18181B]/60">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#C8232C]" />
+                <span>Sent to propsmartrealty@gmail.com • Zero-Spam</span>
+              </span>
+              <a
+                href={`https://wa.me/917744009295?text=${encodeURIComponent(
+                  `Hi, I would like details & pricing for ${project}.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-[#128C7E] hover:underline"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>Or WhatsApp +91 77440 09295</span>
+              </a>
             </div>
           </form>
         )}

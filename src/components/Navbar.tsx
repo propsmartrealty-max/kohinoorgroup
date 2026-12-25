@@ -10,6 +10,7 @@ import {
   ArrowUpRight,
   Compass,
   ChevronDown,
+  MessageCircle,
 } from "lucide-react";
 import { getAllEnrichedProjects } from "@/data/projects";
 
@@ -162,11 +163,25 @@ export default function Navbar({
             </Link>
           )}
           <a
-            href="tel:+912067641800"
+            href="tel:+917744009295"
             className="hidden xl:flex items-center gap-1.5 text-xs font-medium text-[#18181B]/75 hover:text-[#C8232C] px-1.5"
           >
             <PhoneCall className="w-3.5 h-3.5 text-[#C8232C]" />
-            <span>+91 20 6764 1800</span>
+            <span>+91 77440 09295</span>
+          </a>
+          <a
+            href={`https://wa.me/917744009295?text=${encodeURIComponent(
+              projectName
+                ? `Hi, I am interested in ${projectName} by Kohinoor Group Pune. Please share floor plans & pricing.`
+                : "Hi, I am interested in Kohinoor Group Pune projects. Please share details."
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#25D366]/12 hover:bg-[#25D366]/20 text-[#128C7E] text-xs font-semibold transition-colors"
+            title="WhatsApp Enquiry"
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            <span>WhatsApp</span>
           </a>
         </div>
 
@@ -292,13 +307,28 @@ export default function Navbar({
             </div>
           )}
           <div className="pt-2 border-t border-black/8 flex flex-col gap-2">
-            <a
-              href="tel:+912067641800"
-              className="inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#F4F1EA] text-xs font-semibold text-[#18181B]"
-            >
-              <PhoneCall className="w-3.5 h-3.5 text-[#C8232C]" />
-              <span>+91 20 6764 1800</span>
-            </a>
+            <div className="grid grid-cols-2 gap-2">
+              <a
+                href="tel:+917744009295"
+                className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#F4F1EA] text-xs font-semibold text-[#18181B]"
+              >
+                <PhoneCall className="w-3.5 h-3.5 text-[#C8232C]" />
+                <span>+91 77440 09295</span>
+              </a>
+              <a
+                href={`https://wa.me/917744009295?text=${encodeURIComponent(
+                  projectName
+                    ? `Hi, I am interested in ${projectName} by Kohinoor Group Pune. Please share floor plans & pricing.`
+                    : "Hi, I am interested in Kohinoor Group Pune projects. Please share details."
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#25D366]/15 text-xs font-semibold text-[#128C7E]"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
             <button
               type="button"
               onClick={() => {

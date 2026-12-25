@@ -30,6 +30,7 @@ import {
   ChevronRight,
   ChevronDown,
   HelpCircle,
+  MessageCircle,
 } from "lucide-react";
 
 interface FaqItem {
@@ -825,13 +826,26 @@ export default function ProjectMicrositeClient({
               site visits at {project.location}.
             </p>
           </div>
-          <button
-            onClick={() => setEnquiryOpen(true)}
-            className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-[#C8232C] hover:bg-[#E03E46] text-white text-xs font-semibold uppercase tracking-[0.14em] transition-colors shrink-0 cursor-pointer"
-          >
-            <span>Request Cost Sheet &amp; Visit</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </button>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <button
+              onClick={() => setEnquiryOpen(true)}
+              className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-[#C8232C] hover:bg-[#E03E46] text-white text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer"
+            >
+              <span>Request Cost Sheet &amp; Visit</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
+            <a
+              href={`https://wa.me/917744009295?text=${encodeURIComponent(
+                `Hi, I am interested in ${project.name} (${project.zone}, Pune). Please share floor plans & cost sheet.`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>WhatsApp Enquiry</span>
+            </a>
+          </div>
         </div>
       </section>
       </main>

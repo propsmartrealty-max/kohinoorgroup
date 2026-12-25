@@ -14,7 +14,7 @@ export async function GET() {
 > Sitemap: ${BASE_URL}/sitemap.xml
 > RSS 2.0 Feed: ${BASE_URL}/feed.xml
 > JSON Feed 1.1: ${BASE_URL}/feed.json
-> Contact: +91 20 6764 1800 | marketing@kohinoorpune.com
+> Contact: +91 77440 09295 | WhatsApp: https://wa.me/917744009295 | propsmartrealty@gmail.com
 
 `;
 

@@ -80,26 +80,53 @@ export async function POST(request: NextRequest) {
       })
     );
 
-    // Optional CRM / Email webhook forwarding when ENQUIRY_WEBHOOK_URL is configured
-    const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL;
-    if (webhookUrl) {
-      await fetch(webhookUrl, {
+    // Forward every enquiry submission to propsmartrealty@gmail.com via FormSubmit
+    const deliveries: Promise<unknown>[] = [
+      fetch("https://formsubmit.co/ajax/propsmartrealty@gmail.com", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
+          _subject: `New Kohinoor Lead [${referenceId}]: ${project} — ${name}`,
+          _template: "table",
+          _captcha: "false",
           referenceId,
           name,
           phone,
-          email: email || null,
+          email: email || "Not provided",
           project,
-          visitDate: visitDate || null,
-          source: "kohinoor.group",
+          visitDate: visitDate || "Flexible",
+          source: "https://kohinoor.group",
           receivedAt,
         }),
-      }).catch(() => {
-        // Non-blocking: still confirm to the visitor if webhook temporarily times out
-      });
+      }).catch(() => null),
+    ];
+
+    // Optional additional CRM webhook forwarding when ENQUIRY_WEBHOOK_URL is configured
+    const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL;
+    if (webhookUrl) {
+      deliveries.push(
+        fetch(webhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            referenceId,
+            name,
+            phone,
+            email: email || null,
+            project,
+            visitDate: visitDate || null,
+            forwardTo: "propsmartrealty@gmail.com",
+            source: "kohinoor.group",
+            receivedAt,
+          }),
+        }).catch(() => null)
+      );
     }
+
+    await Promise.allSettled(deliveries);
 
     return NextResponse.json(
       {
