@@ -331,6 +331,24 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       {
         heading: "Immediate Possession & Zero GST Advantage",
         body: "Starting at ₹36 L* for 1 BHK and ₹48 L* for 2 BHK homes, Kohinoor Abhimaan Homes eliminates under-construction GST and waiting periods, offering an established 11-acre community 6 minutes from Talegaon Railway Station.",
+        bullets: [
+          "Ready-to-move inventory saves 5% GST compared to under-construction apartments",
+          "1,400+ families already residing in an active, gated township environment",
+          "Transparent MahaRERA-registered carpet areas with immediate possession options",
+        ],
+      },
+      {
+        heading: "MIDC & Mumbai–Pune Expressway Connectivity",
+        body: "Talegaon Dabhade sits directly along the Mumbai–Pune Expressway and NH-48, serving professionals working in Talegaon MIDC, Chakan industrial belt, and PCMC. Daily commuter connectivity to Pimpri-Chinchwad and Pune Station makes it ideal for first-time buyers.",
+        bullets: [
+          "6 minutes to Talegaon Railway Station and Old Mumbai–Pune Highway",
+          "12–20 minutes to Talegaon MIDC, JCB, General Motors & Chakan industrial hubs",
+          "Accessible social infrastructure including schools, hospitals, and daily retail",
+        ],
+      },
+      {
+        heading: "First-Home Buyer & Rental Yield Checklist",
+        body: "Before finalizing a ready-to-move residence, compare all-inclusive possession costs, society maintenance charges, and bank loan pre-approval. Call +91 77440 09295 to schedule an on-site walkthrough of completed sample flats.",
       },
     ],
     relatedProjectSlugs: [
@@ -362,6 +380,24 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       {
         heading: "Transit-Oriented Appreciation Along Hinjewadi–Baner",
         body: "Properties within 5–8 minutes of Metro Line 3 stations in Hinjewadi Phase 1 & 2, Wakad, and Balewadi consistently outperform wider city averages in both rental occupancy and resale liquidity.",
+        bullets: [
+          "23.3 km elevated corridor linking Megapolis Circle (Hinjewadi Phase 3) to Civil Court, Shivajinagar",
+          "Reduces peak-hour Hinjewadi–Baner–University Circle commute times significantly",
+          "Strongest tenant demand concentrated near Phase 2, Wakad Chowk, and Balewadi Stadium stations",
+        ],
+      },
+      {
+        heading: "Matching Kohinoor Townships to Metro Line 3 Stations",
+        body: "Homebuyers can align their budget and unit size with specific station catchments: Kohinoor Central Park and Famville serve Hinjewadi Phase 2 commuters, Kohinoor Avantara anchors Downtown Wakad, and Satori by Kohinoor serves the luxury New Baner–Balewadi belt.",
+        bullets: [
+          "Kohinoor Central Park (Hinjewadi Phase 2): 2 & 3 BHK & Duplexes from ₹84 L*",
+          "Kohinoor Avantara (Downtown Wakad): 3 & 4 BHK residences from ₹1.38 Cr*",
+          "Satori by Kohinoor (New Baner): Low-density 3, 4 & 4.5 BHK residences from ₹2.15 Cr*",
+        ],
+      },
+      {
+        heading: "How Buyers Should Evaluate Station Proximity",
+        body: "Prioritize walkable or 5-minute feeder access rather than highway-facing noise, and verify MahaRERA possession timelines against Metro operational milestones. Contact +91 77440 09295 for station-wise travel-time comparisons.",
       },
     ],
     relatedProjectSlugs: [
@@ -394,6 +430,23 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       {
         heading: "Residential Spectrum: ₹36 L* Smart Homes to ₹4.35 Cr* Legacy Residences",
         body: "Whether you are a first-time buyer targeting ₹36 L*–₹84 L* in Talegaon, Dhanori, Punawale, or Hinjewadi, or an upgrader seeking ₹2.15 Cr*–₹4.35 Cr* residences in New Baner, every Kohinoor project publishes MahaRERA-verified carpet areas and transparent pricing.",
+        bullets: [
+          "Entry & Smart Living (₹36 L*–₹78 L*): Abhimaan Homes (Talegaon), Viva Pixel (Dhanori), Uptown Avenue (Punawale)",
+          "Mid-Premium Townships (₹84 L*–₹1.45 Cr*): Central Park & Famville (Hinjewadi Phase 2), Avantara (Wakad), Kaleido (New Kharadi)",
+          "Signature Luxury (₹2.15 Cr*–₹4.35 Cr*): Satori by Kohinoor (New Baner–Mahalunge)",
+        ],
+      },
+      {
+        heading: "Grade-A Commercial & Retail Allocations",
+        body: "For business owners and commercial yield investors, Kohinoor World Towers (Pimpri PCMC) and Kohinoor Business Towers (Baner and Koregaon Park Annexe) offer Grade-A strata offices and high-street retail spaces near metro and arterial road corridors.",
+        bullets: [
+          "Kohinoor World Towers (Pimpri PCMC): IGBC-certified offices and retail starting ₹1.10 Cr*",
+          "Kohinoor Business Tower (Baner & KP Annexe): Boutique corporate floors in prime West and Central-East Pune",
+        ],
+      },
+      {
+        heading: "Carpet Area & MahaRERA Verification Before Booking",
+        body: "Always compare RERA carpet area plus exclusive balcony area rather than super built-up figures, and verify tower-wise MahaRERA registration numbers on maharera.mahaonline.gov.in. Request official project cost sheets via +91 77440 09295.",
       },
     ],
     relatedProjectSlugs: [

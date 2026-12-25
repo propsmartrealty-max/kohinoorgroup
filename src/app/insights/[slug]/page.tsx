@@ -221,7 +221,7 @@ export default async function InsightArticlePage({ params }: InsightPageProps) {
                 Topics Covered
               </span>
               <div className="flex flex-wrap gap-2">
-                {article.keywords.map((kw) => (
+                {article.keywords.slice(0, 5).map((kw) => (
                   <span
                     key={kw}
                     className="px-3 py-1 rounded-full bg-[#F4F1EA] border border-black/8 text-xs text-[#18181B]/80"
