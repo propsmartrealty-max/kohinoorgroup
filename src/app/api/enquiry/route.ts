@@ -87,11 +87,14 @@ export async function POST(request: NextRequest) {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
+          Origin: "https://kohinoor.group",
+          Referer: "https://kohinoor.group/",
         },
         body: JSON.stringify({
           _subject: `New Kohinoor Lead [${referenceId}]: ${project} — ${name}`,
           _template: "table",
           _captcha: "false",
+          ...(email ? { _replyto: email } : {}),
           referenceId,
           name,
           phone,
@@ -101,7 +104,38 @@ export async function POST(request: NextRequest) {
           source: "https://kohinoor.group",
           receivedAt,
         }),
-      }).catch(() => null),
+      })
+        .then(async (res) => {
+          const text = await res.text().catch(() => "");
+          if (!res.ok) {
+            console.error(
+              JSON.stringify({
+                event: "kohinoor_enquiry_formsubmit_error",
+                referenceId,
+                status: res.status,
+                body: text.slice(0, 300),
+              })
+            );
+          } else {
+            console.log(
+              JSON.stringify({
+                event: "kohinoor_enquiry_formsubmit_ok",
+                referenceId,
+                status: res.status,
+                body: text.slice(0, 300),
+              })
+            );
+          }
+        })
+        .catch((err) => {
+          console.error(
+            JSON.stringify({
+              event: "kohinoor_enquiry_formsubmit_exception",
+              referenceId,
+              error: err instanceof Error ? err.message : String(err),
+            })
+          );
+        }),
     ];
 
     // Optional additional CRM webhook forwarding when ENQUIRY_WEBHOOK_URL is configured
