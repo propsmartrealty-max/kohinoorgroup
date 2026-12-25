@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "cf:build": "opennextjs-cloudflare build",
-    "cf:deploy": "opennextjs-cloudflare deploy"
+    "cf:deploy": "opennextjs-cloudflare deploy",
+    "seo:generate": "node scripts/gemini-seo-generator.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.3",
