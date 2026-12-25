@@ -182,7 +182,7 @@ export default async function InsightArticlePage({ params }: InsightPageProps) {
             <div className="relative h-72 sm:h-96 rounded-3xl overflow-hidden bg-[#18181B] border border-black/10 shadow-lg">
               <Image
                 src={article.heroImage}
-                alt={article.title}
+                alt={`${article.title} — ${article.corridorFocus}`}
                 fill
                 priority
                 className="object-cover"

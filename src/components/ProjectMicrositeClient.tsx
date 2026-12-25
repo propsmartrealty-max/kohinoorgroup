@@ -232,7 +232,7 @@ export default function ProjectMicrositeClient({
             >
               <Image
                 src={project.heroImage}
-                alt={project.name}
+                alt={`${project.name} architectural exterior in ${project.location}, ${project.zone}, Pune`}
                 fill
                 priority
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -528,7 +528,7 @@ export default function ProjectMicrositeClient({
                   <div className="relative h-64 sm:h-72">
                     <Image
                       src={ogMedia.masterLayoutImage}
-                      alt={`${project.name} Master Layout`}
+                      alt={`${project.name} ${project.location} Master Layout and Podium Plan`}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -548,7 +548,7 @@ export default function ProjectMicrositeClient({
                   <div className="relative h-64 sm:h-72">
                     <Image
                       src={ogMedia.reraLayoutImage}
-                      alt={`${project.name} RERA Layout`}
+                      alt={`${project.name} ${project.location} MahaRERA ${project.reraNumber} Official Plan`}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -580,7 +580,7 @@ export default function ProjectMicrositeClient({
               >
                 <Image
                   src={img}
-                  alt={`${project.name} Gallery ${idx + 1}`}
+                  alt={`${project.name} ${project.location} architecture and lifestyle view ${idx + 1}`}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -916,7 +916,7 @@ export default function ProjectMicrositeClient({
             >
               <Image
                 src={allLightboxImages[lightboxIdx]}
-                alt={`${project.name} Image ${lightboxIdx + 1}`}
+                alt={`${project.name} ${project.location} full resolution view ${lightboxIdx + 1}`}
                 fill
                 className="object-contain"
               />

@@ -103,7 +103,7 @@ export default function InsightsIndexPage() {
               >
                 <Image
                   src={article.heroImage}
-                  alt={article.title}
+                  alt={`${article.title} — ${article.corridorFocus}`}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />

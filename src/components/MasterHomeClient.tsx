@@ -258,7 +258,7 @@ export default function MasterHomeClient() {
                     >
                       <Image
                         src={activeSpotlight.heroImage}
-                        alt={activeSpotlight.name}
+                        alt={`${activeSpotlight.name} in ${activeSpotlight.location}, Pune — ${activeSpotlight.configurationsSummary}`}
                         fill
                         priority
                         className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -466,7 +466,7 @@ export default function MasterHomeClient() {
                           >
                             <Image
                               src={project.heroImage}
-                              alt={project.name}
+                              alt={`${project.name} in ${project.location}, ${project.zone}, Pune — ${project.configurationsSummary}`}
                               fill
                               className="object-cover group-hover:scale-105 transition-transform duration-500"
                             />
