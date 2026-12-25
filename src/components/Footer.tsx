@@ -163,6 +163,9 @@ export default function Footer() {
           <div className="space-y-2">
             <p>© 2026 Kohinoor Group Pune. Reference: iamkohinoor.com</p>
             <nav aria-label="Feeds and Crawler Sitemaps" className="flex flex-wrap items-center gap-4 text-[11px] text-white/60">
+              <Link href="/pune" className="hover:text-[#E03E46] transition-colors">
+                Pune Corridors
+              </Link>
               <Link href="/insights" className="hover:text-[#E03E46] transition-colors">
                 Pune Insights
               </Link>

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllEnrichedProjects } from "@/data/projects";
 import { INSIGHT_ARTICLES } from "@/data/insights";
+import { PUNE_CORRIDORS } from "@/data/puneCorridors";
 
 const BASE_URL = "https://kohinoor.group";
 
@@ -22,6 +23,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const corridorEntries: MetadataRoute.Sitemap = PUNE_CORRIDORS.map((c) => ({
+    url: `${BASE_URL}/pune/${c.slug}.html`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.88,
+  }));
+
   return [
     {
       url: `${BASE_URL}/`,
@@ -36,12 +44,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.92,
     },
     {
+      url: `${BASE_URL}/pune`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${BASE_URL}/insights`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.88,
     },
     ...projectEntries,
+    ...corridorEntries,
     ...insightEntries,
   ];
 }

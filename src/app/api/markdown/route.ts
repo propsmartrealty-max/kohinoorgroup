@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { BRAND_STATS, PROJECTS, type Project } from "@/data/projects";
 import { INSIGHT_ARTICLES, type InsightArticle } from "@/data/insights";
+import { PUNE_CORRIDORS, getCorridorBySlug } from "@/data/puneCorridors";
 
 export const dynamic = "force-dynamic";
 
@@ -239,6 +240,40 @@ export function GET(request: NextRequest) {
     const project = PROJECTS.find((p) => p.slug.toLowerCase() === slug);
     if (project) {
       return markdownResponse(renderProjectMarkdown(project));
+    }
+  }
+
+  if (normalized === "/pune") {
+    const body = PUNE_CORRIDORS.map(
+      (c) =>
+        `### [${c.name}](${BASE_URL}/pune/${c.slug}.html)\n- **Region**: ${c.region} | **Price Band**: ${c.priceBand} | **Yield**: ${c.rentalYield}\n- ${c.summary}`
+    ).join("\n\n");
+    return markdownResponse(
+      `# Pune Real Estate Corridors — Kohinoor Group\n\n> Canonical URL: ${BASE_URL}/pune\n> Direct Concierge: ${PHONE} | WhatsApp: ${WHATSAPP_URL}\n\n${body}\n`,
+      200,
+      "/pune"
+    );
+  }
+
+  if (normalized.startsWith("/pune/")) {
+    const slug = normalized.slice("/pune/".length).replace(/\.html$/, "");
+    const corridor = getCorridorBySlug(slug);
+    if (corridor) {
+      const projLinks = corridor.projectSlugs
+        .map((s) => PROJECTS.find((p) => p.slug === s))
+        .filter((p): p is Project => Boolean(p))
+        .map(
+          (p) =>
+            `- [${p.name}](${BASE_URL}/projects/${p.slug}.html) — ${p.configurationsSummary} (${p.startingPrice})`
+        )
+        .join("\n");
+      return markdownResponse(
+        `# ${corridor.headline}\n\n> Canonical URL: ${BASE_URL}/pune/${corridor.slug}.html\n> Region: ${corridor.region} | Price Band: ${corridor.priceBand} | Rental Yield: ${corridor.rentalYield}\n> Direct Concierge: ${PHONE}\n\n${corridor.summary}\n\n## Infrastructure Catalysts\n\n${corridor.keyCatalysts
+          .map((k) => `- ${k}`)
+          .join("\n")}\n\n## Kohinoor Projects in ${corridor.name}\n\n${projLinks}\n`,
+        200,
+        `/pune/${corridor.slug}.html`
+      );
     }
   }
 
