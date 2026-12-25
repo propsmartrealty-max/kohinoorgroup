@@ -1,4 +1,5 @@
 import { PROJECT_DEEP_GUIDES } from "./projectDeepGuides";
+import { STRATEGIC_GUIDES } from "./strategicGuides";
 
 export interface InsightArticle {
   slug: string;
@@ -513,6 +514,7 @@ export const BASE_INSIGHT_ARTICLES: InsightArticle[] = [
 
 export const INSIGHT_ARTICLES: InsightArticle[] = [
   ...BASE_INSIGHT_ARTICLES,
+  ...STRATEGIC_GUIDES,
   ...PROJECT_DEEP_GUIDES,
 ];
 
