@@ -1,7 +1,7 @@
 export interface PuneCorridor {
   slug: string;
   name: string;
-  region: "West Pune" | "East Pune" | "North-West Pune" | "Central-East Pune" | "PCMC";
+  region: "West Pune" | "East Pune" | "North-West Pune" | "Central-East Pune" | "PCMC" | "South Pune" | "Central Pune";
   metaTitle: string;
   metaDescription: string;
   headline: string;
@@ -380,6 +380,268 @@ export const PUNE_CORRIDORS: PuneCorridor[] = [
       {
         q: "Why invest in Kohinoor World Towers Pimpri PCMC?",
         a: "Kohinoor World Towers offers IGBC-certified A+ office spaces and retail on the Old Mumbai–Pune Highway near Pimpri Metro, delivering strong commercial lease yields.",
+      },
+    ],
+  },
+  {
+    slug: "tathawade-ravet-kiwale-pcmc-pune-real-estate",
+    name: "Tathawade, Ravet, Kiwale & Mamurdi",
+    region: "North-West Pune",
+    metaTitle: "Tathawade, Ravet & Kiwale Pune Real Estate | Kohinoor Sapphire & Grandeur",
+    metaDescription: "Explore residential corridors in Tathawade, Ravet, Kiwale and Mamurdi PCMC near Mumbai–Pune Expressway. Legacy Kohinoor Sapphire & Grandeur plus nearby Punawale & Wakad launches.",
+    headline: "Tathawade, Ravet, Kiwale & Mamurdi — Expressway Education & Residential Belt",
+    summary: "Tathawade, Ravet, Kiwale, and Mamurdi form North-West Pune's high-demand PCMC residential belt along the Mumbai–Pune Expressway and Aundh–Ravet BRTS corridor. Anchored by delivered Kohinoor Sapphire 1, 2, 3 in Tathawade and Kohinoor Grandeur in Ravet, homebuyers today also cross-shop nearby active launches in Punawale and Downtown Wakad.",
+    priceBand: "₹74 Lakhs – ₹1.45 Cr",
+    rentalYield: "4.1% – 4.7% p.a.",
+    keyCatalysts: [
+      "Direct access to Mumbai–Pune Expressway (Kiwale / Ravet entry) and Katraj–Dehu Road Bypass",
+      "Aundh–Ravet BRTS Road and upcoming Pune Ring Road connectivity",
+      "Major education cluster including Indira Institute, DY Patil University, and Akshara International",
+      "Seamless 10-minute commute to Hinjewadi Rajiv Gandhi Infotech Park and Wakad",
+    ],
+    employmentHubs: [
+      "Hinjewadi IT Park Phase 1, 2 & 3",
+      "Wakad & Baner Corporate Corridors",
+      "Pimpri-Chinchwad Auto & Industrial Belt",
+    ],
+    buyerProfile: "IT professionals, young families, and Mumbai–Pune commuters seeking established PCMC civic infrastructure and strong resale liquidity.",
+    projectSlugs: [
+      "kohinoor-uptown-avenue-punawale-pune",
+      "kohinoor-avantara-downtown-wakad-pune",
+      "kohinoor-courtyard-one-wakad-pune",
+      "kohinoor-regalia-towers-wakad-pune",
+    ],
+    insightSlugs: [
+      "kohinoor-uptown-avenue-punawale-vs-wakad-investment-artifact",
+      "kohinoor-group-pune-completed-legacy-projects-archive",
+      "best-2-bhk-flats-in-pune-hinjewadi-wakad-punawale-kharadi-dhanori",
+    ],
+    faqs: [
+      {
+        q: "Which Kohinoor Group projects are located in Tathawade and Ravet?",
+        a: "Kohinoor Group delivered landmark communities in this belt including Kohinoor Sapphire 1, 2 & 3 in Tathawade and Kohinoor Grandeur in Ravet. Buyers seeking new under-construction 2 & 3 BHK homes nearby can explore Kohinoor Uptown Avenue in Punawale and Kohinoor Avantara in Downtown Wakad.",
+      },
+      {
+        q: "Is Tathawade–Ravet good for long-term property appreciation in PCMC?",
+        a: "Yes. Proximity to the Mumbai–Pune Expressway, Hinjewadi IT Park, and top educational institutions keeps both end-user demand and rental occupancy consistently high.",
+      },
+    ],
+  },
+  {
+    slug: "sus-maan-pashan-pune-real-estate-kohinoor",
+    name: "Sus, Maan, Pashan & Bhoirwadi",
+    region: "West Pune",
+    metaTitle: "Sus, Maan, Pashan & Bhoirwadi Pune Real Estate | Kohinoor West Pune",
+    metaDescription: "Guide to Sus, Maan, Pashan and Bhoirwadi micro-markets in West Pune. Delivered Kohinoor Emerald, Falcon, Sportsville & Coral alongside Hinjewadi Phase 2 & New Baner.",
+    headline: "Sus, Maan, Pashan & Bhoirwadi — Hinjewadi-Adjacent Hill & Tech Enclave",
+    summary: "Stretching between Pashan–Sus Road and the Maan–Bhoirwadi tech belt, this West Pune micro-market bridges Baner's urban lifestyle with Hinjewadi's IT campuses. Kohinoor's delivered footprint—Emerald and Falcon in Sus, Sportsville in Maan, and Coral in Bhoirwadi—demonstrates sustained buyer trust, complemented by new township launches in Hinjewadi Phase 2 and New Baner.",
+    priceBand: "₹75 Lakhs – ₹1.85 Cr",
+    rentalYield: "4.2% – 5.0% p.a.",
+    keyCatalysts: [
+      "Sus Road widening and direct arterial link to Baner, Pashan, and Mumbai–Bangalore Highway",
+      "Pune Metro Line 3 (Hinjewadi–Shivajinagar) stations serving Maan and Hinjewadi corridors",
+      "Scenic hillside backdrop bordering NDA, Pashan Lake, and Baner biodiversity belt",
+      "High tenant absorption from Infosys, Wipro, TCS, and Cognizant campuses",
+    ],
+    employmentHubs: [
+      "Hinjewadi Rajiv Gandhi Infotech Park Phase 1 & 2",
+      "Baner–Balewadi High Street Tech Offices",
+      "Pashan Research & Academic Institutions (NCL, C-DAC)",
+    ],
+    buyerProfile: "Tech-park engineers, R&D professionals, and upgrade buyers seeking greener hill-view surroundings minutes from Baner and Hinjewadi.",
+    projectSlugs: [
+      "kohinoor-central-park-hinjewadi-phase-2-pune",
+      "kohinoor-famville-hinjewadi-phase-2-pune",
+      "kohinoor-satori-new-baner-mahalunge-pune",
+      "kohinoor-royale-towers-hinjewadi-pune",
+    ],
+    insightSlugs: [
+      "pune-metro-line-3-hinjewadi-baner-wakad-property-impact",
+      "kohinoor-group-pune-completed-legacy-projects-archive",
+      "2-bhk-3-bhk-4-bhk-duplex-flats-hinjewadi-wakad-baner-pune",
+    ],
+    faqs: [
+      {
+        q: "What Kohinoor projects exist around Sus, Maan, and Bhoirwadi?",
+        a: "Delivered Kohinoor communities in this belt include Kohinoor Emerald and Kohinoor Falcon in Sus, Kohinoor Sportsville in Maan, and Kohinoor Coral in Bhoirwadi. Active new launches right next door include Kohinoor Central Park and Famville in Hinjewadi Phase 2, and Kohinoor Satori in New Baner.",
+      },
+      {
+        q: "How does Sus–Maan compare to Baner for 2 & 3 BHK buyers?",
+        a: "Sus and Maan offer quieter green surroundings and larger township layouts at a more accessible price-per-sq-ft than central Baner while keeping Baner High Street 10–15 minutes away.",
+      },
+    ],
+  },
+  {
+    slug: "ghorpadi-kalyani-nagar-hadapsar-east-pune-real-estate",
+    name: "Ghorpadi, Kalyani Nagar, Hadapsar & Wagholi",
+    region: "East Pune",
+    metaTitle: "Ghorpadi, Kalyani Nagar, Hadapsar & Wagholi East Pune Real Estate",
+    metaDescription: "Explore East Pune's Ghorpadi, Kalyani Nagar, Hadapsar and Wagholi corridor. Kohinoor Presidentia Ghorpadi, New Kharadi residential launches & KP Annexe commercial towers.",
+    headline: "Ghorpadi, Kalyani Nagar, Hadapsar & Wagholi — East Pune's Prime IT & Lifestyle Axis",
+    summary: "East Pune's premier residential and commercial ecosystem links Koregaon Park and Kalyani Nagar through Ghorpadi to Hadapsar (Magarpatta/SP Infocity) and the Kharadi–Wagholi growth belt. Building on the success of Kohinoor Presidentia in Ghorpadi, Kohinoor Group anchors East Pune today with Kohinoor Kaleido & Riverdale in Kharadi and Grade-A offices at KP Annexe.",
+    priceBand: "₹85 Lakhs – ₹3.20 Cr",
+    rentalYield: "4.4% – 5.2% p.a.",
+    keyCatalysts: [
+      "Immediate proximity to Pune International Airport (Lohegaon) and Pune Junction",
+      "Direct access to Magarpatta City, Cybercity, EON IT Park Kharadi, and World Trade Center",
+      "Pune Metro Aqua Line (Ramwadi–Vanaz) and planned Airport/Kharadi extensions",
+      "Established social infrastructure across Koregaon Park, Kalyani Nagar, and Viman Nagar",
+    ],
+    employmentHubs: [
+      "EON IT Park & World Trade Center Kharadi",
+      "Magarpatta City & Cybercity Hadapsar",
+      "Kalyani Nagar & Koregaon Park Annexe Corporate Hubs",
+    ],
+    buyerProfile: "Senior IT executives, corporate expats, HNI families, and commercial investors targeting high-yield East Pune assets.",
+    projectSlugs: [
+      "kohinoor-kaleido-new-kharadi-pune",
+      "kohinoor-riverdale-kharadi-riverside-pune",
+      "kohinoor-business-tower-kp-annexe-pune",
+      "kohinoor-world-towers-kp-annexe-pune",
+    ],
+    insightSlugs: [
+      "flats-near-viman-nagar-lohegaon-dhanori-eon-it-park-kharadi-pune",
+      "grade-a-commercial-offices-retail-pune-baner-kp-annexe-pimpri",
+      "kohinoor-group-pune-completed-legacy-projects-archive",
+    ],
+    faqs: [
+      {
+        q: "Which Kohinoor residential and commercial projects serve Ghorpadi, Kalyani Nagar, and Kharadi?",
+        a: "Kohinoor Presidentia in Ghorpadi is a landmark delivered community, while active launches include Kohinoor Kaleido and Kohinoor Riverdale in New Kharadi plus Kohinoor Business Tower and World Towers in Koregaon Park Annexe.",
+      },
+      {
+        q: "Why do corporate tenants prefer Ghorpadi–Kalyani Nagar–Kharadi?",
+        a: "This belt combines 15-minute commutes to both EON IT Park and Magarpatta with Pune's finest dining, international schools, and airport connectivity.",
+      },
+    ],
+  },
+  {
+    slug: "bibwewadi-kondhwa-nibm-undri-south-pune-real-estate",
+    name: "Bibwewadi, Kondhwa, NIBM & Undri",
+    region: "South Pune",
+    metaTitle: "Bibwewadi, Kondhwa, NIBM & Undri South Pune Real Estate | Kohinoor Jeeva & Reina",
+    metaDescription: "South Pune real estate guide for Bibwewadi, Kondhwa, NIBM Road and Undri. Explore Kohinoor Jeeva Bibwewadi, Kohinoor Reina Kondhwa & West/East connectivity.",
+    headline: "Bibwewadi, Kondhwa, NIBM & Undri — Established South Pune Residential Enclaves",
+    summary: "Bibwewadi, Kondhwa, NIBM Road, and Undri represent South Pune's most sought-after family neighborhoods—valued for quiet tree-lined avenues, reputed schools, and quick access to Camp, Swargate, and Hadapsar. Kohinoor Group's legacy in South Pune includes Kohinoor Jeeva in Bibwewadi and Kohinoor Reina in Kondhwa, trusted by multi-generational Pune families.",
+    priceBand: "₹70 Lakhs – ₹1.95 Cr",
+    rentalYield: "3.8% – 4.4% p.a.",
+    keyCatalysts: [
+      "Seamless connectivity to Swargate Multimodal Metro Hub, Pune Camp, and Katraj",
+      "Proximity to Corinthian Club, Bishop's School, Delhi Public School, and VIBGYOR",
+      "Katraj–Kondhwa road widening and proposed Southern Ring Road access",
+      "Strong end-user community stability with low speculative volatility",
+    ],
+    employmentHubs: [
+      "Camp, MG Road & Swargate Business Districts",
+      "Hadapsar & Magarpatta IT Corridor (via Undri–Saswad Link)",
+      "Market Yard & Satara Road Commercial Spine",
+    ],
+    buyerProfile: "Multi-generational Pune families, business owners, and medical/academic professionals prioritizing established South Pune neighborhoods.",
+    projectSlugs: [
+      "kohinoor-woodshire-bhugaon-bavdhan-pune",
+      "kohinoor-business-tower-kp-annexe-pune",
+      "kohinoor-kaleido-new-kharadi-pune",
+    ],
+    insightSlugs: [
+      "kohinoor-group-pune-completed-legacy-projects-archive",
+      "maharera-homebuyer-checklist-sada-sukhi-raho-pune",
+      "pune-real-estate-market-guide-kohinoor-group",
+    ],
+    faqs: [
+      {
+        q: "What Kohinoor Group projects are in Bibwewadi and Kondhwa?",
+        a: "Kohinoor Jeeva in Bibwewadi and Kohinoor Reina in Kondhwa are completed Kohinoor Group residential developments well known in South Pune for community living and build quality.",
+      },
+      {
+        q: "Where can South Pune buyers explore new Kohinoor launches?",
+        a: "Buyers looking for new Kohinoor residential launches with green hillside surroundings often explore Kohinoor Woodshire in Bhugaon–Bavdhan or Kohinoor Kaleido in New Kharadi.",
+      },
+    ],
+  },
+  {
+    slug: "model-colony-shivajinagar-bopodi-aundh-central-pune",
+    name: "Model Colony, Shivajinagar, Bopodi & Aundh",
+    region: "Central Pune",
+    metaTitle: "Model Colony, Shivajinagar, Bopodi & Aundh Pune Real Estate | Kohinoor Legacy",
+    metaDescription: "Central Pune real estate overview for Model Colony, Shivajinagar, Bopodi and Aundh. Featuring Kohinoor High Point Model Colony, Corner Bopodi & nearby Baner launches.",
+    headline: "Model Colony, Shivajinagar, Bopodi & Aundh — Pune's Heritage & Metro Core",
+    summary: "Model Colony, Shivajinagar, Bopodi, and Aundh anchor Central Pune's prestigious academic, civic, and commercial heartland along the Pune Metro Purple & Aqua Line interchange. Kohinoor Group's central footprint—Kohinoor High Point in Model Colony and Kohinoor Corner in Bopodi—pairs seamlessly with today's flagship New Baner luxury residences and Baner Grade-A offices.",
+    priceBand: "₹1.40 Cr – ₹4.50 Cr+",
+    rentalYield: "3.9% – 4.8% p.a.",
+    keyCatalysts: [
+      "Shivajinagar & Civil Court Pune Metro interchange connecting PCMC, Vanaz, Ramwadi, and Hinjewadi",
+      "Proximity to Savitribai Phule Pune University, COEP, Fergusson College, and Gokhale Institute",
+      "Direct access to Old Mumbai–Pune Highway (Bopodi) and Ganeshkhind Road (Aundh)",
+      "Scarcity of new land parcels driving resilient capital preservation",
+    ],
+    employmentHubs: [
+      "Shivajinagar, FC Road & JM Road Commercial Hub",
+      "Aundh & Baner Corporate Offices",
+      "Khadki & Pimpri-Chinchwad Industrial Corridor",
+    ],
+    buyerProfile: "UHNI families, legacy Punekars, university/medical leaders, and senior executives seeking central prestige with metro connectivity.",
+    projectSlugs: [
+      "kohinoor-satori-new-baner-mahalunge-pune",
+      "kohinoor-business-tower-baner-pune",
+      "kohinoor-world-towers-pimpri-pcmc-pune",
+    ],
+    insightSlugs: [
+      "3-bhk-4-bhk-sky-duplex-luxury-flats-baner-wakad-hinjewadi-pune",
+      "kohinoor-group-pune-completed-legacy-projects-archive",
+      "pune-metro-line-3-hinjewadi-baner-wakad-property-impact",
+    ],
+    faqs: [
+      {
+        q: "Does Kohinoor Group have projects in Model Colony and Bopodi?",
+        a: "Yes. Kohinoor High Point in Model Colony and Kohinoor Corner in Bopodi are landmark completed Kohinoor developments in Central Pune.",
+      },
+      {
+        q: "Which active Kohinoor luxury project is closest to Aundh and Shivajinagar?",
+        a: "Kohinoor Satori in New Baner–Mahalunge and Kohinoor Business Tower in Baner sit just 10–15 minutes from Aundh via Balewadi and Pashan–Baner Link Road.",
+      },
+    ],
+  },
+  {
+    slug: "chinchwad-pimple-saudagar-moshi-chakan-pcmc-real-estate",
+    name: "Chinchwad, Pimple Saudagar, Moshi & Chakan",
+    region: "PCMC",
+    metaTitle: "Chinchwad, Pimple Saudagar, Moshi & Chakan PCMC Real Estate | Kohinoor Group",
+    metaDescription: "PCMC real estate guide for Chinchwad, Pimple Saudagar, Moshi, Shirgaon and Chakan. Explore Kohinoor World Towers Pimpri, Shangrilla, Vyona, Tower & Talegaon Abhimaan Homes.",
+    headline: "Chinchwad, Pimple Saudagar, Moshi & Chakan — PCMC Industrial & Metro Powerhouse",
+    summary: "From Pimple Saudagar's thriving family neighborhoods and Chinchwad's auto-engineering hub to the Moshi–Chakan–Talegaon manufacturing belt, PCMC is one of India's fastest-growing urban municipalities. Kohinoor Group has shaped PCMC across decades—from Kohinoor Tower, Shangrilla, and Vyona in Pimpri and Elite in Shirgaon to today's IGBC-certified Kohinoor World Towers Pimpri and Abhimaan Homes Talegaon.",
+    priceBand: "₹32 Lakhs – ₹2.50 Cr+",
+    rentalYield: "4.5% – 7.5% p.a. (Residential & Commercial)",
+    keyCatalysts: [
+      "Operational Pune Metro Purple Line (PCMC–Pimpri–Sant Tukaram Nagar–Shivajinagar)",
+      "Chakan–Talegaon MIDC automotive, EV, and logistics manufacturing powerhouse",
+      "Wide PCMC BRTS corridors, Spine Road, and Nashik Phata arterial connectivity",
+      "Strong rental demand from Tata Motors, Bajaj, Mercedes-Benz, and Mahindra ecosystems",
+    ],
+    employmentHubs: [
+      "Pimpri-Chinchwad MIDC & Telco Industrial Zone",
+      "Chakan & Talegaon Automotive & Manufacturing Belt",
+      "Hinjewadi IT Park (via Wakad–Pimple Saudagar Link)",
+    ],
+    buyerProfile: "Industrial executives, SME business owners, commercial office investors, and first-time homebuyers across PCMC.",
+    projectSlugs: [
+      "kohinoor-world-towers-pimpri-pcmc-pune",
+      "kohinoor-abhimaan-homes-talegaon-pune",
+      "kohinoor-uptown-avenue-punawale-pune",
+      "kohinoor-avantara-downtown-wakad-pune",
+    ],
+    insightSlugs: [
+      "bavdhan-bhugaon-hills-and-pimpri-pcmc-property-investment-guide",
+      "kohinoor-abhimaan-homes-talegaon-affordable-housing-guide",
+      "kohinoor-group-pune-completed-legacy-projects-archive",
+    ],
+    faqs: [
+      {
+        q: "What Kohinoor projects are in Pimpri-Chinchwad and Talegaon?",
+        a: "Active flagship projects include Kohinoor World Towers in Pimpri (commercial/retail) and Kohinoor Abhimaan Homes in Talegaon (1 & 2 BHK residential), building on delivered PCMC landmarks like Kohinoor Tower, Shangrilla, Vyona, and Kohinoor Elite Shirgaon.",
+      },
+      {
+        q: "Why is PCMC attractive for both homebuyers and commercial investors?",
+        a: "PCMC combines Pune Metro connectivity, wide municipal roads, lower entry prices than central Pune, and steady corporate leasing along the Old Mumbai–Pune Highway.",
       },
     ],
   },

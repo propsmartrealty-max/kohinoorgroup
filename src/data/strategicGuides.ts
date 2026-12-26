@@ -299,4 +299,58 @@ export const STRATEGIC_GUIDES: InsightArticle[] = [
       "kohinoor-business-tower-baner-pune",
     ],
   },
+  {
+    slug: "kohinoor-group-pune-completed-legacy-projects-archive",
+    title: "Kohinoor Group Pune Completed & Legacy Projects Archive (40+ Years)",
+    metaTitle: "Kohinoor Group Pune Completed & Legacy Projects Archive | 40+ Years Track Record",
+    metaDescription: "Complete archive of delivered Kohinoor Group Pune residential & commercial landmarks across Ravet, Tathawade, Sus, Ghorpadi, Bibwewadi, Kondhwa, Model Colony, Pimpri & Talegaon.",
+    category: "Brand Legacy & Delivery",
+    corridorFocus: "All Pune & PCMC",
+    readTime: "7 min read",
+    publishedDate: "2026-12-26",
+    heroImage: "/images/projects/kohinoor-central-park-hinjewadi-phase-2-pune/gallery-1.jpg",
+    summary: "Over four decades of Sada Sukhi Raho delivery across Pune and PCMC. A structured reference to Kohinoor Group's completed and legacy societies—covering West Pune, East Pune, South Pune, Central Pune, and PCMC—and how they inform buyer confidence in today's new launches.",
+    keywords: [
+      "Kohinoor Group Pune completed projects",
+      "Kohinoor Sapphire Tathawade",
+      "Kohinoor Grandeur Ravet",
+      "Kohinoor Presidentia Ghorpadi",
+      "Kohinoor Jeeva Bibwewadi",
+      "Kohinoor Reina Kondhwa",
+      "Kohinoor Emerald Falcon Sus",
+      "Kohinoor Sportsville Maan",
+      "Kohinoor High Point Model Colony",
+      "Kohinoor Sada Sukhi Raho track record",
+    ],
+    sections: [
+      {
+        heading: "Why Completed Delivery History Matters When Buying in Pune",
+        body: "For homebuyers and NRI investors evaluating a developer in Pune, past delivery is the strongest predictor of future possession certainty, construction quality, and society resale liquidity. Kohinoor Group's 40+ year legacy—guided by its Sada Sukhi Raho philosophy—spans 9+ million sq. ft. delivered and 10,000+ families across Pune and PCMC.",
+      },
+      {
+        heading: "West & North-West Pune Delivered Landmarks",
+        body: "In the Hinjewadi–Wakad–Tathawade–Ravet tech belt, Kohinoor Group established early residential benchmarks with Kohinoor Tinsel Town (Hinjewadi), Kohinoor Sapphire 1, 2 & 3 (Tathawade), Kohinoor Grandeur (Ravet), Kohinoor Emerald and Kohinoor Falcon (Sus), Kohinoor Sportsville (Maan), Kohinoor Coral (Bhoirwadi), and Kohinoor Westview Reserve (Wakad). Today, buyers seeking active new launches in this same corridor choose Kohinoor Uptown Avenue (Punawale), Kohinoor Avantara (Downtown Wakad), Kohinoor Central Park & Famville (Hinjewadi Phase 2), and Kohinoor Satori (New Baner).",
+      },
+      {
+        heading: "Central, East & South Pune Delivered Communities",
+        body: "Across Pune's established city neighborhoods, Kohinoor delivered Kohinoor High Point (Model Colony), Kohinoor Corner (Bopodi), Kohinoor Presidentia (Ghorpadi), Kohinoor Jeeva (Bibwewadi), and Kohinoor Reina (Kondhwa). These completed developments anchor Kohinoor's reputation in Central, East, and South Pune—complemented today by active East Pune developments including Kohinoor Kaleido & Riverdale (New Kharadi), Kohinoor Viva City & Viva Pixel (Dhanori), and Grade-A commercial hubs in KP Annexe.",
+      },
+      {
+        heading: "PCMC & Talegaon Legacy Footprint",
+        body: "In Pimpri-Chinchwad and the Talegaon corridor, Kohinoor's completed landmarks include Kohinoor Tower, Kohinoor Shangrilla, and Kohinoor Vyona in Pimpri, Kohinoor Latis in Talegaon, and Kohinoor Elite in Shirgaon. This deep municipal familiarity powers current flagships Kohinoor World Towers (Pimpri) and Kohinoor Abhimaan Homes (Talegaon).",
+      },
+      {
+        heading: "Homebuyer Due Diligence & Resale vs. New Launch Guidance",
+        body: "If you are evaluating a resale flat in a completed Kohinoor society, always verify the Occupancy Certificate (OC), registered Co-operative Housing Society (CHS) NOC, and maintenance history. If you prefer new MahaRERA-registered construction with modern EV-ready amenities, smart home layouts, and flexible payment plans, explore our active flagship portfolio or call +91 77440 09295 for a guided comparison.",
+      },
+    ],
+    relatedProjectSlugs: [
+      "kohinoor-uptown-avenue-punawale-pune",
+      "kohinoor-avantara-downtown-wakad-pune",
+      "kohinoor-central-park-hinjewadi-phase-2-pune",
+      "kohinoor-abhimaan-homes-talegaon-pune",
+      "kohinoor-satori-new-baner-mahalunge-pune",
+      "kohinoor-kaleido-new-kharadi-pune",
+    ],
+  },
 ];
