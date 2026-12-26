@@ -16,6 +16,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${BASE_URL}/insights`,
   },
+  openGraph: {
+    type: "website",
+    url: `${BASE_URL}/insights`,
+    title:
+      "Pune Real Estate Insights, Corridor Guides & NRI Advisory | Kohinoor Group",
+    description:
+      "Research-backed Pune real estate guides covering Hinjewadi, Wakad, Baner, Kharadi, Viman Nagar, Dhanori, Pimpri PCMC, MahaRERA & NRI investment.",
+  },
 };
 
 export default function InsightsIndexPage() {
