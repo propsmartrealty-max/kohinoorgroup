@@ -77,6 +77,35 @@ export default async function PuneCorridorPage({
     })),
   };
 
+  const corridorSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: corridor.metaTitle,
+    description: corridor.metaDescription,
+    url: canonicalUrl,
+    about: {
+      "@type": "Place",
+      name: `${corridor.name}, Pune`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Pune",
+        addressRegion: "Maharashtra",
+        addressCountry: "IN",
+      },
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      name: `Kohinoor Group Projects in ${corridor.name}`,
+      numberOfItems: projects.length,
+      itemListElement: projects.map((p, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: p.name,
+        url: `${BASE_URL}/projects/${p.slug}.html`,
+      })),
+    },
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F1EA] text-[#18181B]">
       <script
@@ -86,6 +115,10 @@ export default async function PuneCorridorPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(corridorSchema) }}
       />
 
       <Navbar variant="microsite" projectName={corridor.name} />

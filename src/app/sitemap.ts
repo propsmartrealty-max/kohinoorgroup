@@ -7,20 +7,27 @@ const BASE_URL = "https://kohinoor.group";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projects = getAllEnrichedProjects();
-  const now = new Date("2026-12-24T19:30:00Z");
+  const now = new Date("2026-12-26T17:30:00Z");
 
   const projectEntries: MetadataRoute.Sitemap = projects.map((project) => ({
     url: `${BASE_URL}/projects/${project.slug}.html`,
     lastModified: now,
     changeFrequency: "weekly",
     priority: project.status === "New Launch" ? 0.95 : 0.9,
+    images: [project.heroImage, ...project.galleryImages]
+      .filter(Boolean)
+      .slice(0, 6)
+      .map((img) => (img.startsWith("http") ? img : `${BASE_URL}${img}`)),
   }));
 
   const insightEntries: MetadataRoute.Sitemap = INSIGHT_ARTICLES.map((a) => ({
     url: `${BASE_URL}/insights/${a.slug}.html`,
-    lastModified: now,
+    lastModified: a.publishedDate ? new Date(a.publishedDate) : now,
     changeFrequency: "monthly",
     priority: 0.85,
+    images: a.heroImage
+      ? [a.heroImage.startsWith("http") ? a.heroImage : `${BASE_URL}${a.heroImage}`]
+      : undefined,
   }));
 
   const corridorEntries: MetadataRoute.Sitemap = PUNE_CORRIDORS.map((c) => ({

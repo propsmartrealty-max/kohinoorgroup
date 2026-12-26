@@ -99,14 +99,20 @@ export default async function InsightArticlePage({ params }: InsightPageProps) {
         "@type": "Article",
         headline: article.title,
         description: article.metaDescription,
+        image: article.heroImage.startsWith("http")
+          ? article.heroImage
+          : `${BASE_URL}${article.heroImage}`,
         datePublished: article.publishedDate,
         dateModified: article.publishedDate,
         author: {
           "@type": "Organization",
+          "@id": `${BASE_URL}/#organization`,
           name: "Kohinoor Group Pune",
+          url: `${BASE_URL}/`,
         },
         publisher: {
           "@type": "Organization",
+          "@id": `${BASE_URL}/#organization`,
           name: "Kohinoor Group Pune",
           logo: {
             "@type": "ImageObject",
