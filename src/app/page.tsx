@@ -39,11 +39,12 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": ["Organization", "RealEstateAgent"],
         "@id": "https://kohinoor.group/#organization",
         name: "Kohinoor Group Pune",
         url: "https://kohinoor.group/",
         logo: "https://kohinoor.group/brand/kohinoor-logo.webp",
+        image: "https://kohinoor.group/images/hero-bg.jpg",
         foundingDate: "1983",
         founder: {
           "@type": "Person",
@@ -58,6 +59,13 @@ export default function HomePage() {
           addressCountry: "IN",
         },
         telephone: "+91-77440-09295",
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+91-77440-09295",
+          contactType: "sales",
+          areaServed: ["IN", "AE", "US", "GB", "SG"],
+          availableLanguage: ["English", "Hindi", "Marathi"],
+        },
         areaServed: [
           "Pune",
           "Pimpri-Chinchwad (PCMC)",
@@ -87,6 +95,14 @@ export default function HomePage() {
         url: "https://kohinoor.group/",
         name: "Kohinoor Group Pune",
         publisher: { "@id": "https://kohinoor.group/#organization" },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: "https://kohinoor.group/projects?q={search_term_string}",
+          },
+          "query-input": "required name=search_term_string",
+        },
       },
       {
         "@type": "ItemList",

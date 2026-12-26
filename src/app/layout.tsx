@@ -39,6 +39,31 @@ export const metadata: Metadata = {
       "application/feed+json": "https://kohinoor.group/feed.json",
     },
   },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Kohinoor Group Pune",
+    images: [
+      {
+        url: "/images/hero-bg.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Kohinoor Group Pune — Residential & Commercial Landmarks",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kohinoor Group Pune | Sada Sukhi Raho",
+    description:
+      "Explore Kohinoor Group Pune's 40+ year legacy of residential townships and Grade-A commercial towers across Pune & PCMC.",
+    images: ["/images/hero-bg.jpg"],
+  },
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

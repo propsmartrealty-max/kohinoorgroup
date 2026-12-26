@@ -8,18 +8,57 @@ import { ArrowRight, MapPin, TrendingUp, Building2 } from "lucide-react";
 export const metadata: Metadata = {
   title: "Pune Real Estate Micro-Markets & Corridors | Kohinoor Group Projects",
   description:
-    "Explore Pune & PCMC real estate corridors where Kohinoor Group builds: Punawale, Wakad, Hinjewadi, New Baner, Kharadi, Viman Nagar-Dhanori, Talegaon, Bavdhan & Pimpri.",
+    "Explore all 16 Pune & PCMC real estate corridors where Kohinoor Group builds: Punawale, Wakad, Hinjewadi, New Baner, Kharadi, Viman Nagar-Dhanori, Talegaon, Bavdhan, Tathawade-Ravet, Sus-Maan, Ghorpadi, Bibwewadi-Kondhwa, Model Colony & Pimpri-Chinchwad.",
   alternates: { canonical: "https://kohinoor.group/pune" },
+  openGraph: {
+    type: "website",
+    url: "https://kohinoor.group/pune",
+    title: "Pune Real Estate Micro-Markets & Corridors | Kohinoor Group Projects",
+    description:
+      "Price benchmarks, rental yields, Metro Line 3 & Expressway catalysts across all 16 Pune & PCMC real estate micro-markets.",
+  },
 };
 
 export default function PuneCorridorsIndexPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://kohinoor.group/" },
+          { "@type": "ListItem", position: 2, name: "Pune Micro-Markets", item: "https://kohinoor.group/pune" },
+        ],
+      },
+      {
+        "@type": "CollectionPage",
+        name: "Pune Real Estate Micro-Markets & Corridors",
+        url: "https://kohinoor.group/pune",
+        numberOfItems: PUNE_CORRIDORS.length,
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: PUNE_CORRIDORS.map((c, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: c.name,
+            url: `https://kohinoor.group/pune/${c.slug}.html`,
+          })),
+        },
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F1EA] text-[#18181B]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Navbar variant="microsite" projectName="Pune Micro-Markets" />
 
       <main id="main-content" className="flex-1 pt-28 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="space-y-4 max-w-3xl">
+          <header className="space-y-4 max-w-3xl">
             <nav aria-label="Breadcrumb" className="text-xs text-[#18181B]/60 flex items-center gap-2">
               <Link href="/" className="hover:text-[#C8232C]">Home</Link>
               <span>/</span>
@@ -33,17 +72,17 @@ export default function PuneCorridorsIndexPage() {
             </h1>
             <p className="text-base text-[#18181B]/75 leading-relaxed">
               Analyze price benchmarks, rental yields, Metro Line 3 &amp; Expressway catalysts,
-              and MahaRERA-verified Kohinoor developments across all 10 Pune &amp; PCMC micro-markets.
+              and MahaRERA-verified Kohinoor developments across all {PUNE_CORRIDORS.length} Pune &amp; PCMC micro-markets.
             </p>
-          </div>
+          </header>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section aria-label="Pune Micro-Market Corridors" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {PUNE_CORRIDORS.map((c) => (
-              <Link
-                key={c.slug}
-                href={`/pune/${c.slug}.html`}
-                className="group bg-white rounded-3xl p-6 border border-black/8 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between gap-5"
-              >
+              <article key={c.slug} className="h-full">
+                <Link
+                  href={`/pune/${c.slug}.html`}
+                  className="group h-full bg-white rounded-3xl p-6 border border-black/8 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between gap-5"
+                >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-xs">
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F4F1EA] text-[#C8232C] font-semibold">
@@ -80,8 +119,9 @@ export default function PuneCorridorsIndexPage() {
                   </div>
                 </div>
               </Link>
+              </article>
             ))}
-          </div>
+          </section>
         </div>
       </main>
 
