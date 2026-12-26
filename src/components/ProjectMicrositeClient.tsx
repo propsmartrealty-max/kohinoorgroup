@@ -131,7 +131,7 @@ export default function ProjectMicrositeClient({
                 <div className="bg-white rounded-xl px-3 py-1.5 border border-black/8 shadow-xs">
                   <Image
                     src={ogMedia.logo}
-                    alt={`${project.name} Logo`}
+                    alt={`${project.name} in ${project.location}, Pune — Official Project Emblem`}
                     width={120}
                     height={28}
                     className="h-7 w-auto object-contain"
@@ -742,7 +742,7 @@ export default function ProjectMicrositeClient({
                 <div className="w-20 h-20 rounded-xl bg-white p-1.5 border border-black/10 shrink-0 relative overflow-hidden">
                   <Image
                     src={ogMedia.qrCode}
-                    alt={`${project.name} MahaRERA QR Code`}
+                    alt={`${project.name} MahaRERA ${project.reraNumber.split(" / ")[0]} Verification QR Code`}
                     fill
                     className="object-contain p-1"
                   />

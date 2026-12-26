@@ -19,7 +19,7 @@ export default function Footer() {
             <div className="inline-flex items-center">
               <Image
                 src="/brand/kohinoor-logo.webp"
-                alt="Kohinoor Group Pune"
+                alt="Kohinoor Group Pune — Sada Sukhi Raho Official Logo"
                 width={150}
                 height={40}
                 className="h-10 w-auto object-contain"
