@@ -35,7 +35,9 @@ User/Agent Query: ${userQuery}`;
         }
       );
       if (!res.ok) continue;
-      const data = await res.json();
+      const data = (await res.json()) as {
+        candidates?: { content?: { parts?: { text?: string }[] } }[];
+      };
       const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
       if (text) return text;
     } catch {
@@ -60,7 +62,12 @@ export function GET() {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    const body = (await request.json()) as {
+      id?: string | number | null;
+      query?: string;
+      jsonrpc?: string;
+      params?: { message?: { parts?: { text?: string }[] } };
+    };
     const id = body?.id ?? null;
     const query =
       typeof body?.query === "string"

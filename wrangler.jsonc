@@ -21,6 +21,12 @@
     "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAHBLLct4Avwtkyzd",
     "TURNSTILE_HOSTNAMES": "kohinoor.group,www.kohinoor.group"
   },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "propsmartrealty@gmail.com"
+    }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

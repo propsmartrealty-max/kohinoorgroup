@@ -17,6 +17,7 @@ type TurnstileApi = {
       theme?: "light" | "dark" | "auto";
       callback: (token: string) => void;
       "expired-callback"?: () => void;
+      "error-callback"?: () => void;
     }
   ) => TurnstileWidgetId;
   reset: (widgetId: TurnstileWidgetId) => void;
@@ -66,15 +67,38 @@ export default function EnquiryModal({
       sitekey: TURNSTILE_SITE_KEY,
       action: "enquiry",
       theme: "light",
-      callback: (token: string) => setTurnstileToken(token),
+      callback: (token: string) => {
+        setTurnstileToken(token);
+        setErrorMsg(null);
+      },
       "expired-callback": () => setTurnstileToken(""),
+      "error-callback": () => {
+        setTurnstileToken("");
+        setErrorMsg(
+          "Security check could not load. Please retry or WhatsApp +91 77440 09295."
+        );
+      },
     });
   }, [isOpen]);
 
   useEffect(() => {
-    if (isOpen && !submitted) {
-      const id = setTimeout(renderTurnstile, 50);
-      return () => clearTimeout(id);
+    if (!isOpen) {
+      if (widgetIdRef.current !== null && window.turnstile?.remove) {
+        window.turnstile.remove(widgetIdRef.current);
+      }
+      widgetIdRef.current = null;
+      return undefined;
+    }
+    if (!submitted) {
+      renderTurnstile();
+      const poll = setInterval(() => {
+        if (widgetIdRef.current !== null) {
+          clearInterval(poll);
+          return;
+        }
+        renderTurnstile();
+      }, 150);
+      return () => clearInterval(poll);
     }
     return undefined;
   }, [isOpen, submitted, renderTurnstile]);
@@ -97,7 +121,7 @@ export default function EnquiryModal({
           turnstileToken,
         }),
       });
-      const data = await res.json();
+      const data = (await res.json()) as { error?: string; referenceId?: string };
       if (!res.ok) {
         setErrorMsg(data.error || "Unable to submit request. Please check your details.");
         if (widgetIdRef.current !== null && window.turnstile) {
@@ -324,7 +348,11 @@ export default function EnquiryModal({
               disabled={submitting || !turnstileToken}
               className="w-full py-3.5 rounded-xl bg-[#C8232C] hover:bg-[#A31921] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer"
             >
-              {submitting ? "Submitting..." : "Confirm Priority Callback"}
+              {submitting
+                ? "Submitting..."
+                : !turnstileToken
+                ? "Completing Security Verification..."
+                : "Confirm Priority Callback"}
             </button>
 
             <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-1 text-[11px] text-[#18181B]/60">

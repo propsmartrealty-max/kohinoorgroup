@@ -39,7 +39,11 @@ export function GET() {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    const body = (await request.json()) as {
+      id?: string | number | null;
+      method?: string;
+      params?: { name?: string; arguments?: Record<string, unknown> };
+    };
     const id = body?.id ?? null;
     const method = body?.method;
 

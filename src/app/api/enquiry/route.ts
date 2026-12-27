@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "crypto";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 8;
@@ -8,6 +9,15 @@ const ipHits = new Map<string, { count: number; resetAt: number }>();
 function sanitize(value: unknown, maxLen = 160): string {
   if (typeof value !== "string") return "";
   return value.replace(/[<>]/g, "").trim().slice(0, maxLen);
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 export async function POST(request: NextRequest) {
@@ -31,7 +41,7 @@ export async function POST(request: NextRequest) {
       ipHits.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
     }
 
-    const body = await request.json();
+    const body = (await request.json()) as Record<string, unknown>;
 
     // Honeypot anti-bot trap: if filled by a spam bot, silently succeed without processing
     if (typeof body.companyWebsite === "string" && body.companyWebsite.trim() !== "") {
@@ -133,43 +143,115 @@ export async function POST(request: NextRequest) {
       })
     );
 
-    // Forward every enquiry submission to propsmartrealty@gmail.com via FormSubmit
-    const deliveries: Promise<unknown>[] = [
-      fetch("https://formsubmit.co/ajax/propsmartrealty@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          Origin: "https://kohinoor.group",
-          Referer: "https://kohinoor.group/",
-        },
-        body: JSON.stringify({
-          _subject: `New Kohinoor Lead [${referenceId}]: ${project} — ${name}`,
-          _template: "table",
-          _captcha: "false",
-          ...(email ? { _replyto: email } : {}),
+    const subject = `New Kohinoor Lead [${referenceId}]: ${project} — ${name}`;
+    const textBody = [
+      "New Enquiry from https://kohinoor.group",
+      `Reference ID: ${referenceId}`,
+      `Project: ${project}`,
+      `Full Name: ${name}`,
+      `Mobile: ${phone}`,
+      `Email: ${email || "Not provided"}`,
+      `Preferred Visit Date: ${visitDate || "Flexible"}`,
+      `Received At (UTC): ${receivedAt}`,
+    ].join("\n");
+
+    const htmlBody = `
+      <div style="font-family: Arial, sans-serif; color: #18181B; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
+        <div style="background: #18181B; color: #F4F1EA; padding: 18px 24px;">
+          <div style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #E03E46; font-weight: bold;">Kohinoor Group Pune — Direct Lead</div>
+          <h2 style="margin: 6px 0 0; font-size: 20px;">${escapeHtml(project)}</h2>
+        </div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <tr><td style="padding: 10px 24px; border-bottom: 1px solid #f1f5f9; color: #64748b; width: 170px;">Reference ID</td><td style="padding: 10px 24px; border-bottom: 1px solid #f1f5f9; font-family: monospace; font-weight: bold;">${escapeHtml(referenceId)}</td></tr>
+          <tr><td style="padding: 10px 24px; border-bottom: 1px solid #f1f5f9; color: #64748b;">Full Name</td><td style="padding: 10px 24px; border-bottom: 1px solid #f1f5f9; font-weight: 600;">${escapeHtml(name)}</td></tr>
+          <tr><td style="padding: 10px 24px; border-bottom: 1px solid #f1f5f9; color: #64748b;">Mobile</td><td style="padding: 10px 24px; border-bottom: 1px solid #f1f5f9; font-weight: 600;">${escapeHtml(phone)}</td></tr>
+          <tr><td style="padding: 10px 24px; border-bottom: 1px solid #f1f5f9; color: #64748b;">Email</td><td style="padding: 10px 24px; border-bottom: 1px solid #f1f5f9;">${escapeHtml(email || "Not provided")}</td></tr>
+          <tr><td style="padding: 10px 24px; border-bottom: 1px solid #f1f5f9; color: #64748b;">Preferred Visit</td><td style="padding: 10px 24px; border-bottom: 1px solid #f1f5f9;">${escapeHtml(visitDate || "Flexible")}</td></tr>
+          <tr><td style="padding: 10px 24px; color: #64748b;">Received (UTC)</td><td style="padding: 10px 24px;">${escapeHtml(receivedAt)}</td></tr>
+        </table>
+      </div>
+    `;
+
+    let deliveredViaCloudflareEmail = false;
+    let deliveredViaFallback = false;
+
+    // 1. Primary: Native Cloudflare Email Sending binding (SPF + DKIM + DMARC signed on kohinoor.group)
+    try {
+      const cf = await getCloudflareContext({ async: true });
+      const emailBinding = (cf?.env as unknown as { EMAIL?: SendEmail } | undefined)?.EMAIL;
+      if (emailBinding) {
+        const sendResult = await emailBinding.send({
+          from: { email: "concierge@kohinoor.group", name: "Kohinoor Group Pune Concierge" },
+          to: "propsmartrealty@gmail.com",
+          ...(email ? { replyTo: { email, name } } : {}),
+          subject,
+          text: textBody,
+          html: htmlBody,
+          headers: {
+            "X-Kohinoor-Reference": referenceId,
+          },
+        });
+        deliveredViaCloudflareEmail = true;
+        console.log(
+          JSON.stringify({
+            event: "kohinoor_enquiry_cf_email_ok",
+            referenceId,
+            messageId: sendResult?.messageId ?? null,
+          })
+        );
+      }
+    } catch (err) {
+      console.error(
+        JSON.stringify({
+          event: "kohinoor_enquiry_cf_email_error",
           referenceId,
-          name,
-          phone,
-          email: email || "Not provided",
-          project,
-          visitDate: visitDate || "Flexible",
-          source: "https://kohinoor.group",
-          receivedAt,
-        }),
-      })
-        .then(async (res) => {
-          const text = await res.text().catch(() => "");
-          if (!res.ok) {
-            console.error(
-              JSON.stringify({
-                event: "kohinoor_enquiry_formsubmit_error",
-                referenceId,
-                status: res.status,
-                body: text.slice(0, 300),
-              })
-            );
-          } else {
+          error: err instanceof Error ? err.message : String(err),
+        })
+      );
+    }
+
+    // 2. Secondary fallback / optional webhook: only invoke FormSubmit if Cloudflare Email Sending did not succeed
+    const secondaryDeliveries: Promise<boolean>[] = [];
+
+    if (!deliveredViaCloudflareEmail) {
+      secondaryDeliveries.push(
+        fetch("https://formsubmit.co/ajax/propsmartrealty@gmail.com", {
+          method: "POST",
+          signal: AbortSignal.timeout(10_000),
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            Origin: "https://kohinoor.group",
+            Referer: "https://kohinoor.group/",
+          },
+          body: JSON.stringify({
+            _subject: subject,
+            _template: "table",
+            _captcha: "false",
+            ...(email ? { _replyto: email } : {}),
+            referenceId,
+            name,
+            phone,
+            email: email || "Not provided",
+            project,
+            visitDate: visitDate || "Flexible",
+            source: "https://kohinoor.group",
+            receivedAt,
+          }),
+        })
+          .then(async (res) => {
+            const text = await res.text().catch(() => "");
+            if (!res.ok) {
+              console.error(
+                JSON.stringify({
+                  event: "kohinoor_enquiry_formsubmit_error",
+                  referenceId,
+                  status: res.status,
+                  body: text.slice(0, 300),
+                })
+              );
+              return false;
+            }
             console.log(
               JSON.stringify({
                 event: "kohinoor_enquiry_formsubmit_ok",
@@ -178,25 +260,27 @@ export async function POST(request: NextRequest) {
                 body: text.slice(0, 300),
               })
             );
-          }
-        })
-        .catch((err) => {
-          console.error(
-            JSON.stringify({
-              event: "kohinoor_enquiry_formsubmit_exception",
-              referenceId,
-              error: err instanceof Error ? err.message : String(err),
-            })
-          );
-        }),
-    ];
+            return true;
+          })
+          .catch((err) => {
+            console.error(
+              JSON.stringify({
+                event: "kohinoor_enquiry_formsubmit_exception",
+                referenceId,
+                error: err instanceof Error ? err.message : String(err),
+              })
+            );
+            return false;
+          })
+      );
+    }
 
-    // Optional additional CRM webhook forwarding when ENQUIRY_WEBHOOK_URL is configured
     const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL;
     if (webhookUrl) {
-      deliveries.push(
+      secondaryDeliveries.push(
         fetch(webhookUrl, {
           method: "POST",
+          signal: AbortSignal.timeout(10_000),
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             referenceId,
@@ -209,11 +293,32 @@ export async function POST(request: NextRequest) {
             source: "kohinoor.group",
             receivedAt,
           }),
-        }).catch(() => null)
+        })
+          .then((r) => r.ok)
+          .catch(() => false)
       );
     }
 
-    await Promise.allSettled(deliveries);
+    if (secondaryDeliveries.length > 0) {
+      const results = await Promise.all(secondaryDeliveries);
+      deliveredViaFallback = results.some(Boolean);
+    }
+
+    if (!deliveredViaCloudflareEmail && !deliveredViaFallback) {
+      console.error(
+        JSON.stringify({
+          event: "kohinoor_enquiry_all_channels_failed",
+          referenceId,
+        })
+      );
+      return NextResponse.json(
+        {
+          error:
+            "Unable to dispatch your enquiry right now. Please call or WhatsApp +91 77440 09295 directly.",
+        },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json(
       {
