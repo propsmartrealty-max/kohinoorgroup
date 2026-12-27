@@ -59,6 +59,13 @@ export default function HomePage() {
           addressCountry: "IN",
         },
         telephone: "+91-77440-09295",
+        sameAs: [
+          "https://www.iamkohinoor.com/",
+          "https://www.facebook.com/KohinoorGroupPune/",
+          "https://www.instagram.com/kohinoorgrouppune/",
+          "https://www.linkedin.com/company/kohinoor-group-pune/",
+          "https://www.youtube.com/@KohinoorGroupPune",
+        ],
         contactPoint: {
           "@type": "ContactPoint",
           telephone: "+91-77440-09295",
