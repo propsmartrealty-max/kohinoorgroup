@@ -44,6 +44,11 @@ const LEGACY_PROJECT_MAP: Record<string, string> = {
 };
 
 const STATIC_301_REDIRECTS: Record<string, string> = {
+  "/index.html": "/",
+  "/projects.html": "/projects",
+  "/pune.html": "/pune",
+  "/insights.html": "/insights",
+  "/compare.html": "/compare",
   "/our-projects": "/projects",
   "/residential-projects": "/projects",
   "/commercial-projects": "/projects",

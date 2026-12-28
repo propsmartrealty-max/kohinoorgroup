@@ -30,7 +30,7 @@ export default function Footer() {
               delivered landmarks, 13M+ sq. ft. built, and 20,000+ happy
               families.
             </p>
-            <div className="space-y-2.5 text-xs text-white/75 pt-2">
+            <address className="not-italic space-y-2.5 text-xs text-white/75 pt-2">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#E03E46] shrink-0 mt-0.5" />
                 <span>
@@ -55,7 +55,7 @@ export default function Footer() {
                   WhatsApp Enquiry: +91 77440 09295
                 </a>
               </div>
-            </div>
+            </address>
           </div>
 
           {/* Residential Directory */}
@@ -127,7 +127,7 @@ export default function Footer() {
         </div>
 
         {/* Corridor Navigation Directory */}
-        <div className="py-10 border-b border-white/10 space-y-6">
+        <section aria-label="Explore by Pune Corridor" className="py-10 border-b border-white/10 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h4 className="text-xs uppercase tracking-[0.2em] text-[#E03E46] font-semibold">
               Explore by Pune Corridor
@@ -157,7 +157,7 @@ export default function Footer() {
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
         <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-white/45">
           <div className="space-y-2">
