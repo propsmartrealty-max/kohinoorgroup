@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PROJECTS } from "@/data/projects";
 import { PUNE_CORRIDORS } from "@/data/puneCorridors";
+import {
+  checkAiRateLimit,
+  getCachedAiResponse,
+  setCachedAiResponse,
+} from "@/lib/aiGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -131,6 +136,14 @@ export function GET() {
 
 export async function POST(request: NextRequest) {
   try {
+    const rate = checkAiRateLimit(request, "a2a", 20, 60_000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Rate limit exceeded. Please retry shortly." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+      );
+    }
+
     const body = (await request.json()) as {
       id?: string | number | null;
       query?: string;
@@ -147,31 +160,41 @@ export async function POST(request: NextRequest) {
         ? body.params.message.parts[0].text.slice(0, 500)
         : "Summarize top Kohinoor Group projects in Pune.";
 
+    const cacheKey = `a2a:${body?.provider || "auto"}:${Boolean(body?.webSearch)}:${query.toLowerCase()}`;
+    const cached = getCachedAiResponse<{
+      answer: string;
+      citations: { title: string; url: string }[];
+      poweredBy: "gemini-edge" | "openai-edge" | "portfolio-index";
+    }>(cacheKey);
+
     const prompt = buildSystemPrompt(query);
     const geminiKey = process.env.GEMINI_API_KEY;
     const openaiKey = process.env.OPENAI_API_KEY;
 
-    let aiAnswer: string | null = null;
-    let citations: { title: string; url: string }[] = [];
-    let poweredBy: "gemini-edge" | "openai-edge" | "portfolio-index" = "portfolio-index";
+    let aiAnswer: string | null = cached?.answer ?? null;
+    let citations: { title: string; url: string }[] = cached?.citations ?? [];
+    let poweredBy: "gemini-edge" | "openai-edge" | "portfolio-index" =
+      cached?.poweredBy ?? "portfolio-index";
 
-    if (body?.provider === "openai" && openaiKey) {
-      aiAnswer = await queryOpenAI(prompt, openaiKey);
-      if (aiAnswer) poweredBy = "openai-edge";
-    }
-
-    if (!aiAnswer && geminiKey) {
-      const gem = await queryGemini(prompt, geminiKey, Boolean(body?.webSearch));
-      if (gem) {
-        aiAnswer = gem.text;
-        citations = gem.citations;
-        poweredBy = "gemini-edge";
+    if (!cached) {
+      if (body?.provider === "openai" && openaiKey) {
+        aiAnswer = await queryOpenAI(prompt, openaiKey);
+        if (aiAnswer) poweredBy = "openai-edge";
       }
-    }
 
-    if (!aiAnswer && openaiKey) {
-      aiAnswer = await queryOpenAI(prompt, openaiKey);
-      if (aiAnswer) poweredBy = "openai-edge";
+      if (!aiAnswer && geminiKey) {
+        const gem = await queryGemini(prompt, geminiKey, Boolean(body?.webSearch));
+        if (gem) {
+          aiAnswer = gem.text;
+          citations = gem.citations;
+          poweredBy = "gemini-edge";
+        }
+      }
+
+      if (!aiAnswer && openaiKey) {
+        aiAnswer = await queryOpenAI(prompt, openaiKey);
+        if (aiAnswer) poweredBy = "openai-edge";
+      }
     }
 
     const fallbackMatches = PROJECTS.slice(0, 4).map((p) => ({
@@ -188,6 +211,10 @@ export async function POST(request: NextRequest) {
       `Top Kohinoor Group Pune projects: ${fallbackMatches
         .map((m) => `${m.name} (${m.location}, ${m.configurations}, ${m.startingPrice})`)
         .join("; ")}. Call +91 77440 09295 for brochure & site visits.`;
+
+    if (!cached) {
+      setCachedAiResponse(cacheKey, { answer, citations, poweredBy });
+    }
 
     if (body?.jsonrpc === "2.0") {
       return NextResponse.json({

@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { PROJECTS } from "@/data/projects";
 import { PUNE_CORRIDORS } from "@/data/puneCorridors";
 import { formatGroundedAnswer, searchBingRss, type WebCitation } from "@/lib/freeWebSearch";
+import {
+  checkAiRateLimit,
+  getCachedAiResponse,
+  setCachedAiResponse,
+} from "@/lib/aiGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -97,6 +102,25 @@ export function GET() {
 
 export async function POST(request: NextRequest) {
   try {
+    const rate = checkAiRateLimit(request, "chat_completions", 20, 60_000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        {
+          error: {
+            message: "Rate limit exceeded. Please retry shortly.",
+            type: "rate_limit_error",
+          },
+        },
+        {
+          status: 429,
+          headers: {
+            ...CORS_HEADERS,
+            "Retry-After": String(rate.retryAfterSec),
+          },
+        }
+      );
+    }
+
     const body = (await request.json()) as {
       model?: string;
       web_search?: boolean;
@@ -112,6 +136,13 @@ export async function POST(request: NextRequest) {
     const userQuery = String(lastUserMessage).slice(0, 800);
     const useWebSearch = body?.web_search !== false;
 
+    const cacheKey = `chat:${useWebSearch}:${userQuery.toLowerCase()}`;
+    const cached = getCachedAiResponse<{
+      content: string;
+      citations: WebCitation[];
+      provider: string;
+    }>(cacheKey);
+
     const prompt = `You are the official Kohinoor Group Pune AI Concierge (https://kohinoor.group).
 Answer concisely using ONLY the verified portfolio and Pune micro-markets below. Always cite exact MahaRERA numbers, configurations, starting prices, and canonical URLs. Never expose any email address. Mention Direct Concierge +91 77440 09295 for site visits.
 
@@ -123,19 +154,27 @@ ${CORRIDOR_CONTEXT}
 
 Query: ${userQuery}`;
 
-    const geminiKey = process.env.GEMINI_API_KEY;
-    const gemResult = geminiKey ? await queryFreeGemini(prompt, geminiKey, useWebSearch) : null;
+    let content = cached?.content || "";
+    let citations: WebCitation[] = cached?.citations || [];
+    let provider = cached?.provider || "free-web-and-portfolio-rag";
 
-    let content = gemResult?.text || "";
-    let citations: WebCitation[] = gemResult?.citations || [];
-    let provider = gemResult ? "gemini-free-tier" : "free-web-and-portfolio-rag";
+    if (!cached) {
+      const geminiKey = process.env.GEMINI_API_KEY;
+      const gemResult = geminiKey ? await queryFreeGemini(prompt, geminiKey, useWebSearch) : null;
 
-    if (!content) {
-      const liveWeb = useWebSearch ? await searchBingRss(userQuery, 5) : [];
-      const grounded = formatGroundedAnswer(userQuery, liveWeb);
-      content = grounded.answer;
-      citations = grounded.citations;
-      provider = liveWeb.length > 0 ? "free-bing-web-and-portfolio-rag" : "kohinoor-portfolio-rag";
+      content = gemResult?.text || "";
+      citations = gemResult?.citations || [];
+      provider = gemResult ? "gemini-free-tier" : "free-web-and-portfolio-rag";
+
+      if (!content) {
+        const liveWeb = useWebSearch ? await searchBingRss(userQuery, 5) : [];
+        const grounded = formatGroundedAnswer(userQuery, liveWeb);
+        content = grounded.answer;
+        citations = grounded.citations;
+        provider = liveWeb.length > 0 ? "free-bing-web-and-portfolio-rag" : "kohinoor-portfolio-rag";
+      }
+
+      setCachedAiResponse(cacheKey, { content, citations, provider });
     }
 
     return NextResponse.json(

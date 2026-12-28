@@ -1,0 +1,33 @@
+name: SEO & IndexNow Sync
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    # Daily at 02:00 UTC (07:30 IST)
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  verify-and-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify live Google Sitemaps & Feeds
+        run: |
+          for path in "/sitemap.xml" "/google-products.xml" "/robots.txt" "/api/seo-calibrate"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://kohinoor.group${path}")
+            echo "${path} -> HTTP ${code}"
+            test "$code" = "200"
+          done
+
+      - name: Submit sitemap URLs to IndexNow
+        run: node scripts/submit-indexnow.mjs

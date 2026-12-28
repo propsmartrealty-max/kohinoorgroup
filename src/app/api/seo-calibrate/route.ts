@@ -3,6 +3,11 @@ import { getAllEnrichedProjects, getProjectBySlug } from "@/data/projects";
 import { PUNE_CORRIDORS, getCorridorBySlug } from "@/data/puneCorridors";
 import { INSIGHT_ARTICLES } from "@/data/insights";
 import { formatGroundedAnswer, searchBingRss } from "@/lib/freeWebSearch";
+import {
+  checkAiRateLimit,
+  getCachedAiResponse,
+  setCachedAiResponse,
+} from "@/lib/aiGuard";
 
 export const dynamic = "force-dynamic";
 
@@ -99,6 +104,14 @@ export function GET() {
 
 export async function POST(request: NextRequest) {
   try {
+    const rate = checkAiRateLimit(request, "seo_calibrate", 15, 60_000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Rate limit exceeded. Please retry shortly." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+      );
+    }
+
     const body = (await request.json()) as {
       projectSlug?: string;
       corridorSlug?: string;
@@ -116,6 +129,12 @@ export async function POST(request: NextRequest) {
         ? `${corridor.name} Pune real estate Kohinoor Group projects ${corridor.priceBand}`
         : "Kohinoor Group Pune projects Punawale Wakad Hinjewadi Baner Kharadi");
 
+    const cacheKey = `seo:${targetQuery.toLowerCase()}`;
+    const cached = getCachedAiResponse<Record<string, unknown>>(cacheKey);
+    if (cached) {
+      return NextResponse.json({ ...cached, cached: true });
+    }
+
     const prompt = `Perform a Google Search SEO calibration check for https://kohinoor.group targeting: "${targetQuery}".
 Provide 3 concise, high-impact, spam-compliant Google Helpful Content & Schema recommendations grounded in Pune real estate search intent. Never invent prices or expose any email address.`;
 
@@ -123,26 +142,30 @@ Provide 3 concise, high-impact, spam-compliant Google Helpful Content & Schema r
     const geminiResult = geminiKey ? await runGeminiCalibration(prompt, geminiKey) : null;
 
     if (geminiResult) {
-      return NextResponse.json({
+      const payload = {
         ok: true,
         poweredBy: geminiResult.model,
         query: targetQuery,
         recommendations: geminiResult.text,
         webSearchQueries: geminiResult.webSearchQueries,
         citations: geminiResult.citations,
-      });
+      };
+      setCachedAiResponse(cacheKey, payload);
+      return NextResponse.json(payload);
     }
 
     const webCitations = await searchBingRss(targetQuery, 5);
     const grounded = formatGroundedAnswer(targetQuery, webCitations);
 
-    return NextResponse.json({
+    const payload = {
       ok: true,
       poweredBy: webCitations.length > 0 ? "free-bing-web-and-portfolio-rag" : "kohinoor-portfolio-rag",
       query: targetQuery,
       recommendations: grounded.answer,
       citations: grounded.citations,
-    });
+    };
+    setCachedAiResponse(cacheKey, payload);
+    return NextResponse.json(payload);
   } catch {
     return NextResponse.json({ error: "Invalid calibration payload" }, { status: 400 });
   }
