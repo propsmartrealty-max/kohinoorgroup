@@ -7,7 +7,8 @@ const BASE_URL = "https://kohinoor.group";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projects = getAllEnrichedProjects();
-  const now = new Date("2026-12-26T17:30:00Z");
+  const projectBySlug = new Map(projects.map((p) => [p.slug, p]));
+  const now = new Date("2026-12-28T14:55:00Z");
 
   const projectEntries: MetadataRoute.Sitemap = projects.map((project) => ({
     url: `${BASE_URL}/projects/${project.slug}.html`,
@@ -30,12 +31,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : undefined,
   }));
 
-  const corridorEntries: MetadataRoute.Sitemap = PUNE_CORRIDORS.map((c) => ({
-    url: `${BASE_URL}/pune/${c.slug}.html`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.88,
-  }));
+  const corridorEntries: MetadataRoute.Sitemap = PUNE_CORRIDORS.map((c) => {
+    const corridorImages = c.projectSlugs
+      .map((slug) => projectBySlug.get(slug)?.heroImage)
+      .filter((img): img is string => Boolean(img))
+      .slice(0, 3)
+      .map((img) => (img.startsWith("http") ? img : `${BASE_URL}${img}`));
+
+    return {
+      url: `${BASE_URL}/pune/${c.slug}.html`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.88,
+      ...(corridorImages.length > 0 ? { images: corridorImages } : {}),
+    };
+  });
 
   return [
     {

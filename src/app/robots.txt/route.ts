@@ -15,7 +15,31 @@ Disallow: /api/
 User-agent: Googlebot-Image
 Allow: /
 
+User-agent: Googlebot-News
+Allow: /
+Disallow: /api/
+
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Google-InspectionTool
+Allow: /
+Disallow: /api/
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /api/
+
+User-agent: GoogleOther-Image
+Allow: /
+
+User-agent: Storebot-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
 Allow: /
 
 User-agent: Bingbot
@@ -63,6 +87,8 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://kohinoor.group/sitemap.xml
+Sitemap: https://kohinoor.group/google-products.xml
+Sitemap: https://kohinoor.group/feed.xml
 `;
 
 export function GET() {
