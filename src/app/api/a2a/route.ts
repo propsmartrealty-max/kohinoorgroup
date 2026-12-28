@@ -27,8 +27,12 @@ ${CORRIDOR_BRIEF}
 User/Agent Query: ${userQuery}`;
 }
 
-async function queryGemini(prompt: string, apiKey: string): Promise<string | null> {
-  const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+async function queryGemini(
+  prompt: string,
+  apiKey: string,
+  useWebSearch = false
+): Promise<{ text: string; citations: { title: string; url: string }[] } | null> {
+  const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
   for (const model of models) {
     try {
       const res = await fetch(
@@ -42,16 +46,34 @@ async function queryGemini(prompt: string, apiKey: string): Promise<string | nul
           },
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
+            ...(useWebSearch ? { tools: [{ google_search: {} }] } : {}),
             generationConfig: { temperature: 0.3, maxOutputTokens: 512 },
           }),
         }
       );
       if (!res.ok) continue;
       const data = (await res.json()) as {
-        candidates?: { content?: { parts?: { text?: string }[] } }[];
+        candidates?: {
+          content?: { parts?: { text?: string }[] };
+          groundingMetadata?: {
+            groundingChunks?: { web?: { uri?: string; title?: string } }[];
+          };
+        }[];
       };
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (text) return text;
+      const candidate = data?.candidates?.[0];
+      const text = (candidate?.content?.parts || [])
+        .map((p) => p.text || "")
+        .join("\n")
+        .trim();
+      if (text) {
+        const citations = (candidate?.groundingMetadata?.groundingChunks || [])
+          .filter((c) => c?.web?.uri)
+          .map((c) => ({
+            title: c.web?.title || c.web?.uri || "",
+            url: c.web?.uri || "",
+          }));
+        return { text, citations };
+      }
     } catch {
       // Try next fallback model
     }
@@ -113,6 +135,7 @@ export async function POST(request: NextRequest) {
       id?: string | number | null;
       query?: string;
       provider?: "gemini" | "openai";
+      webSearch?: boolean;
       jsonrpc?: string;
       params?: { message?: { parts?: { text?: string }[] } };
     };
@@ -129,6 +152,7 @@ export async function POST(request: NextRequest) {
     const openaiKey = process.env.OPENAI_API_KEY;
 
     let aiAnswer: string | null = null;
+    let citations: { title: string; url: string }[] = [];
     let poweredBy: "gemini-edge" | "openai-edge" | "portfolio-index" = "portfolio-index";
 
     if (body?.provider === "openai" && openaiKey) {
@@ -137,8 +161,12 @@ export async function POST(request: NextRequest) {
     }
 
     if (!aiAnswer && geminiKey) {
-      aiAnswer = await queryGemini(prompt, geminiKey);
-      if (aiAnswer) poweredBy = "gemini-edge";
+      const gem = await queryGemini(prompt, geminiKey, Boolean(body?.webSearch));
+      if (gem) {
+        aiAnswer = gem.text;
+        citations = gem.citations;
+        poweredBy = "gemini-edge";
+      }
     }
 
     if (!aiAnswer && openaiKey) {
@@ -172,6 +200,7 @@ export async function POST(request: NextRequest) {
               parts: [{ type: "text", text: answer }],
             },
           ],
+          citations,
           poweredBy,
         },
       });
@@ -181,6 +210,7 @@ export async function POST(request: NextRequest) {
       ok: true,
       poweredBy,
       answer,
+      citations,
       featuredProjects: fallbackMatches,
       conciergePhone: "+91 77440 09295",
     });

@@ -34,8 +34,12 @@ function buildGroundedAnswer(query: string): string {
   ].join("\n");
 }
 
-async function queryFreeGemini(prompt: string, apiKey: string): Promise<string | null> {
-  const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+async function queryFreeGemini(
+  prompt: string,
+  apiKey: string,
+  useWebSearch = false
+): Promise<string | null> {
+  const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
   for (const model of models) {
     try {
       const res = await fetch(
@@ -49,6 +53,7 @@ async function queryFreeGemini(prompt: string, apiKey: string): Promise<string |
           },
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
+            ...(useWebSearch ? { tools: [{ google_search: {} }] } : {}),
             generationConfig: { temperature: 0.3, maxOutputTokens: 512 },
           }),
         }
@@ -83,6 +88,7 @@ export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as {
       model?: string;
+      web_search?: boolean;
       messages?: { role?: string; content?: string }[];
     };
 
@@ -106,7 +112,9 @@ ${CORRIDOR_CONTEXT}
 Query: ${userQuery}`;
 
     const geminiKey = process.env.GEMINI_API_KEY;
-    const aiText = geminiKey ? await queryFreeGemini(prompt, geminiKey) : null;
+    const aiText = geminiKey
+      ? await queryFreeGemini(prompt, geminiKey, Boolean(body?.web_search))
+      : null;
     const content = aiText || buildGroundedAnswer(userQuery);
 
     return NextResponse.json({

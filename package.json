@@ -11,7 +11,8 @@
     "cf:deploy": "opennextjs-cloudflare deploy",
     "seo:generate": "node scripts/gemini-seo-generator.mjs",
     "seo:indexnow": "node scripts/submit-indexnow.mjs",
-    "seo:chatgpt-search": "node scripts/openai-web-search.mjs"
+    "seo:chatgpt-search": "node scripts/openai-web-search.mjs",
+    "seo:gemini-search": "node scripts/gemini-web-search.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.3",
