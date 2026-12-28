@@ -164,10 +164,11 @@ export default function Navbar({
           )}
           <a
             href="tel:+917744009295"
-            className="hidden xl:flex items-center gap-1.5 text-xs font-medium text-[#18181B]/75 hover:text-[#C8232C] px-1.5"
+            aria-label="Call Kohinoor Direct Concierge"
+            className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-black/10 hover:border-[#C8232C] text-xs font-medium text-[#18181B]/80 hover:text-[#C8232C] transition-colors"
           >
             <PhoneCall className="w-3.5 h-3.5 text-[#C8232C]" />
-            <span>+91 77440 09295</span>
+            <span>Call Desk</span>
           </a>
           <a
             href={`https://wa.me/917744009295?text=${encodeURIComponent(
@@ -310,10 +311,11 @@ export default function Navbar({
             <div className="grid grid-cols-2 gap-2">
               <a
                 href="tel:+917744009295"
+                aria-label="Call Kohinoor Direct Concierge"
                 className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#F4F1EA] text-xs font-semibold text-[#18181B]"
               >
                 <PhoneCall className="w-3.5 h-3.5 text-[#C8232C]" />
-                <span>+91 77440 09295</span>
+                <span>Call Desk</span>
               </a>
               <a
                 href={`https://wa.me/917744009295?text=${encodeURIComponent(

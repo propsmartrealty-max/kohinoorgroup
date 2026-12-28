@@ -75,7 +75,7 @@ export default function EnquiryModal({
       "error-callback": () => {
         setTurnstileToken("");
         setErrorMsg(
-          "Security check could not load. Please retry or WhatsApp +91 77440 09295."
+          "Security check could not load. Please retry or use WhatsApp Concierge."
         );
       },
     });
@@ -133,7 +133,7 @@ export default function EnquiryModal({
       setReferenceId(data.referenceId || null);
       setSubmitted(true);
     } catch {
-      setErrorMsg("Network error. Please try again or call +91 77440 09295.");
+      setErrorMsg("Network error. Please try again or use WhatsApp Concierge.");
     } finally {
       setSubmitting(false);
     }
@@ -369,7 +369,7 @@ export default function EnquiryModal({
                 className="inline-flex items-center gap-1 font-semibold text-[#128C7E] hover:underline"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
-                <span>Or WhatsApp +91 77440 09295</span>
+                <span>Or WhatsApp Concierge</span>
               </a>
             </div>
           </form>

@@ -201,7 +201,7 @@ export default async function PuneCorridorPage({
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C8232C] hover:bg-[#A31921] text-white text-xs font-semibold uppercase tracking-wider transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5" />
-                  <span>Call +91 77440 09295</span>
+                  <span>Call Concierge Desk</span>
                 </a>
                 <a
                   href={`https://wa.me/917744009295?text=${encodeURIComponent(

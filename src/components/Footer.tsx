@@ -41,7 +41,7 @@ export default function Footer() {
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#E03E46] shrink-0" />
                 <a href="tel:+917744009295" className="hover:text-[#E03E46] transition-colors">
-                  +91 77440 09295
+                  Direct Concierge Desk
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
@@ -52,7 +52,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-[#25D366] transition-colors"
                 >
-                  WhatsApp Enquiry: +91 77440 09295
+                  WhatsApp Concierge
                 </a>
               </div>
             </address>
@@ -105,12 +105,20 @@ export default function Footer() {
             </div>
 
             <div className="space-y-3 pt-4 border-t border-white/10">
-              <h4 className="text-xs uppercase tracking-[0.2em] text-[#E03E46] font-semibold flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>Pune Market Guides ({INSIGHT_ARTICLES.length})</span>
-              </h4>
+              <div className="flex items-center justify-between gap-2">
+                <h4 className="text-xs uppercase tracking-[0.2em] text-[#E03E46] font-semibold flex items-center gap-1.5">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Market Guides ({INSIGHT_ARTICLES.length})</span>
+                </h4>
+                <Link
+                  href="/insights"
+                  className="text-[11px] font-semibold text-[#E03E46] hover:underline shrink-0"
+                >
+                  View All
+                </Link>
+              </div>
               <ul className="space-y-2 text-xs">
-                {INSIGHT_ARTICLES.map((a) => (
+                {INSIGHT_ARTICLES.slice(0, 6).map((a) => (
                   <li key={a.slug}>
                     <Link
                       href={`/insights/${a.slug}.html`}
