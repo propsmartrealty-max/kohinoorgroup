@@ -6,6 +6,9 @@ import { formatGroundedAnswer, searchBingRss } from "@/lib/freeWebSearch";
 import {
   checkAiRateLimit,
   getCachedAiResponse,
+  isFreeTierMode,
+  isProviderOnCooldown,
+  markProviderCooldown,
   setCachedAiResponse,
 } from "@/lib/aiGuard";
 
@@ -38,7 +41,12 @@ async function runGeminiCalibration(prompt: string, apiKey: string) {
           }),
         }
       );
-      if (!res.ok) continue;
+      if (!res.ok) {
+        if (res.status === 429 || res.status === 404) {
+          markProviderCooldown("gemini");
+        }
+        continue;
+      }
       const data = (await res.json()) as {
         candidates?: {
           content?: { parts?: { text?: string }[] };
@@ -96,8 +104,9 @@ export function GET() {
         "https://kohinoor.group/google-products.xml",
         "https://kohinoor.group/feed.xml",
       ],
+      freeTierMode: true,
       geminiGroundingModels: ["gemini-3.5-flash-lite", "gemini-3.8-flash"],
-      geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
+      geminiConfigured: Boolean(process.env.GEMINI_API_KEY) && !isFreeTierMode(),
     },
   });
 }
@@ -139,7 +148,8 @@ export async function POST(request: NextRequest) {
 Provide 3 concise, high-impact, spam-compliant Google Helpful Content & Schema recommendations grounded in Pune real estate search intent. Never invent prices or expose any email address.`;
 
     const geminiKey = process.env.GEMINI_API_KEY;
-    const geminiResult = geminiKey ? await runGeminiCalibration(prompt, geminiKey) : null;
+    const shouldTryGemini = Boolean(geminiKey) && !isFreeTierMode() && !isProviderOnCooldown("gemini");
+    const geminiResult = shouldTryGemini && geminiKey ? await runGeminiCalibration(prompt, geminiKey) : null;
 
     if (geminiResult) {
       const payload = {

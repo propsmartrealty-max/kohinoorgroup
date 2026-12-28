@@ -4,8 +4,12 @@ import { PUNE_CORRIDORS } from "@/data/puneCorridors";
 import {
   checkAiRateLimit,
   getCachedAiResponse,
+  isFreeTierMode,
+  isProviderOnCooldown,
+  markProviderCooldown,
   setCachedAiResponse,
 } from "@/lib/aiGuard";
+import { formatGroundedAnswer, searchBingRss, type WebCitation } from "@/lib/freeWebSearch";
 
 export const dynamic = "force-dynamic";
 
@@ -56,7 +60,12 @@ async function queryGemini(
           }),
         }
       );
-      if (!res.ok) continue;
+      if (!res.ok) {
+        if (res.status === 429 || res.status === 404) {
+          markProviderCooldown("gemini");
+        }
+        continue;
+      }
       const data = (await res.json()) as {
         candidates?: {
           content?: { parts?: { text?: string }[] };
@@ -100,7 +109,12 @@ async function queryOpenAI(prompt: string, apiKey: string): Promise<string | nul
         input: prompt,
       }),
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      if (res.status === 429) {
+        markProviderCooldown("openai");
+      }
+      return null;
+    }
     const data = (await res.json()) as {
       output_text?: string;
       output?: { type?: string; content?: { type?: string; text?: string }[] }[];
@@ -120,11 +134,13 @@ export function GET() {
     {
       agent: "Kohinoor Group Pune Concierge & SEO Agent",
       protocol: "A2A / JSON-RPC 2.0",
-      geminiEnabled: Boolean(process.env.GEMINI_API_KEY),
-      openaiEnabled: Boolean(process.env.OPENAI_API_KEY),
+      geminiEnabled: Boolean(process.env.GEMINI_API_KEY) && !isFreeTierMode(),
+      openaiEnabled: Boolean(process.env.OPENAI_API_KEY) && !isFreeTierMode(),
+      freeTierMode: true,
       providers: {
-        gemini: Boolean(process.env.GEMINI_API_KEY),
-        openai: Boolean(process.env.OPENAI_API_KEY),
+        freeTier: true,
+        gemini: Boolean(process.env.GEMINI_API_KEY) && !isFreeTierMode() && !isProviderOnCooldown("gemini"),
+        openai: Boolean(process.env.OPENAI_API_KEY) && !isFreeTierMode() && !isProviderOnCooldown("openai"),
       },
       projectCount: PROJECTS.length,
       corridorCount: PUNE_CORRIDORS.length,
@@ -173,16 +189,18 @@ export async function POST(request: NextRequest) {
 
     let aiAnswer: string | null = cached?.answer ?? null;
     let citations: { title: string; url: string }[] = cached?.citations ?? [];
-    let poweredBy: "gemini-edge" | "openai-edge" | "portfolio-index" =
+    let poweredBy: "gemini-edge" | "openai-edge" | "free-bing-web-and-portfolio-rag" | "portfolio-index" =
       cached?.poweredBy ?? "portfolio-index";
 
     if (!cached) {
-      if (body?.provider === "openai" && openaiKey) {
+      const freeOnly = isFreeTierMode();
+
+      if (!freeOnly && body?.provider === "openai" && openaiKey && !isProviderOnCooldown("openai")) {
         aiAnswer = await queryOpenAI(prompt, openaiKey);
         if (aiAnswer) poweredBy = "openai-edge";
       }
 
-      if (!aiAnswer && geminiKey) {
+      if (!freeOnly && !aiAnswer && geminiKey && !isProviderOnCooldown("gemini")) {
         const gem = await queryGemini(prompt, geminiKey, Boolean(body?.webSearch));
         if (gem) {
           aiAnswer = gem.text;
@@ -191,9 +209,17 @@ export async function POST(request: NextRequest) {
         }
       }
 
-      if (!aiAnswer && openaiKey) {
+      if (!freeOnly && !aiAnswer && openaiKey && !isProviderOnCooldown("openai")) {
         aiAnswer = await queryOpenAI(prompt, openaiKey);
         if (aiAnswer) poweredBy = "openai-edge";
+      }
+
+      if (!aiAnswer) {
+        const webCitations: WebCitation[] = body?.webSearch !== false ? await searchBingRss(query, 5) : [];
+        const grounded = formatGroundedAnswer(query, webCitations);
+        aiAnswer = grounded.answer;
+        citations = grounded.citations;
+        poweredBy = webCitations.length > 0 ? "free-bing-web-and-portfolio-rag" : "portfolio-index";
       }
     }
 

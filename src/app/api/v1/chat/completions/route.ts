@@ -5,6 +5,9 @@ import { formatGroundedAnswer, searchBingRss, type WebCitation } from "@/lib/fre
 import {
   checkAiRateLimit,
   getCachedAiResponse,
+  isFreeTierMode,
+  isProviderOnCooldown,
+  markProviderCooldown,
   setCachedAiResponse,
 } from "@/lib/aiGuard";
 
@@ -44,7 +47,12 @@ async function queryFreeGemini(
           }),
         }
       );
-      if (!res.ok) continue;
+      if (!res.ok) {
+        if (res.status === 429 || res.status === 404) {
+          markProviderCooldown("gemini");
+        }
+        continue;
+      }
       const data = (await res.json()) as {
         candidates?: {
           content?: { parts?: { text?: string }[] };
@@ -90,9 +98,11 @@ export function GET() {
       ok: true,
       object: "chat.completion.endpoint",
       compatibleWith: ["OpenAI Chat Completions API", "Custom GPT Actions", "LangChain / LlamaIndex"],
-      freeTierBackedBy: Boolean(process.env.GEMINI_API_KEY)
-        ? "gemini-free-tier + bing-web-search + kohinoor-portfolio-rag"
-        : "bing-web-search + kohinoor-portfolio-rag",
+      freeTierMode: true,
+      freeTierBackedBy:
+        Boolean(process.env.GEMINI_API_KEY) && !isFreeTierMode()
+          ? "gemini-free-tier + bing-web-search + kohinoor-portfolio-rag"
+          : "bing-web-search + kohinoor-portfolio-rag",
       endpoint: "https://kohinoor.group/api/v1/chat/completions",
       models: ["kohinoor-pune-concierge", "gpt-4o-mini-compatible"],
     },
@@ -160,7 +170,8 @@ Query: ${userQuery}`;
 
     if (!cached) {
       const geminiKey = process.env.GEMINI_API_KEY;
-      const gemResult = geminiKey ? await queryFreeGemini(prompt, geminiKey, useWebSearch) : null;
+      const shouldTryGemini = Boolean(geminiKey) && !isFreeTierMode() && !isProviderOnCooldown("gemini");
+      const gemResult = shouldTryGemini && geminiKey ? await queryFreeGemini(prompt, geminiKey, useWebSearch) : null;
 
       content = gemResult?.text || "";
       citations = gemResult?.citations || [];

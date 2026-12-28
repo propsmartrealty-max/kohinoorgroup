@@ -2,8 +2,27 @@ import { NextRequest } from "next/server";
 
 const rateMap = new Map<string, { count: number; resetAt: number }>();
 const responseCache = new Map<string, { value: unknown; expiresAt: number }>();
+const providerCooldowns = new Map<string, number>();
 
 const MAX_CACHE_ENTRIES = 100;
+
+export function isFreeTierMode(): boolean {
+  return process.env.AI_FREE_TIER_MODE === "true";
+}
+
+export function isProviderOnCooldown(provider: string): boolean {
+  const until = providerCooldowns.get(provider);
+  if (!until) return false;
+  if (Date.now() > until) {
+    providerCooldowns.delete(provider);
+    return false;
+  }
+  return true;
+}
+
+export function markProviderCooldown(provider: string, ttlMs = 600_000): void {
+  providerCooldowns.set(provider, Date.now() + ttlMs);
+}
 
 export function getClientIp(request: NextRequest): string {
   return (
