@@ -645,6 +645,181 @@ export const PUNE_CORRIDORS: PuneCorridor[] = [
       },
     ],
   },
+  {
+    slug: "kothrud-karve-nagar-warje-paud-road-pune-real-estate",
+    name: "Kothrud, Karve Nagar, Warje & Paud Road",
+    region: "West Pune",
+    metaTitle: "Kothrud, Karve Nagar, Warje & Paud Road Real Estate | Kohinoor Woodshire",
+    metaDescription: "Explore West Pune's Kothrud, Karve Nagar, Warje and Paud Road residential belt. Seamless Chandni Chowk access to Kohinoor Woodshire Bhugaon-Bavdhan & Baner offices.",
+    headline: "Kothrud, Karve Nagar, Warje & Paud Road — Established West Pune & Aqua Line Belt",
+    summary: "Kothrud, Karve Nagar, Warje, and Paud Road represent West Pune's most deeply rooted family neighborhoods, anchored by the Vanaz–Ramwadi Aqua Line Metro and the multi-level Chandni Chowk interchange. Upgrade buyers seeking larger gated townships and green hillside living minutes from Vanaz Metro choose Kohinoor Woodshire in neighboring Bhugaon–Bavdhan.",
+    priceBand: "₹79 Lakhs – ₹2.40 Cr",
+    rentalYield: "3.9% – 4.6% p.a.",
+    keyCatalysts: [
+      "Operational Pune Metro Aqua Line (Vanaz, Anand Nagar, Ideal Colony, Nal Stop stations)",
+      "Upgraded Chandni Chowk Multi-Level Interchange linking Paud Road, Bavdhan & Mumbai–Bangalore Highway",
+      "Proximity to MIT-WPU, Cummins College, Symbiosis, and Deenanath Mangeshkar Hospital",
+      "Scarcity of new gated township land inside Kothrud driving spillover demand to Bhugaon–Bavdhan",
+    ],
+    employmentHubs: [
+      "Kothrud, Erandwane & Karve Road Commercial Districts",
+      "Baner–Balewadi Corporate Offices (via Highway)",
+      "Hinjewadi IT Park (via Bavdhan–Wakad Bypass)",
+    ],
+    buyerProfile: "Multi-generational Kothrud families upgrading to modern gated communities and university/medical professionals.",
+    projectSlugs: [
+      "kohinoor-woodshire-bhugaon-bavdhan-pune",
+      "kohinoor-satori-new-baner-mahalunge-pune",
+      "kohinoor-business-tower-baner-pune",
+    ],
+    insightSlugs: [
+      "bavdhan-bhugaon-hills-and-pimpri-pcmc-property-investment-guide",
+      "pune-ring-road-and-metro-line-3-property-appreciation-2026",
+      "kohinoor-group-pune-completed-legacy-projects-archive",
+    ],
+    faqs: [
+      {
+        q: "Which Kohinoor Group project is closest to Kothrud and Vanaz Metro?",
+        a: "Kohinoor Woodshire in Bhugaon–Bavdhan is just 10–12 minutes from Vanaz Metro Station and Chandni Chowk via Paud Road, offering 2 & 3 BHK hillside residences.",
+      },
+      {
+        q: "Why do Kothrud buyers consider Bhugaon–Bavdhan?",
+        a: "Bhugaon–Bavdhan delivers larger gated township amenities, open hill views, and modern floor plans at a lower price per sq. ft. than dense central Kothrud.",
+      },
+    ],
+  },
+  {
+    slug: "yerwada-vishrantwadi-tingre-nagar-airport-road-pune",
+    name: "Yerwada, Vishrantwadi, Tingre Nagar & Airport Road",
+    region: "East Pune",
+    metaTitle: "Yerwada, Vishrantwadi, Tingre Nagar & Airport Road Real Estate | Kohinoor Viva",
+    metaDescription: "East Pune real estate guide for Yerwada, Vishrantwadi, Tingre Nagar and Airport Road. Proximity to Commercezone, Pune Airport, Kohinoor Viva City & Viva Pixel Dhanori.",
+    headline: "Yerwada, Vishrantwadi, Tingre Nagar & Airport Road — Aviation & Business Park Axis",
+    summary: "Anchored by Pune International Airport, Yerwada's Panchshil Tech Park / Commercezone, and the Aqua Line Ramwadi Metro terminal, the Yerwada–Vishrantwadi–Tingre Nagar corridor feeds directly into Dhanori and New Kharadi. Homebuyers seeking modern 1, 2 & 3 BHK gated communities within 10–15 minutes of Airport Road choose Kohinoor Viva City and Viva Pixel in Dhanori.",
+    priceBand: "₹55 Lakhs – ₹1.45 Cr",
+    rentalYield: "4.3% – 5.1% p.a.",
+    keyCatalysts: [
+      "5–12 minute commute to Pune International Airport (Lohegaon) and New Terminal",
+      "Direct access to Yerwada Metro Station, Commercezone IT Park, and Business Bay",
+      "Dhanori–Lohegaon–Airport Road widening and planned Eastern Metro feeder links",
+      "Strong rental absorption from aviation, defense, and Kharadi/Yerwada IT professionals",
+    ],
+    employmentHubs: [
+      "Commercezone & Business Bay Yerwada",
+      "Pune International Airport & Lohegaon Aviation Belt",
+      "EON IT Park & World Trade Center Kharadi",
+    ],
+    buyerProfile: "Aviation professionals, defense/corporate families, and East Pune first-time buyers seeking airport proximity.",
+    projectSlugs: [
+      "kohinoor-viva-city-dhanori-pune",
+      "kohinoor-viva-pixel-dhanori-pune",
+      "kohinoor-kaleido-new-kharadi-pune",
+      "kohinoor-business-tower-kp-annexe-pune",
+    ],
+    insightSlugs: [
+      "flats-near-viman-nagar-lohegaon-dhanori-eon-it-park-kharadi-pune",
+      "luxury-homes-viman-nagar-lohegaon-dhanori-kharadi-pune",
+      "best-2-bhk-flats-in-pune-hinjewadi-wakad-punawale-kharadi-dhanori",
+    ],
+    faqs: [
+      {
+        q: "Which Kohinoor projects serve Yerwada, Vishrantwadi, and Airport Road buyers?",
+        a: "Kohinoor Viva City (2 & 3 BHK) and Kohinoor Viva Pixel (1 & 2 BHK) in Dhanori sit 10–15 minutes from Vishrantwadi, Tingre Nagar, and Pune Airport.",
+      },
+      {
+        q: "Is Airport Road–Dhanori strong for rental income?",
+        a: "Yes. Dual demand from Yerwada IT parks, Viman Nagar, Pune Airport, and Kharadi sustains steady 1 & 2 BHK rental occupancy year-round.",
+      },
+    ],
+  },
+  {
+    slug: "balewadi-mahalunge-high-street-pune-real-estate",
+    name: "Balewadi High Street, Mahalunge & Baner Phata",
+    region: "West Pune",
+    metaTitle: "Balewadi High Street, Mahalunge & Baner Phata Real Estate | Kohinoor Satori",
+    metaDescription: "Explore West Pune's Balewadi High Street, Mahalunge Hi-Tech City and Baner Phata. Anchored by Satori by Kohinoor New Baner, KBT Baner & Avantara Downtown Wakad.",
+    headline: "Balewadi High Street, Mahalunge & Baner Phata — West Pune's Luxury & Hi-Tech Core",
+    summary: "Balewadi High Street and the Mahalunge–Maan Hi-Tech City masterplan form West Pune's premier lifestyle and corporate precinct. Anchored by Satori by Kohinoor in New Baner–Mahalunge (3, 4 & 4.5 BHK Legacy Residences), Kohinoor Business Tower in Baner, and Kohinoor Avantara in Downtown Wakad, this belt combines Michelin-style dining, Metro Line 3 access, and Mula riverfront greens.",
+    priceBand: "₹98 Lakhs – ₹4.20 Cr",
+    rentalYield: "4.2% – 5.8% p.a.",
+    keyCatalysts: [
+      "Balewadi High Street commercial corridor housing Cummins, Siemens, and global tech offices",
+      "PMRDA Mahalunge–Maan Hi-Tech City smart infrastructure township zone",
+      "Direct Pune Metro Line 3 connectivity at Balewadi Phata and Baner stations",
+      "5-minute access to Mumbai–Bangalore Highway and Shree Shiv Chhatrapati Sports Complex",
+    ],
+    employmentHubs: [
+      "Balewadi High Street & Baner Corporate Offices",
+      "Hinjewadi Rajiv Gandhi Infotech Park Phase 1–3",
+      "Aundh & University Circle Business District",
+    ],
+    buyerProfile: "CXOs, HNI upgrade families, startup founders, and NRI investors targeting flagship West Pune luxury.",
+    projectSlugs: [
+      "kohinoor-satori-new-baner-mahalunge-pune",
+      "kohinoor-business-tower-baner-pune",
+      "kohinoor-avantara-downtown-wakad-pune",
+      "kohinoor-central-park-hinjewadi-phase-2-pune",
+    ],
+    insightSlugs: [
+      "3-bhk-4-bhk-sky-duplex-luxury-flats-baner-wakad-hinjewadi-pune",
+      "pune-metro-line-3-hinjewadi-baner-wakad-property-impact",
+      "pune-nri-home-buying-tax-repatriation-fema-guide-2026",
+    ],
+    faqs: [
+      {
+        q: "What is Kohinoor Group's flagship luxury project in New Baner–Mahalunge?",
+        a: "Satori by Kohinoor in New Baner–Mahalunge offers 3, 4 & 4.5 BHK low-density legacy residences minutes from Balewadi High Street and Metro Line 3.",
+      },
+      {
+        q: "Does Kohinoor have commercial offices near Balewadi High Street?",
+        a: "Yes. Kohinoor Business Tower in Baner offers Grade-A office spaces and high-street retail tailored for IT, consulting, and financial firms.",
+      },
+    ],
+  },
+  {
+    slug: "mundhwa-magarpatta-keshav-nagar-pune-real-estate",
+    name: "Mundhwa, Magarpatta, Keshav Nagar & Manjari",
+    region: "Central-East Pune",
+    metaTitle: "Mundhwa, Magarpatta, Keshav Nagar & Manjari East Pune Real Estate | Kohinoor",
+    metaDescription: "Explore Mundhwa, Magarpatta, Keshav Nagar and Manjari in East Pune. Kohinoor Business Tower & World Towers KP Annexe plus Kaleido & Riverdale in Kharadi.",
+    headline: "Mundhwa, Magarpatta, Keshav Nagar & Manjari — KP Annexe to Kharadi Bridge",
+    summary: "Mundhwa, Magarpatta, Keshav Nagar, and Manjari connect Koregaon Park Annexe directly to Kharadi across the Mula-Mutha riverfront. Anchored commercially by Kohinoor Business Tower and Kohinoor World Towers in KP Annexe, and residentially by Kohinoor Kaleido and Riverdale in Kharadi, this corridor captures East Pune's dual corporate ecosystem.",
+    priceBand: "₹62 Lakhs – ₹3.50 Cr+",
+    rentalYield: "4.5% – 7.0% p.a. (Residential & Commercial)",
+    keyCatalysts: [
+      "Direct river-bridge connectivity linking Mundhwa–KP Annexe with EON IT Park Kharadi",
+      "Immediate proximity to Magarpatta City, Cybercity, and Seasons/Amanora Town Centre",
+      "High-street retail and Grade-A office clustering along Koregaon Park Annexe",
+      "Strong corporate tenant pool across IT, fintech, hospitality, and consulting",
+    ],
+    employmentHubs: [
+      "Koregaon Park Annexe & Mundhwa Commercial Belt",
+      "Magarpatta City & Cybercity Hadapsar",
+      "EON IT Park & World Trade Center Kharadi",
+    ],
+    buyerProfile: "Commercial investors, East Pune IT families, and corporate executives working between KP, Magarpatta, and Kharadi.",
+    projectSlugs: [
+      "kohinoor-business-tower-kp-annexe-pune",
+      "kohinoor-world-towers-kp-annexe-pune",
+      "kohinoor-kaleido-new-kharadi-pune",
+      "kohinoor-riverdale-kharadi-riverside-pune",
+    ],
+    insightSlugs: [
+      "grade-a-commercial-offices-retail-pune-baner-kp-annexe-pimpri",
+      "2-bhk-vs-3-bhk-pune-it-corridor-roi-yield-study-2026",
+      "flats-near-viman-nagar-lohegaon-dhanori-eon-it-park-kharadi-pune",
+    ],
+    faqs: [
+      {
+        q: "Which Kohinoor commercial towers are in the Mundhwa–KP Annexe belt?",
+        a: "Kohinoor Business Tower (KP Annexe) and Kohinoor World Towers (KP Annexe) deliver Grade-A office floor plates and high-street retail at the junction of Koregaon Park, Mundhwa, and Kharadi.",
+      },
+      {
+        q: "Which residential Kohinoor projects are closest to Mundhwa and Keshav Nagar?",
+        a: "Kohinoor Riverdale (Kharadi Riverside) and Kohinoor Kaleido (New Kharadi) offer 1, 2 & 3 BHK residences just across the Mula-Mutha bridge from Mundhwa.",
+      },
+    ],
+  },
 ];
 
 export function getCorridorBySlug(slug: string): PuneCorridor | undefined {

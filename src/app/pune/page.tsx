@@ -8,14 +8,14 @@ import { ArrowRight, MapPin, TrendingUp, Building2 } from "lucide-react";
 export const metadata: Metadata = {
   title: "Pune Real Estate Micro-Markets & Corridors | Kohinoor Group Projects",
   description:
-    "Explore all 16 Pune & PCMC real estate corridors where Kohinoor Group builds: Punawale, Wakad, Hinjewadi, New Baner, Kharadi, Viman Nagar-Dhanori, Talegaon, Bavdhan, Tathawade-Ravet, Sus-Maan, Ghorpadi, Bibwewadi-Kondhwa, Model Colony & Pimpri-Chinchwad.",
+    "Explore all 20 Pune & PCMC real estate corridors where Kohinoor Group builds: Punawale, Wakad, Hinjewadi, New Baner, Balewadi, Kharadi, Viman Nagar-Dhanori, Yerwada, Mundhwa, Kothrud, Talegaon, Bavdhan, Tathawade-Ravet, Sus-Maan, Ghorpadi, Bibwewadi-Kondhwa, Model Colony & Pimpri-Chinchwad.",
   alternates: { canonical: "https://kohinoor.group/pune" },
   openGraph: {
     type: "website",
     url: "https://kohinoor.group/pune",
     title: "Pune Real Estate Micro-Markets & Corridors | Kohinoor Group Projects",
     description:
-      "Price benchmarks, rental yields, Metro Line 3 & Expressway catalysts across all 16 Pune & PCMC real estate micro-markets.",
+      "Price benchmarks, rental yields, Metro Line 3 & Expressway catalysts across all 20 Pune & PCMC real estate micro-markets.",
   },
 };
 
