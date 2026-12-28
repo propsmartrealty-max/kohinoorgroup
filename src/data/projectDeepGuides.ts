@@ -89,7 +89,7 @@ function buildProjectGuide(project: Project): InsightArticle {
       },
       {
         heading: `MahaRERA (${project.reraNumber}), Possession & Site Visit Guide`,
-        body: `${project.name} is currently ${project.status} with targeted possession in ${project.possession} (MahaRERA: ${project.reraNumber}). Buyers and NRIs can verify official cost sheets, floor plans, and sample flat availability directly via +91 77440 09295 or the dedicated project page.`,
+        body: `${project.name} is currently ${project.status} with targeted possession in ${project.possession} (MahaRERA: ${project.reraNumber}). Buyers and NRIs can verify official cost sheets, floor plans, and sample flat availability directly through our Direct Concierge Desk or the dedicated project page.`,
         bullets: project.keyHighlights.slice(0, 3),
       },
     ],
@@ -97,4 +97,78 @@ function buildProjectGuide(project: Project): InsightArticle {
   };
 }
 
-export const PROJECT_DEEP_GUIDES: InsightArticle[] = PROJECTS.map(buildProjectGuide);
+function buildProjectFinancialArtifact(project: Project): InsightArticle {
+  const sameZoneAlts = PROJECTS.filter(
+    (other) => other.slug !== project.slug && other.zone === project.zone
+  )
+    .slice(0, 2)
+    .map((o) => o.slug);
+
+  const unitBreakdown = project.floorPlans.map(
+    (fp) =>
+      `${fp.label} (${fp.type}): ${fp.carpetArea} RERA carpet${
+        fp.balconyArea ? ` + ${fp.balconyArea} balcony` : ""
+      } | Indicative ${fp.price} — ${fp.highlights.slice(0, 2).join(", ")}`
+  );
+
+  const specBullets = project.specifications
+    .slice(0, 5)
+    .map((s) => `${s.category}: ${s.details}`);
+
+  const isCommercial = project.category === "Commercial";
+
+  return {
+    slug: `${project.slug}-floor-plans-price-maharera-artifact`,
+    title: `${project.name} Price Sheet, Carpet Area, MahaRERA & ROI Artifact (${project.zone})`,
+    metaTitle: `${project.name} Price Sheet, Carpet Area & MahaRERA ${project.reraNumber.split(" / ")[0]} | Pune`,
+    metaDescription: `Unit-wise RERA carpet areas, indicative cost sheet (${project.startingPrice}), construction specifications, and ROI outlook for ${project.name} at ${project.location}, Pune.`,
+    category: isCommercial ? "Commercial ROI & Specs Artifact" : "Price & Carpet Area Artifact",
+    corridorFocus: `${project.location} • ${project.zone}`,
+    readTime: "5 min read",
+    publishedDate: "2026-12-28",
+    heroImage: project.galleryImages[0] || project.heroImage,
+    summary: `Structured pricing, RERA carpet area, and technical specification breakdown for ${project.name} (${project.configurationsSummary}, starting ${project.startingPrice}, MahaRERA ${project.reraNumber}).`,
+    keywords: [
+      `${project.name} cost sheet`,
+      `${project.name} carpet area`,
+      `${project.name} MahaRERA ${project.reraNumber.split(" / ")[0]}`,
+      `${project.name} floor plan price`,
+      `${project.zone} ${isCommercial ? "commercial ROI" : "2 BHK 3 BHK price"}`,
+    ],
+    sections: [
+      {
+        heading: `${project.name} Unit-Wise Carpet Area & Cost Sheet Overview`,
+        body: `Evaluating total value in ${project.zone} starts with comparing usable MahaRERA carpet area against total ticket size. ${project.name} spans ${project.landParcel} (${project.towers}) with configurations starting at ${project.startingPrice}.`,
+        bullets:
+          unitBreakdown.length > 0
+            ? unitBreakdown
+            : [`${project.configurationsSummary} starting at ${project.startingPrice}`],
+      },
+      {
+        heading: "Engineering Specifications & Delivery Standards",
+        body: `Built under Kohinoor Group's Sada Sukhi Raho quality framework, ${project.name} pairs functional layouts with durable structural and finishing standards.`,
+        bullets:
+          specBullets.length > 0
+            ? specBullets
+            : [`MahaRERA Registration: ${project.reraNumber}`, `Target Possession: ${project.possession}`],
+      },
+      {
+        heading: `${isCommercial ? "Commercial Lease Yield" : "Rental Yield & Capital Appreciation"} in ${project.zone}`,
+        body: `${ZONE_MARKET_DRIVERS[project.zone]} With ${project.status} status and ${project.possession} possession, ${project.name} aligns with both end-user families and long-horizon Pune investors.`,
+        bullets: project.connectivity
+          .slice(0, 3)
+          .map((c) => `${c.landmark}: ${c.distance} (${c.time})`),
+      },
+      {
+        heading: "Request Official Cost Sheet & Payment Schedule",
+        body: `To receive the latest floor-rise chart, GST/stamp-duty breakup, and subvention or construction-linked payment schedule for ${project.name} (MahaRERA: ${project.reraNumber}), use the Book Visit concierge on the project page.`,
+      },
+    ],
+    relatedProjectSlugs: [project.slug, ...sameZoneAlts],
+  };
+}
+
+export const PROJECT_DEEP_GUIDES: InsightArticle[] = [
+  ...PROJECTS.map(buildProjectGuide),
+  ...PROJECTS.map(buildProjectFinancialArtifact),
+];
