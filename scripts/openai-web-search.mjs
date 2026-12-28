@@ -244,6 +244,7 @@ async function searchWithKeylessFreeInfra() {
   }
 
   let conciergeAnswer = "";
+  let apiCitations = [];
   try {
     const chatRes = await fetch("https://kohinoor.group/api/v1/chat/completions", {
       method: "POST",
@@ -251,16 +252,29 @@ async function searchWithKeylessFreeInfra() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         model: "kohinoor-pune-concierge",
+        web_search: true,
         messages: [{ role: "user", content: query }],
       }),
     });
     if (chatRes.ok) {
       const chatData = await chatRes.json();
       conciergeAnswer = chatData?.choices?.[0]?.message?.content || "";
+      if (Array.isArray(chatData?.citations)) {
+        apiCitations = chatData.citations;
+      }
     }
   } catch {
     // Optional
   }
+
+  const mergedCitations = Array.from(
+    new Map(
+      [...results.map((r) => ({ title: r.title, url: r.url })), ...apiCitations].map((c) => [
+        c.url,
+        c,
+      ])
+    ).values()
+  );
 
   const answerParts = [];
   if (conciergeAnswer) {
@@ -278,10 +292,10 @@ async function searchWithKeylessFreeInfra() {
   return {
     provider: "free-web-and-kohinoor-rag",
     query,
-    model: "kohinoor-pune-concierge + duckduckgo-web",
+    model: "kohinoor-pune-concierge + bing-web",
     answer: answerParts.join("\n\n").trim(),
-    citations: results.map((r) => ({ title: r.title, url: r.url })),
-    sources: results.map((r) => r.url),
+    citations: mergedCitations,
+    sources: mergedCitations.map((c) => c.url),
     usage: null,
   };
 }

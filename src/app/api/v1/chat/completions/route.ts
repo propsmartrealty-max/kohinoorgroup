@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PROJECTS } from "@/data/projects";
 import { PUNE_CORRIDORS } from "@/data/puneCorridors";
+import { formatGroundedAnswer, searchBingRss, type WebCitation } from "@/lib/freeWebSearch";
 
 export const dynamic = "force-dynamic";
 
@@ -14,31 +15,11 @@ const CORRIDOR_CONTEXT = PUNE_CORRIDORS.map(
     `${c.name} (${c.region}) | ${c.priceBand} | Yield: ${c.rentalYield} | https://kohinoor.group/pune/${c.slug}.html`
 ).join("\n");
 
-function buildGroundedAnswer(query: string): string {
-  const q = query.toLowerCase();
-  const matched = PROJECTS.filter(
-    (p) =>
-      p.name.toLowerCase().includes(q) ||
-      p.location.toLowerCase().includes(q) ||
-      p.zone.toLowerCase().includes(q) ||
-      p.configurationsSummary.toLowerCase().includes(q)
-  );
-  const picks = (matched.length > 0 ? matched : PROJECTS).slice(0, 5);
-  return [
-    `Kohinoor Group Pune Verified Portfolio (${picks.length} matches):`,
-    ...picks.map(
-      (p) =>
-        `- ${p.name} (${p.location}): ${p.configurationsSummary}, starting ${p.startingPrice} | MahaRERA: ${p.reraNumber} | https://kohinoor.group/projects/${p.slug}.html`
-    ),
-    "Direct Concierge & Guided Site Visits: +91 77440 09295 (https://kohinoor.group).",
-  ].join("\n");
-}
-
 async function queryFreeGemini(
   prompt: string,
   apiKey: string,
   useWebSearch = false
-): Promise<string | null> {
+): Promise<{ text: string; citations: WebCitation[] } | null> {
   const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
   for (const model of models) {
     try {
@@ -60,10 +41,27 @@ async function queryFreeGemini(
       );
       if (!res.ok) continue;
       const data = (await res.json()) as {
-        candidates?: { content?: { parts?: { text?: string }[] } }[];
+        candidates?: {
+          content?: { parts?: { text?: string }[] };
+          groundingMetadata?: {
+            groundingChunks?: { web?: { uri?: string; title?: string } }[];
+          };
+        }[];
       };
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (text) return text;
+      const candidate = data?.candidates?.[0];
+      const text = (candidate?.content?.parts || [])
+        .map((p) => p.text || "")
+        .join("\n")
+        .trim();
+      if (text) {
+        const citations: WebCitation[] = (candidate?.groundingMetadata?.groundingChunks || [])
+          .filter((c) => c?.web?.uri)
+          .map((c) => ({
+            title: c.web?.title || c.web?.uri || "",
+            url: c.web?.uri || "",
+          }));
+        return { text, citations };
+      }
     } catch {
       // Try next free Gemini model
     }
@@ -71,17 +69,30 @@ async function queryFreeGemini(
   return null;
 }
 
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+};
+
+export function OPTIONS() {
+  return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
+}
+
 export function GET() {
-  return NextResponse.json({
-    ok: true,
-    object: "chat.completion.endpoint",
-    compatibleWith: ["OpenAI Chat Completions API", "Custom GPT Actions", "LangChain / LlamaIndex"],
-    freeTierBackedBy: Boolean(process.env.GEMINI_API_KEY)
-      ? "gemini-free-tier + kohinoor-portfolio-rag"
-      : "kohinoor-portfolio-rag",
-    endpoint: "https://kohinoor.group/api/v1/chat/completions",
-    models: ["kohinoor-pune-concierge", "gpt-4o-mini-compatible"],
-  });
+  return NextResponse.json(
+    {
+      ok: true,
+      object: "chat.completion.endpoint",
+      compatibleWith: ["OpenAI Chat Completions API", "Custom GPT Actions", "LangChain / LlamaIndex"],
+      freeTierBackedBy: Boolean(process.env.GEMINI_API_KEY)
+        ? "gemini-free-tier + bing-web-search + kohinoor-portfolio-rag"
+        : "bing-web-search + kohinoor-portfolio-rag",
+      endpoint: "https://kohinoor.group/api/v1/chat/completions",
+      models: ["kohinoor-pune-concierge", "gpt-4o-mini-compatible"],
+    },
+    { headers: CORS_HEADERS }
+  );
 }
 
 export async function POST(request: NextRequest) {
@@ -99,6 +110,7 @@ export async function POST(request: NextRequest) {
       "Summarize top Kohinoor Group Pune projects.";
 
     const userQuery = String(lastUserMessage).slice(0, 800);
+    const useWebSearch = body?.web_search !== false;
 
     const prompt = `You are the official Kohinoor Group Pune AI Concierge (https://kohinoor.group).
 Answer concisely using ONLY the verified portfolio and Pune micro-markets below. Always cite exact MahaRERA numbers, configurations, starting prices, and canonical URLs. Never expose any email address. Mention Direct Concierge +91 77440 09295 for site visits.
@@ -112,37 +124,50 @@ ${CORRIDOR_CONTEXT}
 Query: ${userQuery}`;
 
     const geminiKey = process.env.GEMINI_API_KEY;
-    const aiText = geminiKey
-      ? await queryFreeGemini(prompt, geminiKey, Boolean(body?.web_search))
-      : null;
-    const content = aiText || buildGroundedAnswer(userQuery);
+    const gemResult = geminiKey ? await queryFreeGemini(prompt, geminiKey, useWebSearch) : null;
 
-    return NextResponse.json({
-      id: `chatcmpl-kgp-${Date.now()}`,
-      object: "chat.completion",
-      created: Math.floor(Date.now() / 1000),
-      model: body?.model || "kohinoor-pune-concierge",
-      choices: [
-        {
-          index: 0,
-          message: {
-            role: "assistant",
-            content,
+    let content = gemResult?.text || "";
+    let citations: WebCitation[] = gemResult?.citations || [];
+    let provider = gemResult ? "gemini-free-tier" : "free-web-and-portfolio-rag";
+
+    if (!content) {
+      const liveWeb = useWebSearch ? await searchBingRss(userQuery, 5) : [];
+      const grounded = formatGroundedAnswer(userQuery, liveWeb);
+      content = grounded.answer;
+      citations = grounded.citations;
+      provider = liveWeb.length > 0 ? "free-bing-web-and-portfolio-rag" : "kohinoor-portfolio-rag";
+    }
+
+    return NextResponse.json(
+      {
+        id: `chatcmpl-kgp-${Date.now()}`,
+        object: "chat.completion",
+        created: Math.floor(Date.now() / 1000),
+        model: body?.model || "kohinoor-pune-concierge",
+        choices: [
+          {
+            index: 0,
+            message: {
+              role: "assistant",
+              content,
+            },
+            finish_reason: "stop",
           },
-          finish_reason: "stop",
+        ],
+        citations,
+        usage: {
+          prompt_tokens: Math.ceil(prompt.length / 4),
+          completion_tokens: Math.ceil(content.length / 4),
+          total_tokens: Math.ceil((prompt.length + content.length) / 4),
         },
-      ],
-      usage: {
-        prompt_tokens: Math.ceil(prompt.length / 4),
-        completion_tokens: Math.ceil(content.length / 4),
-        total_tokens: Math.ceil((prompt.length + content.length) / 4),
+        provider,
       },
-      provider: aiText ? "gemini-free-tier" : "portfolio-rag",
-    });
+      { headers: CORS_HEADERS }
+    );
   } catch {
     return NextResponse.json(
       { error: { message: "Invalid Chat Completions payload", type: "invalid_request_error" } },
-      { status: 400 }
+      { status: 400, headers: CORS_HEADERS }
     );
   }
 }
