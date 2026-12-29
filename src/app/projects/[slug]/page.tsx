@@ -156,7 +156,24 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           "@id": canonicalUrl,
         },
         name: `${project.name} in ${project.zone}, Pune`,
-        alternateName: project.name,
+        alternateName:
+          project.slug === "kohinoor-central-park-hinjewadi-phase-2-pune"
+            ? [project.name, "Kohinoor Central Avenue", "Kohinoor Central Park Hinjewadi"]
+            : project.slug === "kohinoor-uptown-avenue-punawale-pune"
+            ? [project.name, "Kohinoor Boulevard Towers Uptown Avenue", "Kohinoor Uptown Avenue Punawale"]
+            : project.slug === "kohinoor-avantara-downtown-wakad-pune"
+            ? [project.name, "Kohinoor Avantara Downtown Wakad", "Kohinoor Avantara Wakad"]
+            : project.name,
+        subjectOf: [
+          {
+            "@type": "Article",
+            url: `${BASE_URL}/insights/${project.slug}-buyer-guide-location-review.html`,
+          },
+          {
+            "@type": "Article",
+            url: `${BASE_URL}/insights/${project.slug}-floor-plans-price-maharera-artifact.html`,
+          },
+        ],
         description: project.overview,
         url: canonicalUrl,
         brand: {

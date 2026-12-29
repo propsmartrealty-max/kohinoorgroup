@@ -10,16 +10,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const projectBySlug = new Map(projects.map((p) => [p.slug, p]));
   const now = new Date("2026-12-28T14:55:00Z");
 
-  const projectEntries: MetadataRoute.Sitemap = projects.map((project) => ({
-    url: `${BASE_URL}/projects/${project.slug}.html`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: project.status === "New Launch" ? 0.95 : 0.9,
-    images: [project.heroImage, ...project.galleryImages]
-      .filter(Boolean)
-      .slice(0, 6)
-      .map((img) => (img.startsWith("http") ? img : `${BASE_URL}${img}`)),
-  }));
+  const PRIORITY_FLAGSHIPS = new Set([
+    "kohinoor-uptown-avenue-punawale-pune",
+    "kohinoor-avantara-downtown-wakad-pune",
+    "kohinoor-central-park-hinjewadi-phase-2-pune",
+    "kohinoor-abhimaan-homes-talegaon-pune",
+  ]);
+
+  const projectEntries: MetadataRoute.Sitemap = projects.map((project) => {
+    const isPriority = PRIORITY_FLAGSHIPS.has(project.slug);
+    return {
+      url: `${BASE_URL}/projects/${project.slug}.html`,
+      lastModified: now,
+      changeFrequency: isPriority ? "daily" : "weekly",
+      priority: isPriority ? 0.98 : project.status === "New Launch" ? 0.95 : 0.9,
+      images: [project.heroImage, ...project.galleryImages]
+        .filter(Boolean)
+        .slice(0, isPriority ? 10 : 6)
+        .map((img) => (img.startsWith("http") ? img : `${BASE_URL}${img}`)),
+    };
+  });
 
   const insightEntries: MetadataRoute.Sitemap = INSIGHT_ARTICLES.map((a) => ({
     url: `${BASE_URL}/insights/${a.slug}.html`,

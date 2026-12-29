@@ -9,6 +9,8 @@ const LEGACY_PROJECT_MAP: Record<string, string> = {
   "kohinoor-avantara": "kohinoor-avantara-downtown-wakad-pune",
   "central-park": "kohinoor-central-park-hinjewadi-phase-2-pune",
   "kohinoor-central-park": "kohinoor-central-park-hinjewadi-phase-2-pune",
+  "central-avenue": "kohinoor-central-park-hinjewadi-phase-2-pune",
+  "kohinoor-central-avenue": "kohinoor-central-park-hinjewadi-phase-2-pune",
   kaleido: "kohinoor-kaleido-new-kharadi-pune",
   "kohinoor-kaleido-phase-2": "kohinoor-kaleido-new-kharadi-pune",
   riverdale: "kohinoor-riverdale-kharadi-riverside-pune",

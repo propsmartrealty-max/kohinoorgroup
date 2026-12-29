@@ -291,7 +291,7 @@ export const PROJECTS: Project[] = [
       "All-weather indoor swimming pool & squash courts",
       "Walk-to-work proximity to Hinjewadi IT campuses",
     ],
-    tags: ["hinjewadi", "township", "biophilic", "central-park", "2bhk", "3bhk", "it-hub", "investor"],
+    tags: ["hinjewadi", "township", "biophilic", "central-park", "central-avenue", "2bhk", "3bhk", "it-hub", "investor"],
     floorPlans: [
       {
         id: "2bhk-park",
