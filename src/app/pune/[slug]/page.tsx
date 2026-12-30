@@ -27,6 +27,24 @@ export async function generateMetadata({
   return {
     title: corridor.metaTitle,
     description: corridor.metaDescription,
+    keywords: [
+      `${corridor.name} real estate`,
+      `Kohinoor Group ${corridor.name}`,
+      `2 BHK 3 BHK flats in ${corridor.name}`,
+      `${corridor.region} Pune property`,
+      `MahaRERA projects ${corridor.name}`,
+    ],
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
+      },
+    },
     alternates: { canonical: canonicalUrl },
     openGraph: {
       title: corridor.metaTitle,

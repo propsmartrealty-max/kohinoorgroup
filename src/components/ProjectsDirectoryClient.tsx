@@ -23,14 +23,26 @@ export default function ProjectsDirectoryClient({
 
   const activeQuery = (inputValue || urlQuery).trim().toLowerCase();
 
+  const queryTokens = useMemo(
+    () =>
+      activeQuery
+        .replace(/[^a-z0-9\s]/g, " ")
+        .split(/\s+/)
+        .filter((t) => t.length >= 2 || /^\d$/.test(t)),
+    [activeQuery]
+  );
+
   const filteredProjects = useMemo(() => {
-    if (!activeQuery) return projects;
+    if (queryTokens.length === 0) return projects;
     return projects.filter((p) => {
       const haystack = [
         p.name,
+        p.location,
         p.zone,
         p.tagline,
         p.configurationsSummary,
+        p.floorPlans.map((fp) => `${fp.label} ${fp.type}`).join(" "),
+        p.tags.join(" "),
         p.category,
         p.status,
         p.startingPrice,
@@ -39,18 +51,17 @@ export default function ProjectsDirectoryClient({
       ]
         .join(" ")
         .toLowerCase();
-      return haystack.includes(activeQuery);
+      return queryTokens.every((tok) => haystack.includes(tok));
     });
-  }, [projects, activeQuery]);
+  }, [projects, queryTokens]);
 
   const filteredLegacy = useMemo(() => {
-    if (!activeQuery) return deliveredLegacy;
-    return deliveredLegacy.filter((item) =>
-      `${item.name} ${item.location} ${item.category}`
-        .toLowerCase()
-        .includes(activeQuery)
-    );
-  }, [deliveredLegacy, activeQuery]);
+    if (queryTokens.length === 0) return deliveredLegacy;
+    return deliveredLegacy.filter((item) => {
+      const text = `${item.name} ${item.location} ${item.category}`.toLowerCase();
+      return queryTokens.every((tok) => text.includes(tok));
+    });
+  }, [deliveredLegacy, queryTokens]);
 
   const residential = filteredProjects.filter(
     (p) => p.category === "Residential"
