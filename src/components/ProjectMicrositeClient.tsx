@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Project, getOgMedia } from "@/data/projects";
+import { Project, PROJECTS, getOgMedia } from "@/data/projects";
+import { PUNE_CORRIDORS } from "@/data/puneCorridors";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import EnquiryModal from "./EnquiryModal";
@@ -814,6 +815,101 @@ export default function ProjectMicrositeClient({
           </div>
         </section>
       )}
+
+      {/* PROGRAMMATIC INTERNAL LINK GRAPH: DEDICATED GUIDES, CORRIDORS & PEERS */}
+      <section
+        aria-label="Research Guides, Corridors and Related Projects"
+        className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full border-t border-black/8"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="rounded-3xl bg-white p-6 border border-black/8 space-y-3">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#C8232C] font-semibold">
+              Project Intelligence
+            </span>
+            <h2 className="font-serif text-2xl text-[#18181B]">
+              {project.name} Guides
+            </h2>
+            <ul className="space-y-2.5 text-xs">
+              <li>
+                <Link
+                  href={`/insights/${project.slug}-buyer-guide-location-review.html`}
+                  className="flex items-center justify-between gap-2 text-[#18181B]/80 hover:text-[#C8232C] font-medium transition-colors"
+                >
+                  <span>Location Review, Connectivity &amp; Amenities</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/insights/${project.slug}-floor-plans-price-maharera-artifact.html`}
+                  className="flex items-center justify-between gap-2 text-[#18181B]/80 hover:text-[#C8232C] font-medium transition-colors"
+                >
+                  <span>Floor Plans, Carpet Area &amp; MahaRERA Cost Sheet</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/compare"
+                  className="flex items-center justify-between gap-2 text-[#18181B]/80 hover:text-[#C8232C] font-medium transition-colors"
+                >
+                  <span>Compare {project.name} Side-by-Side</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="rounded-3xl bg-white p-6 border border-black/8 space-y-3">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#C8232C] font-semibold">
+              Micro-Market Hubs
+            </span>
+            <h2 className="font-serif text-2xl text-[#18181B]">
+              Pune Corridors
+            </h2>
+            <ul className="space-y-2.5 text-xs">
+              {PUNE_CORRIDORS.filter((c) => c.projectSlugs.includes(project.slug))
+                .slice(0, 3)
+                .map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      href={`/pune/${c.slug}.html`}
+                      className="flex items-center justify-between gap-2 text-[#18181B]/80 hover:text-[#C8232C] font-medium transition-colors"
+                    >
+                      <span>{c.name} ({c.priceBand})</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </div>
+
+          <div className="rounded-3xl bg-white p-6 border border-black/8 space-y-3">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#C8232C] font-semibold">
+              Similar Developments
+            </span>
+            <h2 className="font-serif text-2xl text-[#18181B]">
+              Explore {project.zone} &amp; Beyond
+            </h2>
+            <ul className="space-y-2.5 text-xs">
+              {PROJECTS.filter((p) => p.slug !== project.slug && p.zone === project.zone)
+                .concat(PROJECTS.filter((p) => p.slug !== project.slug && p.zone !== project.zone))
+                .slice(0, 3)
+                .map((peer) => (
+                  <li key={peer.slug}>
+                    <Link
+                      href={`/projects/${peer.slug}.html`}
+                      className="flex items-center justify-between gap-2 text-[#18181B]/80 hover:text-[#C8232C] font-medium transition-colors"
+                    >
+                      <span>{peer.name} — {peer.startingPrice}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        </div>
+      </section>
 
       {/* DEDICATED PROJECT CONCIERGE BANNER */}
       <section className="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">

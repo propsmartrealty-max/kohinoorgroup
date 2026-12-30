@@ -328,6 +328,49 @@ export default async function PuneCorridorPage({
               ))}
             </div>
           </section>
+
+          {/* Neighboring Corridors Cross-Link Graph */}
+          <section className="space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-serif text-2xl text-[#18181B]">
+                Neighboring Pune &amp; PCMC Corridors
+              </h2>
+              <Link
+                href="/pune"
+                className="text-xs font-semibold text-[#C8232C] hover:underline"
+              >
+                All {PUNE_CORRIDORS.length} Corridors
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {PUNE_CORRIDORS.filter((c) => c.slug !== corridor.slug)
+                .sort((a, b) =>
+                  a.region === corridor.region && b.region !== corridor.region
+                    ? -1
+                    : a.region !== corridor.region && b.region === corridor.region
+                    ? 1
+                    : 0
+                )
+                .slice(0, 4)
+                .map((other) => (
+                  <Link
+                    key={other.slug}
+                    href={`/pune/${other.slug}.html`}
+                    className="bg-white rounded-2xl p-4 border border-black/8 hover:border-[#C8232C]/40 transition-colors flex flex-col justify-between gap-2"
+                  >
+                    <span className="text-[10px] uppercase tracking-wider text-[#C8232C] font-semibold">
+                      {other.region}
+                    </span>
+                    <span className="font-serif text-base text-[#18181B] leading-snug">
+                      {other.name}
+                    </span>
+                    <span className="text-xs text-[#18181B]/65">
+                      {other.priceBand}
+                    </span>
+                  </Link>
+                ))}
+            </div>
+          </section>
         </div>
       </main>
 
