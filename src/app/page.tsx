@@ -5,9 +5,9 @@ import { MASTER_SEO_KEYWORDS } from "@/data/puneKeywords";
 
 export const metadata: Metadata = {
   title:
-    "Kohinoor Group Pune | Residential & Commercial Projects in Pune (kohinoor.group)",
+    "Kohinoor Group Pune | 18 MahaRERA Projects (₹32 L*–₹4.50 Cr*) | Floor Plans",
   description:
-    "Explore all 18 Kohinoor Group Pune residential townships and Grade-A commercial towers across Punawale, Wakad, Hinjewadi, Talegaon, New Baner, Kharadi, Viman Nagar–Dhanori, Bavdhan, and Pimpri.",
+    "Official Kohinoor Group Pune portfolio: Uptown Avenue Punawale (₹78 L*), Avantara Wakad (₹98 L*), Central Park Hinjewadi (₹89 L*), Satori New Baner & Abhimaan Homes (₹32 L*). View Floor Plans & RERA.",
   keywords: MASTER_SEO_KEYWORDS,
   alternates: {
     canonical: "https://kohinoor.group/",
@@ -121,6 +121,43 @@ export default function HomePage() {
           name: p.name,
           url: `https://kohinoor.group/projects/${p.slug}.html`,
         })),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Which are the top priority Kohinoor Group projects in Pune?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Top priority residential launches include Kohinoor Uptown Avenue in Punawale (₹78 L*), Kohinoor Avantara in Downtown Wakad (₹98 L*), Kohinoor Central Park in Hinjewadi Phase 2 (₹89 L*), Kohinoor Abhimaan Homes in Talegaon (₹32 L*), and Satori by Kohinoor in New Baner (₹2.15 Cr*).",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Are Kohinoor Group Pune projects MahaRERA registered?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. Every active residential and commercial development by Kohinoor Group Pune is MahaRERA registered with published carpet areas, possession timelines, and verification QR codes on each project page.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What configurations are available across Kohinoor Group Pune?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Kohinoor Group offers 1 BHK, 2 BHK, 3 BHK, 4 BHK, 4.5 BHK, and Sky Duplex residences as well as Grade-A commercial offices and retail across West Pune, East Pune, and PCMC.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Can NRIs from UAE, USA, UK, and Singapore buy Kohinoor Group Pune homes?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. Kohinoor Group supports NRI and OCI buyers through FEMA-compliant NRE/NRO channels, virtual tours, Specific Power of Attorney assistance, and dedicated advisory.",
+            },
+          },
+        ],
       },
     ],
   };

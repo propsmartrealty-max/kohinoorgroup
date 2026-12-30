@@ -28,8 +28,9 @@ export async function generateMetadata({
   }
 
   const canonicalUrl = `${BASE_URL}/projects/${project.slug}.html`;
-  const title = `${project.name} in ${project.zone}, Pune | ${project.configurationsSummary} | Kohinoor Group`;
-  const description = `${project.name} by Kohinoor Group at ${project.location}. ${project.tagline}. ${project.configurationsSummary} starting at ${project.startingPrice}. MahaRERA: ${project.reraNumber}. Possession: ${project.possession}.`;
+  const shortRera = project.reraNumber.split(" / ")[0];
+  const title = `${project.name} ${project.zone} | ${project.startingPrice} | Floor Plans & RERA`;
+  const description = `${project.name} at ${project.location}: ${project.configurationsSummary} from ${project.startingPrice}. MahaRERA ${shortRera} • Possession ${project.possession}. View Floor Plans, Cost Sheet & Book Visit.`;
 
   return {
     title,
