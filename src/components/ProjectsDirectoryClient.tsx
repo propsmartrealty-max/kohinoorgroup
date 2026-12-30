@@ -12,6 +12,15 @@ interface Props {
   deliveredLegacy: LegacyProject[];
 }
 
+const CURATED_COLLECTIONS = [
+  { id: "all", label: "All Projects", query: "" },
+  { id: "2-bhk", label: "2 BHK IT Corridor", query: "2 bhk" },
+  { id: "3-bhk", label: "3 BHK Family Homes", query: "3 bhk" },
+  { id: "luxury", label: "4 BHK & Sky Duplex", query: "duplex" },
+  { id: "ready", label: "Ready / Zero GST", query: "ready" },
+  { id: "commercial", label: "Commercial & Retail", query: "commercial" },
+];
+
 export default function ProjectsDirectoryClient({
   projects,
   deliveredLegacy,
@@ -87,41 +96,70 @@ export default function ProjectsDirectoryClient({
   return (
     <div className="space-y-12">
       {/* Search Bar (wired to WebSite SearchAction /projects?q=...) */}
-      <form
-        onSubmit={handleSubmit}
-        role="search"
-        aria-label="Search Kohinoor Group Pune Projects"
-        className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center bg-white p-3 rounded-2xl border border-black/10 shadow-xs"
-      >
-        <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#18181B]/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="search"
-            name="q"
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            placeholder="Search by project, Pune location (Wakad, Hinjewadi, Kharadi, Baner), 2/3/4 BHK, or RERA..."
-            aria-label="Search projects"
-            className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#F4F1EA]/60 border border-black/8 text-sm text-[#18181B] placeholder:text-[#18181B]/45 focus:outline-none focus:border-[#C8232C]"
-          />
-          {inputValue && (
-            <button
-              type="button"
-              onClick={handleClear}
-              aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#18181B]/50 hover:text-[#C8232C]"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
-        </div>
-        <button
-          type="submit"
-          className="px-6 py-2.5 rounded-xl bg-[#C8232C] hover:bg-[#A31921] text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+      <div className="space-y-3">
+        <form
+          onSubmit={handleSubmit}
+          role="search"
+          aria-label="Search Kohinoor Group Pune Projects"
+          className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center bg-white p-3 rounded-2xl border border-black/10 shadow-xs"
         >
-          Search Portfolio
-        </button>
-      </form>
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-[#18181B]/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              name="q"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              placeholder="Search by project, Pune location (Wakad, Hinjewadi, Kharadi, Baner), 2/3/4 BHK, or RERA..."
+              aria-label="Search projects"
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#F4F1EA]/60 border border-black/8 text-sm text-[#18181B] placeholder:text-[#18181B]/45 focus:outline-none focus:border-[#C8232C]"
+            />
+            {inputValue && (
+              <button
+                type="button"
+                onClick={handleClear}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#18181B]/50 hover:text-[#C8232C]"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+          <button
+            type="submit"
+            className="px-6 py-2.5 rounded-xl bg-[#C8232C] hover:bg-[#A31921] text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+          >
+            Search Portfolio
+          </button>
+        </form>
+
+        {/* Curated Collection Quick Pills */}
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Curated Collections">
+          {CURATED_COLLECTIONS.map((col) => {
+            const isActive = activeQuery === col.query;
+            return (
+              <button
+                key={col.id}
+                type="button"
+                onClick={() => {
+                  setInputValue(col.query);
+                  router.replace(
+                    col.query ? `/projects?q=${encodeURIComponent(col.query)}` : "/projects",
+                    { scroll: false }
+                  );
+                }}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  isActive
+                    ? "bg-[#C8232C] text-white border-[#C8232C]"
+                    : "bg-white text-[#18181B]/75 border-black/10 hover:border-[#C8232C]/50 hover:text-[#C8232C]"
+                }`}
+              >
+                {col.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       {activeQuery && (
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-[#18181B]/75 bg-white/80 px-4 py-3 rounded-xl border border-black/8">

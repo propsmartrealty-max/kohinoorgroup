@@ -647,6 +647,90 @@ export default function MasterHomeClient() {
         </div>
       </section>
 
+      {/* CURATED PUNE COLLECTIONS */}
+      <section aria-label="Curated Kohinoor Pune Collections" className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span className="text-[11px] uppercase tracking-[0.22em] text-[#C8232C] font-semibold">
+              Curated Collections
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#18181B] mt-1">
+              Browse by Buyer Requirement
+            </h2>
+          </div>
+          <Link
+            href="/projects"
+            className="text-xs font-semibold text-[#C8232C] hover:underline inline-flex items-center gap-1"
+          >
+            <span>Open Full Portfolio Filter</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[
+            {
+              title: "Priority Flagship Launches",
+              desc: "Uptown Avenue Punawale, Avantara Wakad, Central Park Hinjewadi & Abhimaan Talegaon.",
+              href: "/projects",
+              tag: "₹32 L* – ₹1.45 Cr*",
+            },
+            {
+              title: "Ready-to-Move & Zero GST",
+              desc: "Immediate & nearing-possession homes in Wakad, Talegaon & Kharadi.",
+              href: "/projects?q=ready",
+              tag: "OC / Zero GST",
+            },
+            {
+              title: "2 BHK IT Corridor Homes",
+              desc: "High-rental-yield 2 BHK residences near Hinjewadi, Wakad & EON IT Park.",
+              href: "/projects?q=2+bhk",
+              tag: "4.2%–5.0% Yield",
+            },
+            {
+              title: "3, 4 & 4.5 BHK Sky Duplexes",
+              desc: "Low-density luxury residences in New Baner, Downtown Wakad & Kharadi.",
+              href: "/projects?q=duplex",
+              tag: "Signature Luxury",
+            },
+            {
+              title: "Grade-A Commercial & Retail",
+              desc: "IGBC office floor plates & high-street retail in Baner, KP Annexe & Pimpri.",
+              href: "/projects?q=commercial",
+              tag: "Corporate Leases",
+            },
+            {
+              title: "Side-by-Side Comparison Matrix",
+              desc: "Compare any 3 Kohinoor projects by price, RERA ID, carpet area & commute.",
+              href: "/compare",
+              tag: "Interactive Tool",
+            },
+          ].map((c) => (
+            <Link
+              key={c.title}
+              href={c.href}
+              className="group rounded-2xl bg-white p-5 border border-black/8 hover:border-[#C8232C]/40 hover:shadow-lg transition-all flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-1.5">
+                <span className="inline-block text-[10px] uppercase tracking-wider font-semibold text-[#C8232C]">
+                  {c.tag}
+                </span>
+                <h3 className="font-serif text-xl text-[#18181B] group-hover:text-[#C8232C] transition-colors">
+                  {c.title}
+                </h3>
+                <p className="text-xs text-[#18181B]/70 leading-relaxed">
+                  {c.desc}
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#C8232C]">
+                <span>Explore Collection</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* PUNE CORRIDORS QUICK JUMP */}
       <section id="corridors" className="scroll-mt-24 py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
