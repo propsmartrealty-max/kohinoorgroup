@@ -214,7 +214,7 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  // 5b. Short /pune/<locality> slugs -> canonical /pune/<corridor>.html (301)
+  // 5b. Short /pune/<locality> or non-.html corridor slugs -> canonical /pune/<corridor>.html (301)
   const puneShortMatch = lowerPath.match(/^\/pune\/([^/]+?)(?:\.html)?$/);
   if (puneShortMatch) {
     const mappedCorridor = CORRIDOR_SHORT_MAP[puneShortMatch[1]];
@@ -223,6 +223,11 @@ export function proxy(request: NextRequest) {
       if (pathname !== targetCorridor) {
         return NextResponse.redirect(new URL(targetCorridor, request.url), 301);
       }
+    } else if (!lowerPath.endsWith(".html")) {
+      return NextResponse.redirect(
+        new URL(`/pune/${puneShortMatch[1]}.html`, request.url),
+        301
+      );
     }
   }
 
