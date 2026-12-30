@@ -63,6 +63,51 @@ const LEGACY_PROJECT_MAP: Record<string, string> = {
   "kohinoor-world-tower-phase-2": "kohinoor-world-towers-kp-annexe-pune",
 };
 
+const CORRIDOR_SHORT_MAP: Record<string, string> = {
+  punawale: "punawale-pune-real-estate-kohinoor-projects",
+  wakad: "wakad-downtown-pune-real-estate-kohinoor-projects",
+  hinjewadi: "hinjewadi-phase-2-pune-real-estate-kohinoor-projects",
+  baner: "new-baner-mahalunge-pune-real-estate-kohinoor-projects",
+  "new-baner": "new-baner-mahalunge-pune-real-estate-kohinoor-projects",
+  mahalunge: "balewadi-mahalunge-high-street-pune-real-estate",
+  balewadi: "balewadi-mahalunge-high-street-pune-real-estate",
+  kharadi: "kharadi-new-kharadi-pune-real-estate-kohinoor-projects",
+  "viman-nagar": "viman-nagar-dhanori-lohegaon-pune-real-estate-kohinoor-projects",
+  dhanori: "viman-nagar-dhanori-lohegaon-pune-real-estate-kohinoor-projects",
+  lohegaon: "viman-nagar-dhanori-lohegaon-pune-real-estate-kohinoor-projects",
+  talegaon: "talegaon-dabhade-pune-real-estate-kohinoor-abhimaan-homes",
+  bavdhan: "bavdhan-bhugaon-pune-real-estate-kohinoor-woodshire",
+  bhugaon: "bavdhan-bhugaon-pune-real-estate-kohinoor-woodshire",
+  "kp-annexe": "koregaon-park-annexe-pune-commercial-kohinoor-projects",
+  "koregaon-park": "koregaon-park-annexe-pune-commercial-kohinoor-projects",
+  pimpri: "pimpri-pcmc-pune-commercial-kohinoor-world-towers",
+  pcmc: "pimpri-pcmc-pune-commercial-kohinoor-world-towers",
+  tathawade: "tathawade-ravet-kiwale-pcmc-pune-real-estate",
+  ravet: "tathawade-ravet-kiwale-pcmc-pune-real-estate",
+  kiwale: "tathawade-ravet-kiwale-pcmc-pune-real-estate",
+  sus: "sus-maan-pashan-pune-real-estate-kohinoor",
+  maan: "sus-maan-pashan-pune-real-estate-kohinoor",
+  pashan: "sus-maan-pashan-pune-real-estate-kohinoor",
+  ghorpadi: "ghorpadi-kalyani-nagar-hadapsar-east-pune-real-estate",
+  "kalyani-nagar": "ghorpadi-kalyani-nagar-hadapsar-east-pune-real-estate",
+  hadapsar: "ghorpadi-kalyani-nagar-hadapsar-east-pune-real-estate",
+  wagholi: "ghorpadi-kalyani-nagar-hadapsar-east-pune-real-estate",
+  bibwewadi: "bibwewadi-kondhwa-nibm-undri-south-pune-real-estate",
+  kondhwa: "bibwewadi-kondhwa-nibm-undri-south-pune-real-estate",
+  nibm: "bibwewadi-kondhwa-nibm-undri-south-pune-real-estate",
+  undri: "bibwewadi-kondhwa-nibm-undri-south-pune-real-estate",
+  "model-colony": "model-colony-shivajinagar-bopodi-aundh-central-pune",
+  shivajinagar: "model-colony-shivajinagar-bopodi-aundh-central-pune",
+  aundh: "model-colony-shivajinagar-bopodi-aundh-central-pune",
+  chinchwad: "chinchwad-pimple-saudagar-moshi-chakan-pcmc-real-estate",
+  "pimple-saudagar": "chinchwad-pimple-saudagar-moshi-chakan-pcmc-real-estate",
+  chakan: "chinchwad-pimple-saudagar-moshi-chakan-pcmc-real-estate",
+  kothrud: "kothrud-karve-nagar-warje-paud-road-pune-real-estate",
+  yerwada: "yerwada-vishrantwadi-tingre-nagar-airport-road-pune",
+  mundhwa: "mundhwa-magarpatta-keshav-nagar-pune-real-estate",
+  magarpatta: "mundhwa-magarpatta-keshav-nagar-pune-real-estate",
+};
+
 const STATIC_301_REDIRECTS: Record<string, string> = {
   "/index.html": "/",
   "/projects.html": "/projects",
@@ -166,6 +211,18 @@ export function proxy(request: NextRequest) {
     ) {
       // Any other delivered legacy project slug -> /projects directory (301)
       return NextResponse.redirect(new URL("/projects", request.url), 301);
+    }
+  }
+
+  // 5b. Short /pune/<locality> slugs -> canonical /pune/<corridor>.html (301)
+  const puneShortMatch = lowerPath.match(/^\/pune\/([^/]+?)(?:\.html)?$/);
+  if (puneShortMatch) {
+    const mappedCorridor = CORRIDOR_SHORT_MAP[puneShortMatch[1]];
+    if (mappedCorridor) {
+      const targetCorridor = `/pune/${mappedCorridor}.html`;
+      if (pathname !== targetCorridor) {
+        return NextResponse.redirect(new URL(targetCorridor, request.url), 301);
+      }
     }
   }
 

@@ -38,9 +38,10 @@ const STOP_WORDS = new Set([
 function tokenize(query: string): string[] {
   return query
     .toLowerCase()
+    .replace(/(\d)(bhk)/gi, "$1 $2")
     .replace(/[^a-z0-9\s]/g, " ")
     .split(/\s+/)
-    .filter((t) => t.length >= 2 && !STOP_WORDS.has(t));
+    .filter((t) => (t.length >= 2 || /^\d$/.test(t)) && !STOP_WORDS.has(t));
 }
 
 function scoreText(text: string, tokens: string[]): number {

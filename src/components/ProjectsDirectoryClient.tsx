@@ -26,6 +26,7 @@ export default function ProjectsDirectoryClient({
   const queryTokens = useMemo(
     () =>
       activeQuery
+        .replace(/(\d)(bhk)/gi, "$1 $2")
         .replace(/[^a-z0-9\s]/g, " ")
         .split(/\s+/)
         .filter((t) => t.length >= 2 || /^\d$/.test(t)),
