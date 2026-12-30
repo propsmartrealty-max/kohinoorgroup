@@ -23,6 +23,12 @@ export const metadata: Metadata = {
     description:
       "Browse all 18 active Kohinoor Group residential & commercial projects across Pune & PCMC with MahaRERA numbers, floor plans, and pricing.",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "All 18 Kohinoor Group Projects in Pune | Residential & Commercial Directory",
+    description:
+      "Browse all 18 active Kohinoor Group residential & commercial projects across Pune & PCMC with MahaRERA numbers, floor plans, and pricing.",
+  },
 };
 
 export default function ProjectsDirectoryPage() {

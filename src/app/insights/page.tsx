@@ -24,6 +24,13 @@ export const metadata: Metadata = {
     description:
       "Research-backed Pune real estate guides covering Hinjewadi, Wakad, Baner, Kharadi, Viman Nagar, Dhanori, Pimpri PCMC, MahaRERA & NRI investment.",
   },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Pune Real Estate Insights, Corridor Guides & NRI Advisory | Kohinoor Group",
+    description:
+      "Research-backed Pune real estate guides covering Hinjewadi, Wakad, Baner, Kharadi, Viman Nagar, Dhanori, Pimpri PCMC, MahaRERA & NRI investment.",
+  },
 };
 
 export default function InsightsIndexPage() {

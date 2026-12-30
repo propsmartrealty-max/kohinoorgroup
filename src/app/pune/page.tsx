@@ -17,6 +17,12 @@ export const metadata: Metadata = {
     description:
       "Price benchmarks, rental yields, Metro Line 3 & Expressway catalysts across all 20 Pune & PCMC real estate micro-markets.",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pune Real Estate Micro-Markets & Corridors | Kohinoor Group Projects",
+    description:
+      "Price benchmarks, rental yields, Metro Line 3 & Expressway catalysts across all 20 Pune & PCMC real estate micro-markets.",
+  },
 };
 
 export default function PuneCorridorsIndexPage() {

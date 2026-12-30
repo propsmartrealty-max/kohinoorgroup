@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { PUNE_CORRIDORS, getCorridorBySlug } from "@/data/puneCorridors";
@@ -52,6 +52,11 @@ export async function generateMetadata({
       url: canonicalUrl,
       type: "website",
     },
+    twitter: {
+      card: "summary_large_image",
+      title: corridor.metaTitle,
+      description: corridor.metaDescription,
+    },
   };
 }
 
@@ -63,6 +68,10 @@ export default async function PuneCorridorPage({
   const { slug } = await params;
   const corridor = getCorridorBySlug(slug);
   if (!corridor) notFound();
+
+  if (slug.toLowerCase() !== `${corridor.slug}.html`) {
+    permanentRedirect(`/pune/${corridor.slug}.html`);
+  }
 
   const allProjects = getAllEnrichedProjects();
   const projects = corridor.projectSlugs

@@ -16,6 +16,12 @@ export const metadata: Metadata = {
     description:
       "Side-by-side comparison matrix for Kohinoor Group residential & commercial projects across Pune and PCMC.",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Compare Kohinoor Group Projects in Pune | Price, Carpet Area & RERA",
+    description:
+      "Side-by-side comparison matrix for Kohinoor Group residential & commercial projects across Pune and PCMC.",
+  },
 };
 
 export default function ComparePage() {
