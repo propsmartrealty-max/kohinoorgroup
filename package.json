@@ -12,7 +12,8 @@
     "seo:generate": "node scripts/gemini-seo-generator.mjs",
     "seo:indexnow": "node scripts/submit-indexnow.mjs",
     "seo:chatgpt-search": "node scripts/openai-web-search.mjs",
-    "seo:gemini-search": "node scripts/gemini-web-search.mjs"
+    "seo:gemini-search": "node scripts/gemini-web-search.mjs",
+    "seo:gsc": "node scripts/gsc-index-all.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.3",
