@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAllEnrichedProjects, DELIVERED_LEGACY_PROJECTS } from "@/data/projects";
+import { PUNE_CORRIDORS } from "@/data/puneCorridors";
 import { INSIGHT_ARTICLES } from "@/data/insights";
 import { MASTER_SEO_KEYWORDS } from "@/data/puneKeywords";
 
@@ -11,10 +12,14 @@ export async function GET() {
   const header = `# Kohinoor Group Pune — Full AI Fetcher Knowledge Base
 > Established 1983 by Mr. Krishnakumar Goyal | 54+ Projects Delivered | 13M+ Sq. Ft. Built | 20,000+ Happy Families | Philosophy: Sada Sukhi Raho
 > Canonical Portal: ${BASE_URL}/
-> Sitemap: ${BASE_URL}/sitemap.xml
+> Sitemap (${5 + projects.length + PUNE_CORRIDORS.length + INSIGHT_ARTICLES.length} URLs): ${BASE_URL}/sitemap.xml
+> Google Products Feed: ${BASE_URL}/google-products.xml
 > RSS 2.0 Feed: ${BASE_URL}/feed.xml
 > JSON Feed 1.1: ${BASE_URL}/feed.json
-> Contact: +91 77440 09295 | WhatsApp: https://wa.me/917744009295
+> MCP Endpoint: ${BASE_URL}/mcp
+> A2A Endpoint: ${BASE_URL}/api/a2a
+> OpenAI-Compatible Chat Completions: ${BASE_URL}/api/v1/chat/completions
+> Concierge Enquiry API: ${BASE_URL}/api/enquiry
 
 `;
 
@@ -43,6 +48,15 @@ export async function GET() {
     })
     .join("\n");
 
+  const corridorSections = PUNE_CORRIDORS.map(
+    (c) => `## Corridor: ${c.name} (${c.region})
+- Canonical URL: ${BASE_URL}/pune/${c.slug}.html
+- Price Band: ${c.priceBand} | Rental Yield: ${c.rentalYield}
+- Summary: ${c.summary}
+- Linked Projects: ${c.projectSlugs.map((s) => `${BASE_URL}/projects/${s}.html`).join(", ")}
+`
+  ).join("\n");
+
   const insightSections = INSIGHT_ARTICLES.map(
     (a) => `## Guide: ${a.title}
 - Canonical URL: ${BASE_URL}/insights/${a.slug}.html
@@ -55,7 +69,7 @@ export async function GET() {
     (l) => `- ${l.name} (${l.location} • ${l.category} • Delivered): ${l.ogUrl}`
   ).join("\n");
 
-  const body = `${header}# ALL ${projects.length} ACTIVE KOHINOOR GROUP PUNE PROJECTS\n\n${projectSections}\n# DELIVERED & LEGACY PUNE PORTFOLIO\n\n${legacySection}\n\n# PUNE MARKET & NRI GUIDES\n\n${insightSections}\n# PUNE REAL ESTATE & KOHINOOR TOPIC COVERAGE\n\n${MASTER_SEO_KEYWORDS.map((k) => `- ${k}`).join("\n")}\n`;
+  const body = `${header}# ALL ${projects.length} ACTIVE KOHINOOR GROUP PUNE PROJECTS\n\n${projectSections}\n# ALL ${PUNE_CORRIDORS.length} PUNE & PCMC MICRO-MARKET CORRIDORS\n\n${corridorSections}\n# DELIVERED & LEGACY PUNE PORTFOLIO\n\n${legacySection}\n\n# ALL ${INSIGHT_ARTICLES.length} PUNE MARKET & NRI GUIDES\n\n${insightSections}\n# PUNE REAL ESTATE & KOHINOOR TOPIC COVERAGE\n\n${MASTER_SEO_KEYWORDS.map((k) => `- ${k}`).join("\n")}\n`;
 
   return new NextResponse(body, {
     status: 200,

@@ -1,36 +1,78 @@
-# Kohinoor Group Pune — Official AI Search & LLM Directory (iamkohinoor.com)
+# Kohinoor Group Pune — Official AI Search & LLM Directory (kohinoor.group)
 > Founded in 1983 by Mr. Krishnakumar Goyal. 54+ delivered projects, 13M+ sq. ft. delivered, 20,000+ families across Pune & PCMC. Core philosophy: Sada Sukhi Raho.
 > Full AI Fetcher Context: https://kohinoor.group/llms-full.txt
+> XML Sitemap (106 URLs): https://kohinoor.group/sitemap.xml
+> Google Products & Pricing Feed: https://kohinoor.group/google-products.xml
 > RSS 2.0 Feed: https://kohinoor.group/feed.xml
 > JSON Feed 1.1: https://kohinoor.group/feed.json
-> XML Sitemap: https://kohinoor.group/sitemap.xml
+> OpenSearch: https://kohinoor.group/opensearch.xml
 
-## Master Portal & Market Guides
+## Core Hubs & Tools
 - Master Portfolio: https://kohinoor.group/
-- Pune Market Insights Hub: https://kohinoor.group/insights
-- Complete Pune Projects Guide: https://kohinoor.group/insights/pune-real-estate-market-guide-kohinoor-group.html
-- Hinjewadi, Wakad & Baner 2/3/4 BHK & Duplex Guide: https://kohinoor.group/insights/2-bhk-3-bhk-4-bhk-duplex-flats-hinjewadi-wakad-baner-pune.html
-- Viman Nagar, Lohegaon, Dhanori & Kharadi Guide: https://kohinoor.group/insights/luxury-homes-viman-nagar-lohegaon-dhanori-kharadi-pune.html
-- NRI Property Investment Guide (Dubai, GCC, USA, Europe, Singapore): https://kohinoor.group/insights/nri-property-investment-pune-dubai-usa-uk-singapore.html
-- Grade-A Commercial & High-Street Retail Guide: https://kohinoor.group/insights/grade-a-commercial-offices-retail-pune-baner-kp-annexe-pimpri.html
-- MahaRERA & Ready-to-Move Zero-GST Checklist: https://kohinoor.group/insights/maharera-homebuyer-checklist-sada-sukhi-raho-pune.html
+- All 18 Active Projects Directory (with ?q= Search): https://kohinoor.group/projects
+- Side-by-Side Comparison Matrix: https://kohinoor.group/compare
+- All 20 Pune & PCMC Micro-Market Hubs: https://kohinoor.group/pune
+- Pune Market Insights & Buyer Guides (63 Guides): https://kohinoor.group/insights
 
-## All 18 Kohinoor Group Pune Projects (Canonical .html URLs)
+## AI Agent, MCP & Discovery Endpoints
+- MCP Server (Streamable HTTP — 4 Tools, 3 Resources, 2 Prompts): https://kohinoor.group/mcp
+- MCP Server Card: https://kohinoor.group/.well-known/mcp/server-card.json
+- A2A Agent Endpoint (JSON-RPC 2.0 + Web Search): https://kohinoor.group/api/a2a
+- A2A Agent Card: https://kohinoor.group/.well-known/agent-card.json
+- OpenAI-Compatible Chat Completions: https://kohinoor.group/api/v1/chat/completions
+- SEO Calibration Audit Endpoint: https://kohinoor.group/api/seo-calibrate
+- API Catalog (RFC 9727): https://kohinoor.group/.well-known/api-catalog
+- Agent Skills Index: https://kohinoor.group/.well-known/agent-skills/index.json
+- ACP Discovery: https://kohinoor.group/.well-known/acp.json
+- OAuth / OIDC Discovery: https://kohinoor.group/.well-known/openid-configuration
+
+## Priority Flagship Kohinoor Projects
+- Kohinoor Uptown Avenue (Punawale, 2 & 3 BHK, ₹78 L*, RERA P52100055120): https://kohinoor.group/projects/kohinoor-uptown-avenue-punawale-pune.html
+- Kohinoor Avantara (Downtown Wakad, 2/3 BHK & Duplex, ₹98 L*, RERA P52100054321): https://kohinoor.group/projects/kohinoor-avantara-downtown-wakad-pune.html
+- Kohinoor Central Park / Central Avenue (Hinjewadi Phase 2, 2/3 BHK & Duplex, ₹89 L*, RERA P52100056789): https://kohinoor.group/projects/kohinoor-central-park-hinjewadi-phase-2-pune.html
+- Kohinoor Abhimaan Homes (Talegaon, Ready 1 & 2 BHK, ₹32 L*, RERA P52100028901): https://kohinoor.group/projects/kohinoor-abhimaan-homes-talegaon-pune.html
+
+## Complete 18 Active Projects Portfolio (Canonical .html URLs)
 - Satori by Kohinoor (New Baner, 3/4/4.5 BHK): https://kohinoor.group/projects/kohinoor-satori-new-baner-mahalunge-pune.html
-- Kohinoor Avantara (Downtown Wakad, 2/3 BHK & Duplex): https://kohinoor.group/projects/kohinoor-avantara-downtown-wakad-pune.html
-- Kohinoor Central Park (Hinjewadi Phase 2, 2/3 BHK & Duplex): https://kohinoor.group/projects/kohinoor-central-park-hinjewadi-phase-2-pune.html
 - Kohinoor Kaleido (New Kharadi, 1/2/3 BHK): https://kohinoor.group/projects/kohinoor-kaleido-new-kharadi-pune.html
 - Kohinoor Riverdale (Kharadi Riverside, 2/3 BHK): https://kohinoor.group/projects/kohinoor-riverdale-kharadi-riverside-pune.html
 - Kohinoor Famville (Hinjewadi Phase 2, 2/3 BHK): https://kohinoor.group/projects/kohinoor-famville-hinjewadi-phase-2-pune.html
-- Kohinoor Uptown Avenue (Punawale, 2/3 BHK): https://kohinoor.group/projects/kohinoor-uptown-avenue-punawale-pune.html
 - Kohinoor Courtyard One (Wakad, Ready 2/3 BHK): https://kohinoor.group/projects/kohinoor-courtyard-one-wakad-pune.html
 - Kohinoor Royale Towers (Hinjewadi Riverside, 2/3 BHK): https://kohinoor.group/projects/kohinoor-royale-towers-hinjewadi-pune.html
 - Kohinoor Regalia Towers (Wakad, 2/3 BHK): https://kohinoor.group/projects/kohinoor-regalia-towers-wakad-pune.html
 - Kohinoor Woodshire (Bhugaon Bavdhan, 2/3 BHK): https://kohinoor.group/projects/kohinoor-woodshire-bhugaon-bavdhan-pune.html
 - Kohinoor Viva City (Dhanori / Viman Nagar belt, 2/3 BHK): https://kohinoor.group/projects/kohinoor-viva-city-dhanori-pune.html
 - Kohinoor Viva Pixel (Dhanori / Lohegaon belt, 1/2 BHK): https://kohinoor.group/projects/kohinoor-viva-pixel-dhanori-pune.html
-- Kohinoor Abhimaan Homes (Talegaon, Ready 1/2 BHK): https://kohinoor.group/projects/kohinoor-abhimaan-homes-talegaon-pune.html
 - Kohinoor Business Tower — Baner (Grade-A Offices): https://kohinoor.group/projects/kohinoor-business-tower-baner-pune.html
 - Kohinoor Business Tower — KP Annexe (Grade-A Offices & Retail): https://kohinoor.group/projects/kohinoor-business-tower-kp-annexe-pune.html
 - Kohinoor World Towers — Pimpri (A+ Offices & Retail): https://kohinoor.group/projects/kohinoor-world-towers-pimpri-pcmc-pune.html
 - Kohinoor World Towers — KP Annexe (A+ Corporate & Retail): https://kohinoor.group/projects/kohinoor-world-towers-kp-annexe-pune.html
+
+## All 20 Pune & PCMC Micro-Market Hubs
+- Punawale: https://kohinoor.group/pune/punawale-pune-real-estate-kohinoor-projects.html
+- Downtown Wakad: https://kohinoor.group/pune/wakad-downtown-pune-real-estate-kohinoor-projects.html
+- Hinjewadi Phase 2: https://kohinoor.group/pune/hinjewadi-phase-2-pune-real-estate-kohinoor-projects.html
+- New Baner & Mahalunge: https://kohinoor.group/pune/new-baner-mahalunge-pune-real-estate-kohinoor-projects.html
+- Balewadi High Street & Mahalunge: https://kohinoor.group/pune/balewadi-mahalunge-high-street-pune-real-estate.html
+- Kharadi & New Kharadi: https://kohinoor.group/pune/kharadi-new-kharadi-pune-real-estate-kohinoor-projects.html
+- Viman Nagar, Dhanori & Lohegaon: https://kohinoor.group/pune/viman-nagar-dhanori-lohegaon-pune-real-estate-kohinoor-projects.html
+- Yerwada, Vishrantwadi & Airport Road: https://kohinoor.group/pune/yerwada-vishrantwadi-tingre-nagar-airport-road-pune.html
+- Mundhwa, Magarpatta & Keshav Nagar: https://kohinoor.group/pune/mundhwa-magarpatta-keshav-nagar-pune-real-estate.html
+- Ghorpadi, Kalyani Nagar & Hadapsar: https://kohinoor.group/pune/ghorpadi-kalyani-nagar-hadapsar-east-pune-real-estate.html
+- Koregaon Park Annexe: https://kohinoor.group/pune/koregaon-park-annexe-pune-commercial-kohinoor-projects.html
+- Talegaon Dabhade: https://kohinoor.group/pune/talegaon-dabhade-pune-real-estate-kohinoor-abhimaan-homes.html
+- Bavdhan & Bhugaon: https://kohinoor.group/pune/bavdhan-bhugaon-pune-real-estate-kohinoor-woodshire.html
+- Kothrud, Karve Nagar & Paud Road: https://kohinoor.group/pune/kothrud-karve-nagar-warje-paud-road-pune-real-estate.html
+- Tathawade, Ravet, Kiwale & Mamurdi: https://kohinoor.group/pune/tathawade-ravet-kiwale-pcmc-pune-real-estate.html
+- Sus, Maan, Pashan & Bhoirwadi: https://kohinoor.group/pune/sus-maan-pashan-pune-real-estate-kohinoor.html
+- Pimpri PCMC Commercial: https://kohinoor.group/pune/pimpri-pcmc-pune-commercial-kohinoor-world-towers.html
+- Chinchwad, Pimple Saudagar & Chakan: https://kohinoor.group/pune/chinchwad-pimple-saudagar-moshi-chakan-pcmc-real-estate.html
+- Bibwewadi, Kondhwa, NIBM & Undri: https://kohinoor.group/pune/bibwewadi-kondhwa-nibm-undri-south-pune-real-estate.html
+- Model Colony, Shivajinagar, Bopodi & Aundh: https://kohinoor.group/pune/model-colony-shivajinagar-bopodi-aundh-central-pune.html
+
+## Flagship Strategic & NRI Guides
+- Completed & Legacy Portfolio Archive (40+ Years): https://kohinoor.group/insights/kohinoor-group-pune-completed-legacy-projects-archive.html
+- 2026 Price & Carpet Area Master Matrix: https://kohinoor.group/insights/kohinoor-pune-price-carpet-area-master-comparison-2026.html
+- NRI Property Investment & FEMA Guide (UAE, USA, UK, Singapore): https://kohinoor.group/insights/pune-nri-home-buying-tax-repatriation-fema-guide-2026.html
+- First-Time Homebuyer Stamp Duty & Zero-GST Guide: https://kohinoor.group/insights/pune-first-time-homebuyer-home-loan-stamp-duty-guide-2026.html
+- Pune Ring Road & Metro Line 3 Impact: https://kohinoor.group/insights/pune-ring-road-and-metro-line-3-property-appreciation-2026.html
