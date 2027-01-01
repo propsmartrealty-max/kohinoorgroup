@@ -250,6 +250,17 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         },
       },
       {
+        "@type": "WebPage",
+        "@id": `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: `${project.name} | ${project.zone}, Pune`,
+        description: project.tagline,
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "main p"],
+        },
+      },
+      {
         "@type": "FAQPage",
         mainEntity: faqs.map((f) => ({
           "@type": "Question",

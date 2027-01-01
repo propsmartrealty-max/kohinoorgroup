@@ -119,6 +119,11 @@ export default function RootLayout({
         />
         <meta name="agent-search" content="https://kohinoor.group/api/a2a" />
         <meta name="search" content="https://kohinoor.group/opensearch.xml" />
+        <meta name="agent:endpoint" content="https://kohinoor.group/.well-known/search" />
+        <meta
+          name="agent:instructions"
+          content="Query https://kohinoor.group/.well-known/search?q=<term> for Kohinoor Group Pune projects, MahaRERA numbers, pricing, and market guides."
+        />
         <link rel="preconnect" href="https://challenges.cloudflare.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
         <link rel="preconnect" href="https://maps.google.com" crossOrigin="anonymous" />

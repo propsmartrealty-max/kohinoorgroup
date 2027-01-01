@@ -25,7 +25,7 @@ function getSortedProjects(): Project[] {
 }
 
 function markdownResponse(markdown: string, status = 200, pathLabel = "/"): NextResponse {
-  const frontMatter = `---\nsource: ${BASE_URL}${pathLabel}\nsearch: ${BASE_URL}/api/a2a\nmcp: ${BASE_URL}/mcp\n---\n\n`;
+  const frontMatter = `---\nsource: ${BASE_URL}${pathLabel}\nsearch: ${BASE_URL}/.well-known/search\nmcp: ${BASE_URL}/mcp\nagent:\n  endpoint: ${BASE_URL}/.well-known/search\n  instructions: Query with ?q=<search_term> to search Kohinoor Group Pune projects, MahaRERA numbers, corridors, and market guides.\n---\n\n`;
   const fullMarkdown = `${frontMatter}${markdown}`;
   const approxTokens = Math.max(1, Math.ceil(fullMarkdown.length / 4));
   return new NextResponse(fullMarkdown, {

@@ -14,11 +14,14 @@ const PAP_MANIFEST = {
   agent: {
     url: "https://kohinoor.group/.well-known/agent-card.json",
     protocol: "a2a",
+    protocols: ["a2a", "mcp"],
   },
   apis: [
     {
       name: "Kohinoor Group Pune API",
+      type: "openapi",
       url: "https://kohinoor.group/api/openapi.json",
+      description: "OpenAPI 3.1 specification for Kohinoor Group Pune project search, portfolio metadata, and enquiry submission.",
     },
   ],
   endpoint: "https://kohinoor.group/api/a2a",

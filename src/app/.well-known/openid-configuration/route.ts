@@ -15,6 +15,13 @@ const OIDC_METADATA = {
   token_endpoint_auth_methods_supported: ["client_secret_post", "client_secret_basic"],
   code_challenge_methods_supported: ["S256"],
   service_documentation: "https://kohinoor.group/llms-full.txt",
+  agent_auth: {
+    public_read: true,
+    auth_required: false,
+    auth_md: "https://kohinoor.group/auth.md",
+    protected_resource: "https://kohinoor.group/.well-known/oauth-protected-resource",
+    supported_flows: ["public_read", "client_credentials", "authorization_code"],
+  },
 };
 
 export function GET() {

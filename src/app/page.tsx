@@ -111,6 +111,32 @@ export default function HomePage() {
         },
       },
       {
+        "@type": "WebPage",
+        "@id": "https://kohinoor.group/#webpage",
+        url: "https://kohinoor.group/",
+        name: "Kohinoor Group Pune | Sada Sukhi Raho — Luxury Residential & Commercial Landmarks",
+        isPartOf: { "@id": "https://kohinoor.group/#website" },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "main p"],
+        },
+      },
+      {
+        "@type": "SiteNavigationElement",
+        name: [
+          "All Pune Projects",
+          "Pune Corridors",
+          "Compare Projects",
+          "Pune Real Estate Insights",
+        ],
+        url: [
+          "https://kohinoor.group/projects",
+          "https://kohinoor.group/pune",
+          "https://kohinoor.group/compare",
+          "https://kohinoor.group/insights",
+        ],
+      },
+      {
         "@type": "ItemList",
         name: "Kohinoor Group Pune Projects Portfolio",
         numberOfItems: projects.length,
