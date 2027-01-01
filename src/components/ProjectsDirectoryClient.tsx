@@ -298,15 +298,13 @@ export default function ProjectsDirectoryClient({
                   </h3>
                   <p className="text-xs text-[#18181B]/60">{item.location}</p>
                 </div>
-                <a
-                  href={item.ogUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/insights/kohinoor-group-pune-completed-legacy-projects-archive.html"
                   className="text-[11px] font-semibold text-[#C8232C] hover:underline inline-flex items-center gap-1 pt-1"
                 >
-                  <span>iamkohinoor.com Archive</span>
+                  <span>Delivered Legacy Archive</span>
                   <ArrowUpRight className="w-3 h-3" />
-                </a>
+                </Link>
               </div>
             ))}
           </div>

@@ -60,7 +60,6 @@ export default function HomePage() {
         },
         telephone: "+91-77440-09295",
         sameAs: [
-          "https://www.iamkohinoor.com/",
           "https://www.facebook.com/KohinoorGroupPune/",
           "https://www.instagram.com/kohinoorgrouppune/",
           "https://www.linkedin.com/company/kohinoor-group-pune/",

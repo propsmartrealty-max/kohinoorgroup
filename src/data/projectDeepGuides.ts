@@ -168,7 +168,66 @@ function buildProjectFinancialArtifact(project: Project): InsightArticle {
   };
 }
 
+function buildProjectFaqAndPossessionBlog(project: Project): InsightArticle {
+  const sameZoneAlts = PROJECTS.filter(
+    (other) => other.slug !== project.slug && other.zone === project.zone
+  )
+    .slice(0, 2)
+    .map((o) => o.slug);
+
+  const highlightBullets = project.keyHighlights.slice(0, 4);
+  const transitAndHubBullets = project.connectivity
+    .slice(0, 5)
+    .map((c) => `${c.landmark} (${c.category}): ${c.distance} — approx. ${c.time}`);
+
+  const isCommercial = project.category === "Commercial";
+
+  return {
+    slug: `${project.slug}-faqs-possession-connectivity-blog`,
+    title: `${project.name} FAQs, Possession Timeline & Connectivity Blog (${project.location})`,
+    metaTitle: `${project.name} FAQs, Possession ${project.possession} & Connectivity | ${project.zone}`,
+    metaDescription: `Frequently asked questions, targeted possession (${project.possession}), commute distances & buyer verdict for ${project.name} in ${project.location}, Pune. MahaRERA: ${project.reraNumber.split(" / ")[0]}.`,
+    category: isCommercial ? "Commercial FAQs & Verdict" : "Project FAQs & Connectivity Blog",
+    corridorFocus: `${project.location} • ${project.zone}`,
+    readTime: "5 min read",
+    publishedDate: "2027-01-01",
+    heroImage: project.galleryImages[1] || project.heroImage,
+    summary: `Key buyer FAQs, possession milestone (${project.possession}), and daily commute analysis for ${project.name} (${project.configurationsSummary}, starting ${project.startingPrice}, MahaRERA: ${project.reraNumber}).`,
+    keywords: [
+      `${project.name} FAQs`,
+      `${project.name} possession date`,
+      `${project.name} connectivity ${project.location}`,
+      `${project.name} review ${project.zone}`,
+      `Kohinoor Group ${project.location}`,
+    ],
+    sections: [
+      {
+        heading: `Possession Timeline (${project.possession}) & Construction Status`,
+        body: `${project.name} is currently in ${project.status} status with targeted possession in ${project.possession} under MahaRERA registration ${project.reraNumber}. Spanning ${project.landParcel} (${project.towers}), it offers ${project.configurationsSummary} starting at ${project.startingPrice}.`,
+        bullets:
+          highlightBullets.length > 0
+            ? highlightBullets
+            : [`MahaRERA: ${project.reraNumber}`, `Possession: ${project.possession}`],
+      },
+      {
+        heading: `Daily Commute & Connectivity from ${project.location}`,
+        body: `Positioned at ${project.address}, ${project.name} provides direct access to Pune's major IT parks, metro corridors, highways, schools, and hospitals.`,
+        bullets:
+          transitAndHubBullets.length > 0
+            ? transitAndHubBullets
+            : [`Prime ${project.zone} connectivity in Pune`],
+      },
+      {
+        heading: `Who Should Consider ${project.name}?`,
+        body: `${ZONE_MARKET_DRIVERS[project.zone]} Both end-user families and NRI/rental investors evaluate ${project.name} alongside neighboring ${project.zone} developments before booking.`,
+      },
+    ],
+    relatedProjectSlugs: [project.slug, ...sameZoneAlts],
+  };
+}
+
 export const PROJECT_DEEP_GUIDES: InsightArticle[] = [
   ...PROJECTS.map(buildProjectGuide),
   ...PROJECTS.map(buildProjectFinancialArtifact),
+  ...PROJECTS.map(buildProjectFaqAndPossessionBlog),
 ];

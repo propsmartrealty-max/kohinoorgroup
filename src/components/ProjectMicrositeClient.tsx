@@ -155,10 +155,15 @@ export default function ProjectMicrositeClient({
               <p className="text-lg sm:text-xl text-[#C8232C] font-serif italic">
                 {project.tagline}
               </p>
-              <p className="text-xs sm:text-sm text-[#18181B]/70 flex items-start gap-2">
+              <div className="inline-flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-white border border-[#C8232C]/25 shadow-xs text-xs sm:text-sm text-[#18181B]">
                 <MapPin className="w-4 h-4 text-[#C8232C] shrink-0 mt-0.5" />
-                <span>{project.address}</span>
-              </p>
+                <div>
+                  <span className="text-[10px] uppercase tracking-[0.18em] text-[#C8232C] font-bold block">
+                    Site Address
+                  </span>
+                  <span className="font-medium text-[#18181B]">{project.address}</span>
+                </div>
+              </div>
             </div>
 
             {/* 4-Cell Key Facts Box */}
@@ -495,23 +500,19 @@ export default function ProjectMicrositeClient({
             <div>
               <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-[#C8232C] font-semibold">
                 <Images className="w-3.5 h-3.5" />
-                Imported from iamkohinoor.com
+                Official Architectural Visuals
               </span>
               <h2 className="font-serif text-3xl sm:text-5xl text-[#18181B] mt-1">
                 Master Layout &amp; Project Gallery
               </h2>
             </div>
-            {ogMedia?.ogUrl && (
-              <a
-                href={ogMedia.ogUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C8232C] hover:underline"
-              >
-                <span>Original Reference: iamkohinoor.com</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            )}
+            <Link
+              href={`/insights/${project.slug}-floor-plans-price-maharera-artifact.html`}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C8232C] hover:underline"
+            >
+              <span>Floor Plans &amp; MahaRERA Artifact</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
           {(ogMedia?.masterLayoutImage || ogMedia?.reraLayoutImage) && (
@@ -673,17 +674,20 @@ export default function ProjectMicrositeClient({
                 referrerPolicy="no-referrer-when-downgrade"
                 className="w-full h-56 border-0"
               />
-              <div className="px-4 py-2.5 bg-white border-t border-black/8 flex items-center justify-between text-xs">
-                <span className="font-medium text-[#18181B]/75">
-                  {project.zone}, Pune
-                </span>
+              <div className="px-4 py-3 bg-white border-t border-black/8 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div className="flex items-start gap-2">
+                  <MapPin className="w-3.5 h-3.5 text-[#C8232C] shrink-0 mt-0.5" />
+                  <span className="font-semibold text-[#18181B]">
+                    Site Address: <span className="font-medium text-[#18181B]/80">{project.address}</span>
+                  </span>
+                </div>
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                     `${project.name}, ${project.address}`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#C8232C] hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[#C8232C] hover:underline shrink-0"
                 >
                   <span>Open in Google Maps</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -846,6 +850,15 @@ export default function ProjectMicrositeClient({
                   className="flex items-center justify-between gap-2 text-[#18181B]/80 hover:text-[#C8232C] font-medium transition-colors"
                 >
                   <span>Floor Plans, Carpet Area &amp; MahaRERA Cost Sheet</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/insights/${project.slug}-faqs-possession-connectivity-blog.html`}
+                  className="flex items-center justify-between gap-2 text-[#18181B]/80 hover:text-[#C8232C] font-medium transition-colors"
+                >
+                  <span>FAQs, Possession Timeline &amp; Connectivity Blog</span>
                   <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                 </Link>
               </li>

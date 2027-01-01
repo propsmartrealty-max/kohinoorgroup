@@ -4,7 +4,7 @@ import Image from "next/image";
 import { PROJECTS } from "@/data/projects";
 import { INSIGHT_ARTICLES } from "@/data/insights";
 import { PUNE_KEYWORD_DIRECTORY } from "@/data/puneKeywords";
-import { MapPin, Phone, ArrowUpRight, BookOpen, MessageCircle } from "lucide-react";
+import { Phone, ArrowUpRight, BookOpen, MessageCircle } from "lucide-react";
 
 export default function Footer() {
   const residential = PROJECTS.filter((p) => p.category === "Residential");
@@ -31,13 +31,6 @@ export default function Footer() {
               families.
             </p>
             <address className="not-italic space-y-2.5 text-xs text-white/75 pt-2">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#E03E46] shrink-0 mt-0.5" />
-                <span>
-                  Kohinoor Corporate House, Senapati Bapat Road, Shivajinagar,
-                  Pune 411016
-                </span>
-              </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#E03E46] shrink-0" />
                 <a href="tel:+917744009295" className="hover:text-[#E03E46] transition-colors">
@@ -167,43 +160,59 @@ export default function Footer() {
           </div>
         </section>
 
-        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-white/45">
-          <div className="space-y-2">
-            <p>© 2026 Kohinoor Group Pune. Reference: iamkohinoor.com</p>
-            <nav aria-label="Feeds and Crawler Sitemaps" className="flex flex-wrap items-center gap-4 text-[11px] text-white/60">
-              <Link href="/compare" className="hover:text-[#E03E46] transition-colors">
-                Compare Projects
-              </Link>
-              <Link href="/pune" className="hover:text-[#E03E46] transition-colors">
-                Pune Corridors
-              </Link>
-              <Link href="/insights" className="hover:text-[#E03E46] transition-colors">
-                Pune Insights
-              </Link>
-              <a href="/sitemap.xml" className="hover:text-[#E03E46] transition-colors">
-                XML Sitemap
-              </a>
-              <a href="/feed.xml" className="hover:text-[#E03E46] transition-colors">
-                RSS 2.0 Feed
-              </a>
-              <a href="/feed.json" className="hover:text-[#E03E46] transition-colors">
-                JSON Feed
-              </a>
-              <a href="/google-products.xml" className="hover:text-[#E03E46] transition-colors">
-                Google Products Feed
-              </a>
-              <a href="/llms.txt" className="hover:text-[#E03E46] transition-colors">
-                AI Directory (llms.txt)
-              </a>
-              <a href="/llms-full.txt" className="hover:text-[#E03E46] transition-colors">
-                AI Full Context
-              </a>
-            </nav>
+        <div className="pt-8 space-y-6 text-xs text-white/45">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="space-y-2">
+              <p>© 2027 Kohinoor Group Pune Digital Portfolio (kohinoor.group). All rights reserved.</p>
+              <nav aria-label="Feeds and Crawler Sitemaps" className="flex flex-wrap items-center gap-4 text-[11px] text-white/60">
+                <Link href="/compare" className="hover:text-[#E03E46] transition-colors">
+                  Compare Projects
+                </Link>
+                <Link href="/pune" className="hover:text-[#E03E46] transition-colors">
+                  Pune Corridors
+                </Link>
+                <Link href="/insights" className="hover:text-[#E03E46] transition-colors">
+                  Pune Insights
+                </Link>
+                <a href="/sitemap.xml" className="hover:text-[#E03E46] transition-colors">
+                  XML Sitemap
+                </a>
+                <a href="/feed.xml" className="hover:text-[#E03E46] transition-colors">
+                  RSS 2.0 Feed
+                </a>
+                <a href="/feed.json" className="hover:text-[#E03E46] transition-colors">
+                  JSON Feed
+                </a>
+                <a href="/google-products.xml" className="hover:text-[#E03E46] transition-colors">
+                  Google Products Feed
+                </a>
+                <a href="/llms.txt" className="hover:text-[#E03E46] transition-colors">
+                  AI Directory (llms.txt)
+                </a>
+                <a href="/llms-full.txt" className="hover:text-[#E03E46] transition-colors">
+                  AI Full Context
+                </a>
+              </nav>
+            </div>
           </div>
-          <p className="max-w-xl md:text-right">
-            All projects are MahaRERA registered (maharera.mahaonline.gov.in).
-            Details, specifications &amp; prices are indicative.
-          </p>
+
+          <div className="pt-5 border-t border-white/10 text-[11px] leading-relaxed text-white/50 space-y-2">
+            <p>
+              <strong className="text-white/75">MahaRERA &amp; Content Disclaimer:</strong> All active residential and commercial developments showcased on kohinoor.group are registered under the Maharashtra Real Estate Regulatory Authority (MahaRERA —{" "}
+              <a
+                href="https://maharera.maharashtra.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-[#E03E46]"
+              >
+                maharera.maharashtra.gov.in
+              </a>
+              ). Architectural visuals, 3D renders, master layouts, amenities, and specifications are artistic impressions for informational reference and are subject to sanctioned plans and the Agreement for Sale.
+            </p>
+            <p>
+              <strong className="text-white/75">Pricing &amp; Area Notice:</strong> Starting prices indicated with an asterisk (*) are base agreement values and exclude statutory charges such as GST, Stamp Duty, Registration, Maintenance, and Floor-Rise/PLC unless explicitly stated. Carpet areas are cited per MahaRERA norms (1 sq. m. = 10.764 sq. ft.). This digital portfolio is an informational marketing &amp; lead-facilitation portal; visitors are advised to verify official project documents prior to booking.
+            </p>
+          </div>
         </div>
       </div>
     </footer>
