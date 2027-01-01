@@ -7,6 +7,20 @@ const PAP_MANIFEST = {
   protocol_version: "1.0",
   version: "1.0",
   name: "Kohinoor Group Pune Concierge",
+  organization: {
+    name: "Kohinoor Group Pune",
+    domain: "kohinoor.group",
+  },
+  agent: {
+    url: "https://kohinoor.group/.well-known/agent-card.json",
+    protocol: "a2a",
+  },
+  apis: [
+    {
+      name: "Kohinoor Group Pune API",
+      url: "https://kohinoor.group/api/openapi.json",
+    },
+  ],
   endpoint: "https://kohinoor.group/api/a2a",
   capabilities: ["search", "recommend", "enquire"],
   authentication: "https://kohinoor.group/auth.md",
