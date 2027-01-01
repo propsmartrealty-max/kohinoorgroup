@@ -118,6 +118,7 @@ export default function RootLayout({
           href="https://kohinoor.group/opensearch.xml"
         />
         <meta name="agent-search" content="https://kohinoor.group/api/a2a" />
+        <meta name="search" content="https://kohinoor.group/opensearch.xml" />
         <link rel="preconnect" href="https://challenges.cloudflare.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
         <link rel="preconnect" href="https://maps.google.com" crossOrigin="anonymous" />

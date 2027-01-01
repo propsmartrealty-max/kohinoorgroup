@@ -45,7 +45,7 @@ export const STRATEGIC_GUIDES: InsightArticle[] = [
       },
       {
         heading: "How to Book a Multi-Project Guided Site Tour",
-        body: "Buyers comparing two corridors can schedule a single coordinated site tour with official MahaRERA cost sheets and floor plan walkthroughs by calling +91 77440 09295.",
+        body: "Buyers comparing two corridors can schedule a single coordinated site tour with official MahaRERA cost sheets and floor plan walkthroughs via our Direct Concierge Desk on kohinoor.group.",
       },
     ],
     relatedProjectSlugs: [
@@ -97,7 +97,7 @@ export const STRATEGIC_GUIDES: InsightArticle[] = [
       },
       {
         heading: "Carpet Area & All-Inclusive Cost Checklist",
-        body: "Verify RERA carpet area, balcony dimensions, covered parking allocation, and possession-linked payment schedules before booking. Contact +91 77440 09295 for 2 BHK unit availability.",
+        body: "Verify RERA carpet area, balcony dimensions, covered parking allocation, and possession-linked payment schedules before booking. Connect with our Direct Concierge Desk on kohinoor.group for 2 BHK unit availability.",
       },
     ],
     relatedProjectSlugs: [
@@ -145,7 +145,7 @@ export const STRATEGIC_GUIDES: InsightArticle[] = [
       },
       {
         heading: "Private Sample Residence Walkthroughs",
-        body: "Schedule a private architect-led walkthrough of luxury sample residences in New Baner, Wakad, or Hinjewadi by calling +91 77440 09295.",
+        body: "Schedule a private architect-led walkthrough of luxury sample residences in New Baner, Wakad, or Hinjewadi via our Direct Concierge Desk on kohinoor.group.",
       },
     ],
     relatedProjectSlugs: [
@@ -192,7 +192,7 @@ export const STRATEGIC_GUIDES: InsightArticle[] = [
       },
       {
         heading: "Book an Immediate Possession Tour",
-        body: "Call +91 77440 09295 to arrange same-week key-handover inspections and bank loan sanction support.",
+        body: "Use our Direct Concierge Desk on kohinoor.group to arrange same-week key-handover inspections and bank loan sanction support.",
       },
     ],
     relatedProjectSlugs: [
@@ -239,7 +239,7 @@ export const STRATEGIC_GUIDES: InsightArticle[] = [
       },
       {
         heading: "Schedule an East Pune Portfolio Tour",
-        body: "Explore Kharadi and Dhanori–Viman Nagar developments with one dedicated advisor via +91 77440 09295.",
+        body: "Explore Kharadi and Dhanori–Viman Nagar developments with one dedicated advisor via our Direct Concierge Desk on kohinoor.group.",
       },
     ],
     relatedProjectSlugs: [
@@ -290,7 +290,7 @@ export const STRATEGIC_GUIDES: InsightArticle[] = [
       },
       {
         heading: "Speak with Our Residential & Commercial Desk",
-        body: "Call +91 77440 09295 for Woodshire residential availability or World Towers commercial floor plates.",
+        body: "Use our Direct Concierge Desk on kohinoor.group for Woodshire residential availability or World Towers commercial floor plates.",
       },
     ],
     relatedProjectSlugs: [
@@ -341,7 +341,7 @@ export const STRATEGIC_GUIDES: InsightArticle[] = [
       },
       {
         heading: "Homebuyer Due Diligence & Resale vs. New Launch Guidance",
-        body: "If you are evaluating a resale flat in a completed Kohinoor society, always verify the Occupancy Certificate (OC), registered Co-operative Housing Society (CHS) NOC, and maintenance history. If you prefer new MahaRERA-registered construction with modern EV-ready amenities, smart home layouts, and flexible payment plans, explore our active flagship portfolio or call +91 77440 09295 for a guided comparison.",
+        body: "If you are evaluating a resale flat in a completed Kohinoor society, always verify the Occupancy Certificate (OC), registered Co-operative Housing Society (CHS) NOC, and maintenance history. If you prefer new MahaRERA-registered construction with modern EV-ready amenities, smart home layouts, and flexible payment plans, explore our active flagship portfolio or connect with our Direct Concierge Desk on kohinoor.group for a guided comparison.",
       },
     ],
     relatedProjectSlugs: [

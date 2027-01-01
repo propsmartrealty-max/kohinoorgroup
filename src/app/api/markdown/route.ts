@@ -6,7 +6,6 @@ import { PUNE_CORRIDORS, getCorridorBySlug } from "@/data/puneCorridors";
 export const dynamic = "force-dynamic";
 
 const BASE_URL = "https://kohinoor.group";
-const PHONE = "+91 77440 09295";
 const WHATSAPP_URL = "https://wa.me/917744009295";
 
 const PRIORITY_SLUGS = [
@@ -59,7 +58,7 @@ function renderHomeMarkdown(): string {
   return `# Kohinoor Group Pune — Official Portfolio (Sada Sukhi Raho)
 
 > Canonical URL: ${BASE_URL}/
-> Direct Concierge: ${PHONE} | WhatsApp: ${WHATSAPP_URL}
+> Direct Concierge: [Book Site Visit](${BASE_URL}/#contact) | [WhatsApp Concierge](${WHATSAPP_URL})
 
 Kohinoor Group is one of Pune's most trusted real estate developers since 1983, delivering MahaRERA-verified 2 BHK, 3 BHK, 4 BHK, Duplex & Sky Residences and Grade-A Commercial Towers across Pune and PCMC.
 
@@ -107,7 +106,7 @@ function renderProjectsIndexMarkdown(): string {
   return `# Kohinoor Group Projects in Pune (${projects.length} Developments)
 
 > Canonical URL: ${BASE_URL}/projects
-> Direct Concierge: ${PHONE} | WhatsApp: ${WHATSAPP_URL}
+> Direct Concierge: [Book Site Visit](${BASE_URL}/#contact) | WhatsApp: ${WHATSAPP_URL}
 
 ${sections}
 `;
@@ -141,7 +140,7 @@ function renderProjectMarkdown(project: Project): string {
 > Status: ${project.status} | Possession: ${project.possession}
 > MahaRERA Registration: ${project.reraNumber}
 > Land Parcel: ${project.landParcel} | Towers: ${project.towers}
-> Direct Concierge: ${PHONE} | WhatsApp: ${WHATSAPP_URL}
+> Direct Concierge: [Book Site Visit](${BASE_URL}/#contact) | WhatsApp: ${WHATSAPP_URL}
 
 ## Overview
 
@@ -186,7 +185,7 @@ function renderInsightsIndexMarkdown(): string {
   return `# Kohinoor Group Pune — Real Estate Market Guides & Insights
 
 > Canonical URL: ${BASE_URL}/insights
-> Direct Concierge: ${PHONE} | WhatsApp: ${WHATSAPP_URL}
+> Direct Concierge: [Book Site Visit](${BASE_URL}/#contact) | WhatsApp: ${WHATSAPP_URL}
 
 ${items}
 `;
@@ -210,7 +209,7 @@ function renderInsightMarkdown(article: InsightArticle): string {
 
 > Canonical URL: ${BASE_URL}/insights/${article.slug}.html
 > Category: ${article.category} | Corridor: ${article.corridorFocus} | Published: ${article.publishedDate}
-> Direct Concierge: ${PHONE} | WhatsApp: ${WHATSAPP_URL}
+> Direct Concierge: [Book Site Visit](${BASE_URL}/#contact) | WhatsApp: ${WHATSAPP_URL}
 
 ${article.summary}
 
@@ -249,7 +248,7 @@ export function GET(request: NextRequest) {
         `### [${c.name}](${BASE_URL}/pune/${c.slug}.html)\n- **Region**: ${c.region} | **Price Band**: ${c.priceBand} | **Yield**: ${c.rentalYield}\n- ${c.summary}`
     ).join("\n\n");
     return markdownResponse(
-      `# Pune Real Estate Corridors — Kohinoor Group\n\n> Canonical URL: ${BASE_URL}/pune\n> Direct Concierge: ${PHONE} | WhatsApp: ${WHATSAPP_URL}\n\n${body}\n`,
+      `# Pune Real Estate Corridors — Kohinoor Group\n\n> Canonical URL: ${BASE_URL}/pune\n> Direct Concierge: [Book Site Visit](${BASE_URL}/#contact) | WhatsApp: ${WHATSAPP_URL}\n\n${body}\n`,
       200,
       "/pune"
     );
@@ -268,7 +267,7 @@ export function GET(request: NextRequest) {
         )
         .join("\n");
       return markdownResponse(
-        `# ${corridor.headline}\n\n> Canonical URL: ${BASE_URL}/pune/${corridor.slug}.html\n> Region: ${corridor.region} | Price Band: ${corridor.priceBand} | Rental Yield: ${corridor.rentalYield}\n> Direct Concierge: ${PHONE}\n\n${corridor.summary}\n\n## Infrastructure Catalysts\n\n${corridor.keyCatalysts
+        `# ${corridor.headline}\n\n> Canonical URL: ${BASE_URL}/pune/${corridor.slug}.html\n> Region: ${corridor.region} | Price Band: ${corridor.priceBand} | Rental Yield: ${corridor.rentalYield}\n> Direct Concierge: [Book Site Visit](${BASE_URL}/#contact)\n\n${corridor.summary}\n\n## Infrastructure Catalysts\n\n${corridor.keyCatalysts
           .map((k) => `- ${k}`)
           .join("\n")}\n\n## Kohinoor Projects in ${corridor.name}\n\n${projLinks}\n`,
         200,

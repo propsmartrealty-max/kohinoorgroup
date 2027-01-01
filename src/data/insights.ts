@@ -351,7 +351,7 @@ export const BASE_INSIGHT_ARTICLES: InsightArticle[] = [
       },
       {
         heading: "First-Home Buyer & Rental Yield Checklist",
-        body: "Before finalizing a ready-to-move residence, compare all-inclusive possession costs, society maintenance charges, and bank loan pre-approval. Call +91 77440 09295 to schedule an on-site walkthrough of completed sample flats.",
+        body: "Before finalizing a ready-to-move residence, compare all-inclusive possession costs, society maintenance charges, and bank loan pre-approval. Use the Direct Concierge Desk on kohinoor.group to schedule an on-site walkthrough of completed sample flats.",
       },
     ],
     relatedProjectSlugs: [
@@ -400,7 +400,7 @@ export const BASE_INSIGHT_ARTICLES: InsightArticle[] = [
       },
       {
         heading: "How Buyers Should Evaluate Station Proximity",
-        body: "Prioritize walkable or 5-minute feeder access rather than highway-facing noise, and verify MahaRERA possession timelines against Metro operational milestones. Contact +91 77440 09295 for station-wise travel-time comparisons.",
+        body: "Prioritize walkable or 5-minute feeder access rather than highway-facing noise, and verify MahaRERA possession timelines against Metro operational milestones. Connect with our Direct Concierge Desk on kohinoor.group for station-wise travel-time comparisons.",
       },
     ],
     relatedProjectSlugs: [
@@ -449,7 +449,7 @@ export const BASE_INSIGHT_ARTICLES: InsightArticle[] = [
       },
       {
         heading: "Carpet Area & MahaRERA Verification Before Booking",
-        body: "Always compare RERA carpet area plus exclusive balcony area rather than super built-up figures, and verify tower-wise MahaRERA registration numbers on maharera.mahaonline.gov.in. Request official project cost sheets via +91 77440 09295.",
+        body: "Always compare RERA carpet area plus exclusive balcony area rather than super built-up figures, and verify tower-wise MahaRERA registration numbers on maharera.mahaonline.gov.in. Request official project cost sheets via our Direct Concierge Desk on kohinoor.group.",
       },
     ],
     relatedProjectSlugs: [
@@ -463,7 +463,7 @@ export const BASE_INSIGHT_ARTICLES: InsightArticle[] = [
     "slug": "punawale-wakad-corridor-guide-uptown-avenue-vs-avantara",
     "title": "Punawale & Wakad Corridor Guide: Uptown Avenue vs Avantara",
     "metaTitle": "Punawale & Wakad Guide 2026: Uptown Avenue vs Avantara | Kohinoor",
-    "metaDescription": "Explore West Pune's prime corridor between Punawale & Wakad with Kohinoor Group. Compare 2, 3 & 4 BHK homes, infrastructure & pricing. Call +91 77440 09295.",
+    "metaDescription": "Explore West Pune's prime corridor between Punawale & Wakad with Kohinoor Group. Compare 2, 3 & 4 BHK homes, infrastructure & pricing. Book a guided site visit.",
     "category": "Corridor Buyer Guide",
     "corridorFocus": "Punawale, Wakad & Ravet, West Pune",
     "readTime": "5 min read",
@@ -500,7 +500,7 @@ export const BASE_INSIGHT_ARTICLES: InsightArticle[] = [
       },
       {
         "heading": "Schedule Your Exclusive Site Visit Today",
-        "body": "Navigating Pune's fast-moving real estate market requires expert guidance and firsthand site exploration. Established in 1983 with over 54 delivered projects and 20,000 happy families, Kohinoor Group invites you to experience our properties personally. Connect with our dedicated sales concierge at +91 77440 09295 to book a guided site tour, review floor plans, and discuss personalized payment plans across our West Pune corridors."
+        "body": "Navigating Pune's fast-moving real estate market requires expert guidance and firsthand site exploration. Established in 1983 with over 54 delivered projects and 20,000 happy families, Kohinoor Group invites you to experience our properties personally. Connect with our dedicated Direct Concierge Desk on kohinoor.group to book a guided site tour, review floor plans, and discuss personalized payment plans across our West Pune corridors."
       }
     ],
     "relatedProjectSlugs": [
