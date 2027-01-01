@@ -4,6 +4,7 @@ export const dynamic = "force-static";
 
 const PAP_MANIFEST = {
   protocol: "pap",
+  protocol_version: "1.0",
   version: "1.0",
   name: "Kohinoor Group Pune Concierge",
   endpoint: "https://kohinoor.group/api/a2a",

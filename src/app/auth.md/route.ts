@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 export const dynamic = "force-static";
 
-const AUTH_MD = `# Kohinoor Group Pune — Agent Authentication & Access Guide
+const AUTH_MD = `# Auth.md — Kohinoor Group Pune Agent Authentication & Access Guide
 
 - **Public Read Access**: All project pages (\`/projects/*.html\`), Pune market guides (\`/insights/*.html\`), Markdown endpoints (\`Accept: text/markdown\`), \`/llms.txt\`, \`/llms-full.txt\`, \`/sitemap.xml\`, and \`/.well-known/*\` discovery manifests are publicly accessible without authentication.
 - **OAuth 2.0 / OIDC Discovery**: \`https://kohinoor.group/.well-known/openid-configuration\` and \`https://kohinoor.group/.well-known/oauth-authorization-server\`.
