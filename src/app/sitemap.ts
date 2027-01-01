@@ -8,7 +8,7 @@ const BASE_URL = "https://kohinoor.group";
 export default function sitemap(): MetadataRoute.Sitemap {
   const projects = getAllEnrichedProjects();
   const projectBySlug = new Map(projects.map((p) => [p.slug, p]));
-  const now = new Date("2026-12-30T19:55:00Z");
+  const now = new Date("2027-01-01T12:30:00Z");
 
   const PRIORITY_FLAGSHIPS = new Set([
     "kohinoor-uptown-avenue-punawale-pune",

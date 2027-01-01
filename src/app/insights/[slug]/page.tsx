@@ -181,6 +181,12 @@ export default async function InsightArticlePage({ params }: InsightPageProps) {
                 <Clock className="w-3.5 h-3.5 text-[#C8232C]" />
                 {article.readTime}
               </span>
+              <time
+                dateTime={article.publishedDate}
+                className="inline-flex items-center text-[#18181B]/55"
+              >
+                Updated {article.publishedDate}
+              </time>
             </div>
 
             <h1 className="font-serif text-4xl sm:text-5xl text-[#18181B] leading-[1.08]">
@@ -191,7 +197,7 @@ export default async function InsightArticlePage({ params }: InsightPageProps) {
               {article.summary}
             </p>
 
-            <div className="relative h-72 sm:h-96 rounded-3xl overflow-hidden bg-[#18181B] border border-black/10 shadow-lg">
+            <figure className="relative h-72 sm:h-96 rounded-3xl overflow-hidden bg-[#18181B] border border-black/10 shadow-lg">
               <Image
                 src={article.heroImage}
                 alt={`${article.title} — ${article.corridorFocus}`}
@@ -200,7 +206,10 @@ export default async function InsightArticlePage({ params }: InsightPageProps) {
                 priority
                 className="object-cover"
               />
-            </div>
+              <figcaption className="sr-only">
+                {article.title} — {article.corridorFocus}
+              </figcaption>
+            </figure>
           </header>
 
           <div className="space-y-8 bg-white rounded-3xl p-7 sm:p-10 border border-black/8 shadow-xs">
