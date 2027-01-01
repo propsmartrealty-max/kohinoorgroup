@@ -10,36 +10,42 @@ const ARD_MANIFEST = {
   base_url: "https://kohinoor.group",
   entries: [
     {
+      identifier: "kohinoor-a2a",
       name: "Kohinoor Pune A2A Concierge",
       type: "a2a",
       url: "https://kohinoor.group/.well-known/agent-card.json",
       description: "Agent-to-Agent discovery card and JSON-RPC endpoint for Pune project search and site-visit booking.",
     },
     {
+      identifier: "kohinoor-mcp",
       name: "Kohinoor Pune MCP Server",
       type: "mcp",
       url: "https://kohinoor.group/.well-known/mcp/server-card.json",
       description: "Model Context Protocol Streamable HTTP server exposing project search, MahaRERA lookup, and enquiry tools.",
     },
     {
+      identifier: "kohinoor-api-catalog",
       name: "Kohinoor API Catalog",
       type: "api-catalog",
       url: "https://kohinoor.group/.well-known/api-catalog",
       description: "RFC 9727 linkset catalog for OpenAPI specs, service documentation, and health status.",
     },
     {
+      identifier: "kohinoor-agent-skills",
       name: "Kohinoor Agent Skills Index",
       type: "agent-skills",
       url: "https://kohinoor.group/.well-known/agent-skills/index.json",
       description: "Agent Skills Discovery v0.2.0 manifest with verified SKILL.md artifacts.",
     },
     {
+      identifier: "kohinoor-acp",
       name: "Kohinoor ACP Manifest",
       type: "acp",
       url: "https://kohinoor.group/.well-known/acp.json",
       description: "Agentic Commerce Protocol discovery document for brochure, cost-sheet, and site-visit booking.",
     },
     {
+      identifier: "kohinoor-search",
       name: "Kohinoor OpenSearch",
       type: "search",
       url: "https://kohinoor.group/opensearch.xml",

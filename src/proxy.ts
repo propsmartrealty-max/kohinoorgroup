@@ -236,6 +236,9 @@ export function proxy(request: NextRequest) {
     (request.method === "GET" || request.method === "HEAD") &&
     !lowerPath.startsWith("/api/") &&
     !lowerPath.startsWith("/.well-known/") &&
+    lowerPath !== "/auth.md" &&
+    lowerPath !== "/llms.txt" &&
+    lowerPath !== "/llms-full.txt" &&
     !STATIC_ASSET_EXT_RE.test(lowerPath) &&
     prefersMarkdown(request.headers.get("accept"))
   ) {
