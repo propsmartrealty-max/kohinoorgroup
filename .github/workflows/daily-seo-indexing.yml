@@ -1,0 +1,35 @@
+name: Daily SEO & Search Engine Indexing
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  index-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Submit all sitemap URLs via IndexNow
+        run: node scripts/submit-indexnow.mjs
+
+      - name: Submit sitemaps & inspect URLs in Google Search Console
+        if: ${{ secrets.GOOGLE_INDEXING_SA_JSON != '' }}
+        env:
+          GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
+        run: node scripts/gsc-index-all.mjs --inspect-limit 30
+
+      - name: Verify live edge & AI endpoints
+        run: |
+          curl -sf https://kohinoor.group/api/health
+          echo ""
+          curl -sf https://kohinoor.group/api/seo-calibrate
+          echo ""
+          curl -sf https://kohinoor.group/sitemap.xml | grep -c "<loc>"

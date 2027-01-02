@@ -14,7 +14,18 @@ const PAP_MANIFEST = {
   agent: {
     url: "https://kohinoor.group/.well-known/agent-card.json",
     protocol: "a2a",
-    protocols: ["a2a", "mcp"],
+    protocols: [
+      {
+        type: "a2a",
+        endpoint: "https://kohinoor.group/api/a2a",
+        description: "Agent-to-Agent JSON-RPC 2.0 concierge for Pune project search, MahaRERA verification, and site visits.",
+      },
+      {
+        type: "mcp",
+        endpoint: "https://kohinoor.group/mcp",
+        description: "Model Context Protocol Streamable HTTP server for Kohinoor Group Pune real estate tools.",
+      },
+    ],
   },
   apis: [
     {

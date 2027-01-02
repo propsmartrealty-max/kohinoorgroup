@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getAllEnrichedProjects } from "@/data/projects";
 import { ArrowRight, CheckCircle2, MapPin, ShieldCheck } from "lucide-react";
+import PuneEmiCalculator from "@/components/PuneEmiCalculator";
 
 const PRIORITY_DEFAULTS = [
   "kohinoor-uptown-avenue-punawale-pune",
@@ -181,6 +182,8 @@ export default function CompareClient() {
           </tbody>
         </table>
       </div>
+
+      <PuneEmiCalculator />
     </div>
   );
 }
