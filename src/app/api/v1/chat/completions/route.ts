@@ -28,7 +28,7 @@ async function queryFreeGemini(
   apiKey: string,
   useWebSearch = false
 ): Promise<{ text: string; citations: WebCitation[] } | null> {
-  const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+  const models = ["gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-flash-latest"];
   for (const model of models) {
     try {
       const res = await fetch(
@@ -98,10 +98,10 @@ export function GET() {
       ok: true,
       object: "chat.completion.endpoint",
       compatibleWith: ["OpenAI Chat Completions API", "Custom GPT Actions", "LangChain / LlamaIndex"],
-      freeTierMode: true,
+      freeTierMode: isFreeTierMode(),
       freeTierBackedBy:
         Boolean(process.env.GEMINI_API_KEY) && !isFreeTierMode()
-          ? "gemini-free-tier + bing-web-search + kohinoor-portfolio-rag"
+          ? "gemini-google-search + openai-web-search + bing-web-search + kohinoor-portfolio-rag"
           : "bing-web-search + kohinoor-portfolio-rag",
       endpoint: "https://kohinoor.group/api/v1/chat/completions",
       models: ["kohinoor-pune-concierge", "gpt-4o-mini-compatible"],

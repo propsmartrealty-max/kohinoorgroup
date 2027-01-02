@@ -22,7 +22,7 @@ const PRIORITY_FLAGSHIPS = [
 ];
 
 async function runGeminiCalibration(prompt: string, apiKey: string) {
-  const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+  const models = ["gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-flash-latest"];
   for (const model of models) {
     try {
       const res = await fetch(
@@ -104,8 +104,8 @@ export function GET() {
         "https://kohinoor.group/google-products.xml",
         "https://kohinoor.group/feed.xml",
       ],
-      freeTierMode: true,
-      geminiGroundingModels: ["gemini-3.5-flash-lite", "gemini-3.8-flash"],
+      freeTierMode: isFreeTierMode(),
+      geminiGroundingModels: ["gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-flash-latest"],
       geminiConfigured: Boolean(process.env.GEMINI_API_KEY) && !isFreeTierMode(),
     },
   });

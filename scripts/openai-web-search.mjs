@@ -163,7 +163,7 @@ async function searchWithOpenAI() {
 }
 
 async function searchWithFreeGeminiGoogleGrounding() {
-  const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+  const models = ["gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-flash-latest"];
   const domainHint = domainsRaw ? ` Prioritize sources from: ${domainsRaw}.` : "";
   const fullPrompt = `${query} (Focus on ${city}, ${country}.${domainHint})`;
 

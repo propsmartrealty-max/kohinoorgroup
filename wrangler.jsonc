@@ -20,7 +20,7 @@
   "vars": {
     "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAHBLLct4Avwtkyzd",
     "TURNSTILE_HOSTNAMES": "kohinoor.group,www.kohinoor.group",
-    "AI_FREE_TIER_MODE": "true"
+    "AI_FREE_TIER_MODE": "false"
   },
   "send_email": [
     {

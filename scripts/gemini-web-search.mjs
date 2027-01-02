@@ -44,7 +44,7 @@ if (process.argv.includes("--help") || process.argv.includes("-h")) {
 
 Options:
   --query <text>   Search prompt
-  --model <id>     Preferred Gemini model (default: gemini-3.5-flash-lite)
+  --model <id>     Preferred Gemini model (default: gemini-3.1-flash-lite)
   --json           Output structured JSON with groundingMetadata
   --out <path>     Write output to a file`);
   process.exit(0);
@@ -66,7 +66,7 @@ const asJson = process.argv.includes("--json");
 const outPath = getArg("--out");
 
 const MODELS = Array.from(
-  new Set([preferredModel, "gemini-3.5-flash-lite", "gemini-3.8-flash"].filter(Boolean))
+  new Set([preferredModel, "gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-flash-latest"].filter(Boolean))
 );
 
 async function queryGeminiGrounded() {

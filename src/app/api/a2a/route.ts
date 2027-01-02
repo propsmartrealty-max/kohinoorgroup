@@ -41,7 +41,7 @@ async function queryGemini(
   apiKey: string,
   useWebSearch = false
 ): Promise<{ text: string; citations: { title: string; url: string }[] } | null> {
-  const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+  const models = ["gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-flash-latest"];
   for (const model of models) {
     try {
       const res = await fetch(
@@ -136,7 +136,7 @@ export function GET() {
       protocol: "A2A / JSON-RPC 2.0",
       geminiEnabled: Boolean(process.env.GEMINI_API_KEY) && !isFreeTierMode(),
       openaiEnabled: Boolean(process.env.OPENAI_API_KEY) && !isFreeTierMode(),
-      freeTierMode: true,
+      freeTierMode: isFreeTierMode(),
       providers: {
         freeTier: true,
         gemini: Boolean(process.env.GEMINI_API_KEY) && !isFreeTierMode() && !isProviderOnCooldown("gemini"),
